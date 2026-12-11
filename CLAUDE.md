@@ -2,7 +2,7 @@
 
 ## 部署
 - **Vercel（主）**: https://istqb-api-alpha.vercel.app
-- **Netlify（301→Vercel）**: https://gleeful-gumption-2a8d84-istqb.netlify.app
+- **Netlify 舊跳板**：2026-12-11 已棄用（`gleeful-gumption-2a8d84-istqb`，回 404 屬預期，不修、不重建）
 - **GitHub**: Astor0504/istqb-api
 
 ## 環境變數（Vercel Production）
