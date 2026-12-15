@@ -27,7 +27,7 @@
 <div class="layout">
   <aside class="toc"><h5>本頁目錄</h5><nav id="tocNav"></nav></aside>
   <main class="lesson">
-    <div style="color:var(--muted);font-size:13px"><a href="../index.html" style="color:inherit">← 回到目錄</a> · 第5章 · 測試管理 · 單元 21</div>
+    <div style="color:var(--muted);font-size:13px"><a href="../index.html" style="color:inherit">← 回到目錄</a> · 第6章 · 測試工具 · 單元 21</div>
     <h1>測試工具與自動化</h1>
     <div class="progress"><span></span></div>
     <div class="progress-label">本課進度 0 / 4</div>
@@ -47,7 +47,7 @@
 考試重點：
   理解各類工具的定義
   不是背特定工具名稱</code></pre>
-<h3 id="九大類工具-官方分類">九大類工具（官方分類）</h3>
+<h3 id="九大類工具-官方分類">常見測試工具（大綱舉例，不是固定分類）</h3>
 <p><strong>1. 管理類工具</strong>：</p>
 <pre><code>目的：
   促進測試流程效率與有效性
@@ -78,12 +78,12 @@
 <p><strong>8. 非功能性測試工具</strong>：</p>
 <pre><code>效能測試
 安全測試等</code></pre>
-<p><strong>9. 資料準備工具</strong>：</p>
-<pre><code>支援測試數據準備</code></pre>
+<p><strong>9. 其他輔助測試的工具</strong>：</p>
+<pre><code>例如用試算表整理測試資料或紀錄覆蓋情況。</code></pre>
 <hr class="sec-divider">
 </section>
 <section class="ls"><h2 id="21-2-測試自動化效益"><span class="sec-num">04</span> 21.2 測試自動化效益 ⭐⭐⭐</h2>
-<h3 id="六大效益-必考">六大效益（必考）</h3>
+<h3 id="六大效益-必考">常見效益（包含更客觀的量測與騰出時間設計更有效的測試）</h3>
 <pre><code>1. 節省時間
    - 重複性工作交給工具
 
@@ -99,8 +99,8 @@
 5. 減少測試時間
    - 有時間做其他事
 
-6. 複雜度量
-   - 工具可提供人類難以計算的度量</code></pre>
+6. 騰出時間設計更深入有效的測試
+   - 複雜量測則可併入第 3 點的客觀評估</code></pre>
 <hr class="sec-divider">
 </section>
 <section class="ls"><h2 id="21-3-測試自動化風險"><span class="sec-num">05</span> 21.3 測試自動化風險 ⭐⭐⭐</h2>
@@ -132,7 +132,7 @@
 </section>
 <section class="ls"><h2 id="21-4-自動化建議"><span class="sec-num">06</span> 21.4 自動化建議 ⭐⭐</h2>
 <h3 id="高投資報酬率">高投資報酬率</h3>
-<p><strong>ISTQB建議優先自動化</strong>：</p>
+<p><strong>常見候選：高頻、穩定的迴歸檢查與核心檢查，優先順序需依成本與風險評估</strong>：</p>
 <pre><code>1. 迴歸測試 ⭐⭐⭐
    - 重複執行
    - 頻率高
@@ -212,7 +212,7 @@
 <p><strong>2. 自動化效益</strong>：</p>
 <pre><code>六大效益要理解</code></pre>
 <p><strong>3. 自動化風險</strong>：</p>
-<pre><code>七大風險要理解</code></pre>
+<pre><code>理解大綱 §6.2 的潛在風險，包含過度依賴，以及工具不符法規或安全要求</code></pre>
 <h3 id="考題類型">考題類型</h3>
 <p><strong>定義題</strong>：</p>
 <pre><code>"下列何者為管理類工具的用途？"
@@ -249,7 +249,7 @@ a) DevOps工具
 b) 管理類工具
 c) 非功能性測試工具</code></pre>
 <p><strong>練習2</strong>：自動化判斷</p>
-<pre><code>以下哪些適合自動化？
+<pre><code>在環境穩定、結果可自動判定，而且每次交付都會重跑的前提下，哪兩類最適合優先把固定步驟自動化？
 
 a) 探索性測試
 b) 迴歸測試

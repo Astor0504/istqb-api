@@ -51,7 +51,7 @@
 <p><strong>依據</strong>：測試人員經驗 <strong>關注</strong>：直覺與知識</p>
 <h3 id="考試重點">考試重點</h3>
 <p><strong>考題類型1</strong>：</p>
-<div class="callout cl-tip">以下何者<strong>非</strong>測試技術類型？  a) 黑箱測試   b) 白箱測試   c) 經驗導向測試   d) 分支測試 <span class="ok">✓</span>（正確答案）</div>
+<div class="callout cl-tip">以下何者<strong>不是</strong>測試技術的三大分類（而是某一類底下的具體技術）？  a) 黑箱測試   b) 白箱測試   c) 經驗導向測試   d) 分支測試 <span class="ok">✓</span>（正確答案）</div>
 <p><strong>說明</strong>：</p>
 <ul><li>分支測試是白箱測試技術中的一種<strong>方法</strong></li><li>不是測試技術的<strong>類型</strong></li></ul>
 <p><strong>考題類型2</strong>：</p>
@@ -123,7 +123,7 @@
 <h4 id="業務規則">業務規則</h4>
 <ul><li>商業邏輯</li><li>計算公式</li><li>處理流程</li></ul>
 <h4 id="其他文件">其他文件</h4>
-<ul><li>系統架構圖</li><li>流程圖</li><li>介面規格</li><li>API 文件</li></ul>
+<ul><li>外部業務流程圖</li><li>對外可觀察的行為模型</li><li>介面規格</li><li>API 文件</li></ul>
 <h3 id="文件完整性的重要性">文件完整性的重要性</h3>
 <p><strong>實例</strong>：口罩預約系統</p>
 <p><strong>情境</strong>：</p>
@@ -137,9 +137,9 @@
   可以報 Bug 嗎？
 
 答案：
-  ✗ 不能，因為規格沒寫</code></pre>
+  可以。記錄載入耗時 30 秒的測試條件和使用影響，先通報異常，再釐清需求；不能直接斷定違反未約定的 5 秒門檻。</code></pre>
 <p><strong>結論</strong>：</p>
-<div class="callout cl-tip"><strong>正確答案永遠在規格書</strong></div>
+<div class="callout cl-tip"><strong>規格是測試依據之一；還要對照使用者需求，確認規格有沒有錯漏。</strong></div>
 <p><strong>三方關係</strong>：</p>
 <pre><code>規格書
   ↓ 依據
@@ -223,7 +223,7 @@
 <h4 id="變異測試-Mutation-Testing">變異測試（Mutation Testing）</h4>
 <p><strong>新增技術</strong>（ISO 29119:2021）</p>
 <p><strong>用途</strong>：</p>
-<ul><li>專門測試 AI 系統</li><li>AI 測試證照重點</li></ul>
+<ul><li>刻意改動部分程式，再看現有測試能否察覺差異，藉此評估測試的辨識力；並不限於 AI 系統。</li></ul>
 <p><strong>特性</strong>：</p>
 <ul><li>測試測試案例的品質</li><li>確認測試有效性</li></ul>
 <h4 id="需求導向測試-Requirements-based-Testing">需求導向測試（Requirements-based Testing）</h4>
@@ -239,16 +239,16 @@
 <h3 id="環島比喻">環島比喻 🚴</h3>
 <p><strong>問題</strong>：如何證明環島成功？</p>
 <h4 id="方案1-沿海縣市">方案1：沿海縣市</h4>
-<pre><code>台灣沿海縣市：12 個
+<pre><code>假設環島路線指定沿海縣市：12 個
 環島證明：12 個都去過
 覆蓋率 = 走過的縣市 / 總縣市數
        = 12 / 12 = 100%</code></pre>
 <h4 id="方案2-全部縣市">方案2：全部縣市</h4>
-<pre><code>台灣全部縣市：19 個
+<pre><code>假設這次行程挑選的縣市：19 個
 走過：17 個
 覆蓋率 = 17 / 19 ≈ 89%</code></pre>
 <h4 id="方案3-所有鄉鎮">方案3：所有鄉鎮</h4>
-<pre><code>台灣鄉鎮市：364 個
+<pre><code>假設抽選的鄉鎮市區：364 個
 走過：10 個
 覆蓋率 = 10 / 364 ≈ 2.7%</code></pre>
 <h4 id="方案4-百岳">方案4：百岳</h4>
@@ -270,7 +270,7 @@
 <pre><code>分母 = 等價類別數量
 你要先知道：分成幾類？</code></pre>
 <p><strong>邊界值覆蓋率</strong>：</p>
-<pre><code>分母 = 邊界值數量
+<pre><code>分母 = 指定二值或三值法所需的不重複覆蓋項目數
 你要先知道：有幾個邊界？</code></pre>
 <p><strong>如果分母算錯</strong>：</p>
 <pre><code>誤以為 15 個縣市
@@ -321,7 +321,7 @@
 分子：已執行的項目數
 分母：總項目數</code></pre>
 <p><strong>每種技術的分母不同</strong>：</p>
-<div class="table-wrap"><table><thead><tr><th>測試技術</th><th>分母（覆蓋項目）</th></tr></thead><tbody><tr><td>等價劃分</td><td>等價類別數量</td></tr><tr><td>邊界值分析</td><td>邊界值數量</td></tr><tr><td>決策表測試</td><td>決策規則數量</td></tr><tr><td>狀態轉換測試</td><td>狀態數或轉換數</td></tr><tr><td>敘述測試</td><td>可執行敘述行數</td></tr><tr><td>分支測試</td><td>分支數量</td></tr></tbody></table></div>
+<div class="table-wrap"><table><thead><tr><th>測試技術</th><th>分母（覆蓋項目）</th></tr></thead><tbody><tr><td>等價劃分</td><td>等價類別數量</td></tr><tr><td>邊界值分析</td><td>二值法的邊界值；三值法另含兩側鄰值，均去重計數</td></tr><tr><td>決策表測試</td><td>可行規則欄數</td></tr><tr><td>狀態轉換測試</td><td>依準則取狀態數、有效轉換數或全部轉換數</td></tr><tr><td>敘述測試</td><td>可執行敘述數（不是原始碼行數）</td></tr><tr><td>分支測試</td><td>分支數量</td></tr></tbody></table></div>
 <p><strong>重要</strong>：</p>
 <ul><li>公式簡單：分子除分母</li><li>難點：定義分母</li><li><strong>先找出分母，才能算覆蓋率</strong></li></ul>
 <hr class="sec-divider">
@@ -362,7 +362,7 @@ So that 忘記密碼時可以重新設定
 <h3 id="特性3-測試案例獨立於實作">特性3：測試案例獨立於實作</h3>
 <p><strong>例子</strong>：計算機程式</p>
 <p><strong>規格</strong>：</p>
-<pre><code>輸入：兩個數字 a, b
+<pre><code>輸入：整數 a 及小於遞迴深度上限的小型非負整數 b
 功能：計算 a + b
 輸出：總和</code></pre>
 <p><strong>測試案例</strong>：</p>
@@ -409,7 +409,7 @@ TC3：0 + 0 = 0</code></pre>
 <p><strong>好處</strong>：</p>
 <ul><li>非技術人員也能懂</li><li>溝通容易</li><li>協作順暢</li></ul>
 <h3 id="缺點">缺點 👎</h3>
-<h4 id="1-無法發現缺失功能">1. 無法發現缺失功能</h4>
+<h4 id="1-無法發現缺失功能">1. 規格沒寫的需求，黑箱測試較難發現</h4>
 <p><strong>問題</strong>：</p>
 <pre><code>規格要求：
   會員分級：白金、黃金、銀牌
@@ -420,14 +420,16 @@ TC3：0 + 0 = 0</code></pre>
   遺漏：白金
 
 黑箱測試：
-  ✗ 無法發現遺漏
-  原因：測試依據規格，不看程式碼
+  按規格以白金會員購買 100 元商品，預期折 20 元。
+  若無法選白金會員或未折扣，就能觀察到差異。
 
 白箱測試：
-  ✓ 可以發現
-  原因：檢視所有程式碼</code></pre>
+  若只檢查現有黃金、銀牌的兩條分支，
+  即使分支全走過也可能不知道缺少白金。
+
+若規格也沒列白金，黑箱與白箱都可能漏掉，須另向使用者確認。</code></pre>
 <p><strong>結論</strong>：</p>
-<div class="callout cl-tip">功能整個消失，黑箱找不到</div>
+<div class="callout cl-tip">規格有、實作缺：黑箱有機會找出；規格也缺時，應另向使用者確認</div>
 <h4 id="2-嚴重依賴文件品質">2. 嚴重依賴文件品質</h4>
 <p><strong>文件不完整</strong>：</p>
 <pre><code>規格缺漏
@@ -550,7 +552,7 @@ TC3：0 + 0 = 0</code></pre>
 <p><strong>互補關係</strong>：</p>
 <pre><code>黑箱測試 + 白箱測試
   ↓
-完整的測試覆蓋</code></pre>
+可互補不同覆蓋面向，仍須按各自準則量測</code></pre>
 <h3 id="與經驗導向測試搭配">與經驗導向測試搭配</h3>
 <p><strong>黑箱測試</strong>：</p>
 <ul><li>結構化</li><li>系統性</li><li>可重複</li></ul>
@@ -580,9 +582,9 @@ TC3：0 + 0 = 0</code></pre>
 <h3 id="何時不適用黑箱測試">何時不適用黑箱測試 ❌</h3>
 <h4 id="不適合情境">不適合情境</h4>
 <p><strong>1. 文件缺乏</strong></p>
-<pre><code>沒有規格書
+<pre><code>沒有正式規格書
   ↓
-無法設計黑箱測試
+先查使用者故事、業務規則等其他依據；若仍不足，先釐清需求
   ↓ 改用
 探索性測試</code></pre>
 <p><strong>2. 需要程式碼覆蓋率</strong></p>

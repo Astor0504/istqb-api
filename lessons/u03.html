@@ -69,7 +69,7 @@
 <h4 id="對測試人員">對測試人員</h4>
 <ul><li>不要保證「絕對沒問題」</li><li>只能說「目前測試範圍內沒發現問題」</li><li>要持續改進測試方法</li></ul>
 <h4 id="對利害關係人">對利害關係人</h4>
-<ul><li>理解測試的極限</li><li>零缺陷是不可能的</li><li>要接受殘留風險</li></ul>
+<ul><li>理解測試的極限</li><li>測試本身無法證明零缺陷</li><li>要接受殘留風險</li></ul>
 <h3 id="測試的真正目標">測試的真正目標</h3>
 <p>雖然無法證明零缺陷，但測試可以：</p>
 <ul><li>降低軟體中<strong>殘留未發現缺陷</strong>的機率</li><li>找出<strong>大部分</strong>的缺陷</li><li>找出<strong>最關鍵</strong>的缺陷</li><li>建立對品質的<strong>信心</strong></li></ul>
@@ -103,8 +103,8 @@
 <ul><li>等價劃分：找代表性的值</li><li>邊界值分析：測試邊界</li><li>決策表：測試規則組合</li></ul>
 <h3 id="測試技術的威力">測試技術的威力</h3>
 <h4 id="Chrome-設定例子">Chrome 設定例子</h4>
-<ul><li>窮舉：3,298,534,883,328 種組合</li><li>使用組合測試技術：約 <strong>6 種</strong>組合就夠</li></ul>
-<p><strong>差距</strong>：從 3 兆降到 6（選擇性測試）</p>
+<ul><li>窮舉：3,298,534,883,328 種組合</li><li>若只要求各選項值至少出現一次，3 組即可；若要求所有兩兩搭配都出現，6 組仍不夠。</li></ul>
+<p><strong>重點</strong>：先定義覆蓋目標，再決定組合數。</p>
 <h4 id="取捨">取捨</h4>
 <p><span class="ok">✓</span> 優點：大幅降低測試案例數量 <span class="ng">✗</span> 缺點：必須承擔風險（未測到的組合可能有問題）</p>
 <hr class="sec-divider">
@@ -113,13 +113,7 @@
 <h3 id="英文名稱">英文名稱</h3>
 <p>Early testing saves time and money</p>
 <h3 id="修復成本倍增">修復成本倍增</h3>
-<h4 id="歷史數據-2002年">歷史數據（2002年）</h4>
-<ul><li>需求階段：成本 = 1</li><li>發佈階段：成本 = 30</li></ul>
-<h4 id="更新數據-2010年">更新數據（2010年）</h4>
-<ul><li>需求階段：成本 = 1  </li><li>發佈階段：成本 = 100</li></ul>
-<h4 id="現代預估-2025年">現代預估（2025年）</h4>
-<ul><li>需求階段：成本 = 1</li><li>發佈階段：成本 = <strong>200+</strong> （推估）</li></ul>
-<p><strong>原因</strong>：軟體越來越複雜（AI、行動裝置、物聯網）</p>
+<p>缺陷若在需求階段就修正，通常能減少後續設計、實作與部署返工。請用專案紀錄比較不同階段的實際修復成本。</p>
 <h3 id="為什麼早期測試成本低">為什麼早期測試成本低？</h3>
 <h4 id="文件-vs-程式碼">文件 vs 程式碼</h4>
 <pre><code>修改文件（需求階段）
@@ -134,7 +128,7 @@
   ↓ 最困難
   改程式 + 測試 + 部署 + 客戶溝通</code></pre>
 <p><strong>邏輯</strong>：</p>
-<ul><li>文件亂寫 → 程式碼亂開發 → 測試亂設計</li><li>文件正確 → 程式碼正確 → 測試正確</li></ul>
+<ul><li>文件亂寫 → 程式碼亂開發 → 測試亂設計</li><li>文件清楚可減少誤解，但實作與測試設計仍須各自查核</li></ul>
 <h3 id="測試左移-Shift-Left">測試左移（Shift Left）</h3>
 <h4 id="傳統思維">傳統思維</h4>
 <pre><code>需求 → 設計 → 開發 → [測試]
@@ -152,7 +146,7 @@
 <h4 id="證明價值">證明價值</h4>
 <p><strong>老闆會問</strong>：「投入測試左移，有什麼好處？」</p>
 <p><strong>數據說話</strong>：</p>
-<ul><li>早期發現 1 個缺陷 = 省 30-100 倍成本</li><li>減少後期返工</li><li>提高上市成功率</li></ul>
+<ul><li>比較早期與後期修復的實際成本差額</li><li>減少後期返工</li><li>提高上市成功率</li></ul>
 <hr class="sec-divider">
 </section>
 <section class="ls"><h2 id="3-5-原則4-缺陷的群集效應"><span class="sec-num">07</span> 3.5 原則4：缺陷的群集效應</h2>
@@ -164,7 +158,7 @@
 <p><strong>來源</strong>：義大利經濟學家 Vilfredo Pareto</p>
 <ul><li>發現：20% 的富人擁有 80% 的財富</li><li>應用：各個領域</li></ul>
 <h4 id="在軟體測試的應用">在軟體測試的應用</h4>
-<ul><li>20% 的功能模組包含 80% 的缺陷</li><li>20% 的程式碼產生 80% 的問題</li></ul>
+<ul><li>少數模組往往集中多數已發現的缺陷</li><li>80/20 是說明用的比例，實際分布須由資料驗證</li></ul>
 <h3 id="缺陷分佈圖">缺陷分佈圖</h3>
 <h4 id="均勻分佈-理想但不真實">均勻分佈（理想但不真實）</h4>
 <pre><code>功能A  功能B  功能C  功能D
@@ -205,7 +199,7 @@
                     ↓
               價值逐漸降低</code></pre>
 <p><strong>為什麼價值降低？</strong></p>
-<ul><li>這 10 個測試案例是<strong>針對性</strong>設計</li><li>針對<strong>已知缺陷</strong>設計</li><li>重複執行<strong>找不到新缺陷</strong></li></ul>
+<ul><li>這 10 個測試案例是<strong>針對性</strong>設計</li><li>針對<strong>已知缺陷</strong>設計</li><li>重複執行後<strong>發現新缺陷的能力可能下降</strong></li></ul>
 <h4 id="結果">結果</h4>
 <pre><code>Day 1: 🐛🐛🐛🐛🐛 → 找到 5 個 Bug
 Day 2: 🐛🐛 → 找到 2 個 Bug
@@ -246,7 +240,7 @@ Day 4: - → 找不到新 Bug（但系統可能還有問題）</code></pre>
 <p><strong>重點</strong>：</p>
 <ul><li><span class="ok">✓</span> 可用性（Usability）：好不好用</li><li><span class="ok">✓</span> 效能（Performance）：速度快不快</li><li><span class="ok">✓</span> 安全性（Security）：交易安全</li><li><span class="ok">✓</span> 兼容性（Compatibility）：多平台支援</li></ul>
 <p><strong>案例</strong>：網頁載入速度</p>
-<ul><li>2017 年標準：5 秒內</li><li>現代標準：0.5 秒內</li><li>超過標準 → 使用者流失</li></ul>
+<ul><li>舊版目標（假設）：5 秒內</li><li>新版目標（假設）：0.5 秒內</li><li>超過目標是否造成使用者流失，仍須實際量測</li></ul>
 <h4 id="國防系統">國防系統</h4>
 <p><strong>重點</strong>：</p>
 <ul><li><span class="ok">✓</span> 安全性（Security）：最優先</li><li><span class="ok">✓</span> 可靠性（Reliability）：不能當機</li><li><span class="ok">✓</span> 正確性（Correctness）：計算精準</li><li>相對次要：使用者介面美觀</li></ul>
@@ -285,11 +279,9 @@ Day 4: - → 找不到新 Bug（但系統可能還有問題）</code></pre>
 <p><strong>產品本身沒問題，但是</strong>：</p>
 <ul><li>市場定位錯誤</li><li>使用者不感興趣</li><li>競爭力不足</li><li>沒有解決使用者痛點</li></ul>
 <h3 id="啟示">啟示</h3>
-<pre><code>完美的測試 → 零缺陷 → 產品品質好
-                         ↓
-                      但不保證
-                         ↓
-                    產品會成功</code></pre>
+<pre><code>已執行的測試沒有發現嚴重缺陷
+  ↓ 不等於證明零缺陷
+  也不保證能滿足使用者需求、讓產品成功</code></pre>
 <h3 id="成功的條件">成功的條件</h3>
 <h4 id="必要條件">必要條件</h4>
 <ol><li><strong>產品有價值</strong>：解決使用者問題</li><li><strong>市場需求</strong>：有人願意用</li><li><strong>商業模式</strong>：能夠獲利</li></ol>
@@ -304,7 +296,7 @@ Day 4: - → 找不到新 Bug（但系統可能還有問題）</code></pre>
 </section>
 <section class="ls"><h2 id="3-9-測試七大原則總覽"><span class="sec-num">11</span> 3.9 測試七大原則總覽</h2>
 <h3 id="原則速查表">原則速查表</h3>
-<div class="table-wrap"><table><thead><tr><th>#</th><th>原則名稱</th><th>關鍵字</th><th>記憶技巧</th></tr></thead><tbody><tr><td>1</td><td>測試顯示缺陷存在</td><td>釣蝦池</td><td>釣到蝦證明有蝦，釣不到不代表沒蝦</td></tr><tr><td>2</td><td>窮舉測試不可行</td><td>4³⁰</td><td>所有可能性太多，要用測試技術</td></tr><tr><td>3</td><td>早期測試省錢</td><td>1→100倍</td><td>越早發現，修復成本越低</td></tr><tr><td>4</td><td>缺陷群集效應</td><td>80/20</td><td>缺陷集中在 20% 的模組</td></tr><tr><td>5</td><td>測試會失效</td><td>殺蟲劑</td><td>重複的測試找不到新問題</td></tr><tr><td>6</td><td>測試依情境</td><td>電商≠國防</td><td>不同系統測試重點不同</td></tr><tr><td>7</td><td>無缺陷謬論</td><td>英雄夢</td><td>零缺陷不等於產品成功</td></tr></tbody></table></div>
+<div class="table-wrap"><table><thead><tr><th>#</th><th>原則名稱</th><th>關鍵字</th><th>記憶技巧</th></tr></thead><tbody><tr><td>1</td><td>測試顯示缺陷存在</td><td>釣蝦池</td><td>釣到蝦證明有蝦，釣不到不代表沒蝦</td></tr><tr><td>2</td><td>窮舉測試不可行</td><td>4³⁰</td><td>所有可能性太多，要用測試技術</td></tr><tr><td>3</td><td>早期測試省錢</td><td>減少返工</td><td>越早發現，修復成本越低</td></tr><tr><td>4</td><td>缺陷群集效應</td><td>80/20</td><td>少數模組常集中多數缺陷</td></tr><tr><td>5</td><td>測試會失效</td><td>殺蟲劑</td><td>重複相同測試發現新問題的能力可能下降</td></tr><tr><td>6</td><td>測試依情境</td><td>電商≠國防</td><td>不同系統測試重點不同</td></tr><tr><td>7</td><td>無缺陷謬論</td><td>英雄夢</td><td>零缺陷不等於產品成功</td></tr></tbody></table></div>
 <h3 id="原則之間的關係">原則之間的關係</h3>
 <pre><code>原則2（窮舉不可行）
     ↓
@@ -396,14 +388,16 @@ Day 4: - → 找不到新 Bug（但系統可能還有問題）</code></pre>
 <p>A. 團隊發現 80% 的缺陷集中在登入模組 B. 無法測試年齡欄位的所有可能值 C. 相同測試執行多次後不再發現新問題 D. 產品測試全部通過但市場反應冷淡 E. 在需求階段發現問題比開發階段便宜</p>
 <h4 id="原則">原則</h4>
 <ol><li>原則3：早期測試</li><li>原則4：群集效應</li><li>原則5：測試失效</li><li>原則2：窮舉不可行</li><li>原則7：無缺陷謬論</li></ol>
-<p><strong>答案</strong>：A-2, B-4, C-3, D-5, E-1</p>
+<p><strong>答案</strong>：A-2, B-4, C-3, D-5, E-1（數字為右側選項序號，對應原則 4、2、5、7、3）</p>
 <h3 id="練習2-情境分析">練習2：情境分析</h3>
 <p><strong>情境</strong>： 你負責測試一個新的行動支付 App。專案時程緊迫， 資源有限。請運用測試原則規劃測試策略。</p>
 <p><strong>思考方向</strong>：</p>
 <ol><li>原則2：無法測試所有組合 → 決定用什麼測試技術？</li><li>原則6：這是金融 App → 什麼品質特徵最重要？</li><li>原則4：哪些功能最容易有問題 → 如何分配資源？</li><li>原則3：如何儘早開始測試？</li><li>原則5：如何確保測試案例持續有效？</li></ol>
 <h3 id="練習3-選擇題">練習3：選擇題</h3>
 <p><strong>題目</strong>： 某測試團隊針對一個新開發的系統進行測試，發現即使 執行了完整的測試案例，系統仍然沒有發現任何缺陷。 測試經理因此向管理層報告「系統已完美無缺」。</p>
-<p><strong>問題</strong>：這違反了哪個測試原則？</p></section>
+<p><strong>問題</strong>：這違反了哪個測試原則？</p>
+<ul><li>A. 測試不能證明沒有缺陷</li><li>B. 早期測試節省成本</li><li>C. 缺陷往往集中</li><li>D. 測試需配合情境</li></ul>
+<p><strong>答案</strong>：A。測試沒有發現問題，不代表產品毫無缺陷。</p></section>
     </article>
     <div class="checklist"><h4>✅ 本課任務</h4><label><input type="checkbox" data-key="0"><span class="box"></span><span class="txt">看懂「測試界公認的七條「不可能做到的事」，考試最常考情境」</span></label><label><input type="checkbox" data-key="1"><span class="box"></span><span class="txt">把核心觀念全部勾完</span></label><label><input type="checkbox" data-key="2"><span class="box"></span><span class="txt">記住考試重點</span></label><label><input type="checkbox" data-key="3"><span class="box"></span><span class="txt">用「用生活例子記憶比死背有效，每條原則想一個…」記憶法複習</span></label></div>
     <div class="notes">

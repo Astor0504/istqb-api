@@ -218,8 +218,7 @@ Step 3：應用到新專案
   每次迭代都有實際數據
   可用來預測下次迭代</code></pre>
 <p><strong>限制</strong>：</p>
-<pre><code>✗ 第一次迭代無法使用
-  （沒有歷史數據）
+<pre><code>✗ 專案剛開始且還沒有足夠觀測值時，無法用本專案的資料推估
 
 解決方法：
   ✓ 用組織歷史數據
@@ -242,7 +241,7 @@ Step 3：應用到新專案
 
 E(n) = 平均前幾次迭代的實際工作量
 
-或更精確：
+或將近期數據加重（可選模型，需檢查預測誤差）：
 E(n) = (3×A(n-1) + A(n-2)) / 4
 
 其中：
@@ -275,9 +274,9 @@ E(n) = (3×A(n-1) + A(n-2)) / 4
 <pre><code>✓ 基於實際數據
 ✓ 反映團隊能力
 ✓ 持續修正
-✓ 越來越準</code></pre>
+✓ 可用新數據檢查預測偏差</code></pre>
 <p><strong>缺點</strong>：</p>
-<pre><code>✗ 第一次無法用
+<pre><code>✗ 本專案資料不足時不宜採用
 ✗ 需要時間累積
 ✗ 團隊變動會影響</code></pre>
 <hr class="sec-divider">
@@ -296,14 +295,9 @@ E(n) = (3×A(n-1) + A(n-2)) / 4
   ✗ 溝通困難</code></pre>
 <h3 id="廣義德菲法">廣義德菲法 ⭐⭐⭐</h3>
 <p><strong>改進</strong>：</p>
-<pre><code>✓ 專家非匿名
-✓ 多輪估計
-✓ 面對面討論
-✓ 達成共識
-
-特點：
-  專家可以看到彼此
-  聚在一起討論</code></pre>
+<pre><code>✓ 先獨立估計，再彙整結果
+✓ 對超過約定差距的估值討論原因
+✓ 各自重估，直至取得共識</code></pre>
 <p><strong>流程</strong>：</p>
 <pre><code>Round 1：各自獨立估計
   ↓
@@ -339,11 +333,9 @@ Round 2：再次獨立估計
 為什麼在21後跳到40？
 
 理由：
-  任務超過21天已經很複雜
-  不可能估得那麼準
-  沒必要區分34和55
-
-  超過21 = 要拆分</code></pre>
+  這組牌用較大的間隔表示高估值較難細分。
+  若採故事點，21 是點數而不是 21 天。
+  是否拆分視團隊約定及實際可交付範圍而定。</code></pre>
 <p><strong>特殊卡牌</strong>：</p>
 <pre><code>?（問號）卡：
   → 完全不知道，需要更多資訊
@@ -416,9 +408,8 @@ Round 3：5, 5, 5, 5
   所有人數字相同
 
 實務：
-  可設定規則：
-  ✓ 80%的人同意 = 共識
-  ✓ 最大和最小差距≤3 = 共識
+  事先約定可接受的估值差距；若差距過大，先討論再重估。
+  不能只看多數票而略過反對者提出的風險。
 
 避免：
   無止境討論</code></pre>
@@ -471,10 +462,8 @@ b = 最悲觀估計 (Pessimistic)</code></pre>
 簡化記憶：
   SD = (最大值 - 最小值) / 6
 
-不要記成：
-  ✗ (最悲觀 - 最樂觀) / 6
-
-因為太繞口！</code></pre>
+也就是：
+  ✓ (最悲觀估計 - 最樂觀估計) / 6</code></pre>
 <h3 id="實戰範例">實戰範例 ⭐⭐⭐</h3>
 <p><strong>範例1：單一任務</strong></p>
 <pre><code>估計單一測試案例執行時間：
@@ -492,9 +481,9 @@ b = 最悲觀估計 (Pessimistic)</code></pre>
   總時間 = 3.5 × 4 = 14 小時</code></pre>
 <p><strong>範例2：考試準備</strong></p>
 <pre><code>準備ISTQB考試所需時間：
-  最樂觀：10天（已有經驗）
-  最可能：70天（正常準備）
-  最悲觀：90天（完全新手）
+  最樂觀：10 天（複習進展順利）
+  最可能：70 天（依平常進度）
+  最悲觀：90 天（同一人需額外補強弱項）
 
 期望值：
   E = (10 + 4×70 + 90) / 6
@@ -513,19 +502,14 @@ SD = 13.3 天
 
 結果區間：
   E - SD = 63.3 - 13.3 = 50 天
-  E + SD = 63.3 + 13.3 = 76.6 天
+  E + SD = (380 + 80) / 6 ≈ 76.7 天
 
 解讀：
   ✓ 合理預估落在 50-77 天之間
-  ✓ 最可能是 63 天</code></pre>
-<p><strong>信心水準</strong>（課外）：</p>
-<pre><code>統計學概念：
-
-E ± SD：約68%機率
-E ± 2SD：約95%機率
-E ± 3SD：約99.7%機率
-
-但考試不考這麼深！</code></pre>
+  ✓ 加權估計 E 約為 63.3 天；題設最可能值 m 仍是 70 天。</code></pre>
+<p><strong>如何解讀區間</strong>（課外）：</p>
+<pre><code>這裡只估算 E 和 SD；未建立機率模型，不能保證
+有多少比例的結果落在 E ± SD 內。</code></pre>
 <h3 id="考試題型">考試題型 ⭐⭐⭐</h3>
 <p><strong>常見考法</strong>：</p>
 <pre><code>題目給你：
@@ -541,7 +525,7 @@ E ± 3SD：約99.7%機率
     = 60 / 6
     = 10 人時
 
-答案：d) 10 人時</code></pre>
+答案：10 人時</code></pre>
 <p><strong>解題技巧</strong>：</p>
 <pre><code>1. 清楚辨識 a, m, b
 2. 套用公式
@@ -564,15 +548,11 @@ E ± 3SD：約99.7%機率
 <pre><code>記憶法：
   "最大減最小除以6"
 
-  不要記：
-  ✗ 最悲觀減最樂觀
-
-  因為：
-  萬一題目順序不同
-  你會搞混</code></pre>
+  先辨認最悲觀與最樂觀估值，再用前者減後者。
+  不要照題目中的排列位置直接相減。</code></pre>
 <h3 id="背後理論-課外">背後理論（課外）</h3>
 <p><strong>Beta分配</strong>：</p>
-<pre><code>三點估計基於統計學的Beta分配
+<pre><code>本課使用的是三點估計的常見加權版本，計算時不需先指定機率分配。
 
 但考試不考理論！
 
@@ -658,8 +638,8 @@ E ± 3SD：約99.7%機率
   假裝精確沒意義</code></pre>
 <p><strong>2. 包含緩衝</strong>：</p>
 <pre><code>估計：40小時
-建議加入：20-30%緩衝
-實際報告：50-52小時
+若本案另留 20–30% 緩衝：加 8–12 小時
+合計：48–52 小時
 
 為什麼？
   ✓ 總有意外
@@ -762,8 +742,8 @@ A：廣義德菲法、三點估計</code></pre>
   新專案測試工作量 = 800 × 25% = 200 小時</code></pre>
 <p><strong>題型4：估計技術適用情境</strong> ⭐⭐</p>
 <pre><code>題目：
-  團隊沒有足夠歷史資料，但有多位資深成員。
-  下列哪一種估計方式較適合？
+  團隊在新專案啟動時沒有可比歷史資料，也還沒有本案觀測值。
+  成員希望讓多位專家各自估算，討論差異再重估。應選何法？
 
 A. 比率估計
 B. 推估法
@@ -827,7 +807,7 @@ D. 敘述覆蓋
 看到過去趨勢往未來延伸：
   用推估法
 
-看到多位專家匿名或集體討論：
+看到專家各自估算、討論差異後再獨立重估至共識：
   想廣義德菲法
 
 看到樂觀、最可能、悲觀：
@@ -866,7 +846,7 @@ D. 敘述覆蓋
 <hr class="sec-divider">
 <p><em>本單元完成 <span class="ok">✓</span></em> <em>版本：1.1 | 更新日期：2026-07-12</em></p></section>
     </article>
-    <div class="checklist"><h4>✅ 本課任務</h4><label><input type="checkbox" data-key="0"><span class="box"></span><span class="txt">看懂「如何估算測試需要花多少時間和資源，以及四種不同的估」</span></label><label><input type="checkbox" data-key="1"><span class="box"></span><span class="txt">把核心觀念全部勾完</span></label><label><input type="checkbox" data-key="2"><span class="box"></span><span class="txt">記住考試重點</span></label><label><input type="checkbox" data-key="3"><span class="box"></span><span class="txt">用「考試一定出三點估計計算題，公式必背：分子…」記憶法複習</span></label></div>
+    <div class="checklist"><h4>✅ 本課任務</h4><label><input type="checkbox" data-key="0"><span class="box"></span><span class="txt">看懂「如何估算測試需要花多少時間和資源，以及四種不同的估」</span></label><label><input type="checkbox" data-key="1"><span class="box"></span><span class="txt">把核心觀念全部勾完</span></label><label><input type="checkbox" data-key="2"><span class="box"></span><span class="txt">記住考試重點</span></label><label><input type="checkbox" data-key="3"><span class="box"></span><span class="txt">用「依題意選估計法：三點估計常用加權 1、4、1 除以 6」記憶法複習</span></label></div>
     <div class="notes">
       <h4>📝 我的筆記</h4>
       <textarea data-note placeholder="寫一兩句心得、疑問、想記住的關鍵字…（自動儲存）"></textarea>

@@ -42,7 +42,8 @@
 </section>
 <section class="ls"><h2 id="19-1-風險定義-必背"><span class="sec-num">03</span> 19.1 風險定義 ⭐⭐⭐（必背）</h2>
 <h3 id="風險的兩大要素">風險的兩大要素</h3>
-<pre><code>風險 = 發生機率 × 影響程度
+<pre><code>風險是可能造成負面後果的事件或情況。
+評估風險等級要考慮發生機率與影響，定量時可將兩者相乘。
 
 兩者缺一不可！</code></pre>
 <p><strong>範例</strong>：</p>
@@ -68,7 +69,7 @@
   ✓ 安全漏洞
   ✓ 使用者體驗差
   ✓ 架構不佳</code></pre>
-<p><strong>2. 專案風險（規劃風險）</strong>：</p>
+<p><strong>2. 專案風險（影響專案管理與控制）</strong>：</p>
 <pre><code>定義：
   與專案管理控制相關的風險
 
@@ -83,11 +84,11 @@
 <pre><code>「下列何者非產品風險？」
 
 解題：
-  只要記住產品風險定義
-  其他都是專案風險</code></pre>
-<p><strong>測試只能解決</strong>：</p>
-<pre><code>產品風險 ✓
-專案風險 ✗</code></pre>
+  先判斷是否威脅產品品質，再看是否威脅專案進度、成本或範圍。
+  若選項只是措施或既定目標，不要硬歸為風險。</code></pre>
+<p><strong>測試與風險的關係</strong>：</p>
+<pre><code>適切測試可降低產品風險，但不保證消除。
+遇到專案風險，團隊也可調整測試時程或資源，以減少衝擊。</code></pre>
 <hr class="sec-divider">
 </section>
 <section class="ls"><h2 id="19-3-風險評估"><span class="sec-num">05</span> 19.3 風險評估 ⭐⭐</h2>
@@ -145,17 +146,17 @@
 <h3 id="實施步驟">實施步驟</h3>
 <pre><code>1. 識別風險
 2. 評估風險等級
-3. 排序測試案例
-4. 分配測試資源</code></pre>
+3. 決定測試範圍、深度、技術與執行順序，配置資源
+4. 採取應對措施，追蹤成效及新風險，必要時修正評估。</code></pre>
 <hr class="sec-divider">
 </section>
 <section class="ls"><h2 id="19-6-考試重點整理"><span class="sec-num">08</span> 19.6 考試重點整理 ⭐⭐⭐</h2>
 <h3 id="必背內容">必背內容</h3>
-<p><strong>1. 風險定義</strong>：</p>
-<pre><code>機率 × 影響</code></pre>
+<p><strong>1. 風險與風險等級</strong>：</p>
+<pre><code>風險指可能導致損害的事件或狀況。定量風險等級可用機率 × 影響；定性則可用矩陣。</code></pre>
 <p><strong>2. 風險分類</strong>：</p>
-<pre><code>產品風險（測試可解決）
-專案風險（測試不能解決）</code></pre>
+<pre><code>產品風險：威脅產品品質，例如回應過慢。
+專案風險：威脅專案目標，例如時程延誤。</code></pre>
 <p><strong>3. 應對策略</strong>：</p>
 <pre><code>接受、轉移、應變、舒緩
 測試 = 舒緩</code></pre>
@@ -165,7 +166,7 @@
   這是品質特徵問題嗎？
 
 是 → 產品風險
-否 → 專案風險</code></pre>
+否 → 另查是否影響專案管理與控制；有此威脅才列為專案風險。</code></pre>
 <hr class="sec-divider">
 </section>
 <section class="ls"><h2 id="課後練習"><span class="sec-num">09</span> 課後練習</h2>
@@ -182,11 +183,13 @@ d) 預算削減
 機率：高
 影響：高
 
-舒緩方法：
-  □ 應用等價劃分設計測試
-  □ 應用邊界值分析
-  □ 執行決策表測試
-  □ 增加測試覆蓋率</code></pre>
+哪些做法有助於降低此風險？（可複選，本例四項都有幫助）
+  □ 依商品優惠資格分區測試
+  □ 檢查滿額門檻上下相鄰金額
+  □ 以決策表驗證折扣能否併用
+  □ 補測尚未涵蓋的購物車計價規則
+
+提醒：只提高與計價無關頁面的覆蓋率，不一定能降低這個風險。</code></pre>
 <hr class="sec-divider">
 </section>
 <section class="ls"><h2 id="學習檢核"><span class="sec-num">10</span> 學習檢核</h2>

@@ -89,7 +89,7 @@
   S4: 已完成</code></pre>
 <h4 id="2-轉換-Transition">2. 轉換（Transition）</h4>
 <p><strong>定義</strong>：</p>
-<div class="callout cl-tip">從一個狀態變化到另一個狀態</div>
+<div class="callout cl-tip">事件觸發的狀態轉換，目標可以是其他狀態，也可以回到原狀態</div>
 <p><strong>圖形表示</strong>：</p>
 <ul><li>箭頭（→）</li><li>有方向性 ⭐⭐⭐</li></ul>
 <p><strong>重要觀念</strong>：</p>
@@ -163,7 +163,7 @@ S1不會憑空變成S2
 
 本課 ASCII 圖為了排版清楚，會用方框表示狀態</code></pre>
 <p><strong>轉換</strong>：</p>
-<pre><code>S1 --[事件[條件]/結果]--&gt; S2</code></pre>
+<pre><code>S1 -- 事件 [條件] / 動作 --&gt; S2（條件與動作可省略）</code></pre>
 <h3 id="狀態圖範例">狀態圖範例</h3>
 <h4 id="範例1-及格-不及格系統">範例1：及格/不及格系統</h4>
 <p><strong>簡單狀態圖</strong>：</p>
@@ -254,10 +254,12 @@ S1     S2
 <h3 id="完整範例-客房訂房系統">完整範例：客房訂房系統</h3>
 <p><strong>狀態圖</strong>：</p>
 <pre><code>  ● → S1:申請中
-       ↓ [有空房]     ↓ [無空房]
-    S2:已確認      S3:候補中
-       ↓ [付款]     ↓ [有空房]
-       END    ←───────┘</code></pre>
+  S1 -- 有空房 → S2:已確認
+  S1 -- 無空房 → S3:候補中
+  S3 -- 有空房 → S2
+  S2 -- 付款 → END
+  S2 -- 取消 → END
+  S3 -- 取消 → END</code></pre>
 <p><strong>狀態表</strong>：</p>
 <pre><code>              有空房  無空房  付款  取消
 S1:申請中      S2     S3     -     -
@@ -287,7 +289,7 @@ END           -      -      -     -</code></pre>
 覆蓋：4個狀態
 覆蓋率：4/4 = 100%</code></pre>
 <p><strong>最小測試數</strong>：</p>
-<pre><code>通常1個測試案例就能達到100%狀態覆蓋
+<pre><code>若有一條可行路徑經過所有狀態，一個案例就夠；否則需多條路徑
 
 方法：
   找一條路徑經過所有狀態</code></pre>
@@ -301,15 +303,14 @@ END           -      -      -     -</code></pre>
 <p><strong>定義</strong>：</p>
 <div class="callout cl-tip">測試的有效轉換數 / 總有效轉換數</div>
 <p><strong>什麼是有效轉換？</strong></p>
-<pre><code>有箭頭的轉換 = 有效轉換
-沒箭頭的轉換 = 無效轉換</code></pre>
+<pre><code>有效轉換：某狀態下，事件及其條件對應到已定義的轉換。
+無效轉換：狀態表中指定的狀態與事件組合沒有定義有效轉換。</code></pre>
 <p><strong>公式</strong>：</p>
 <pre><code>有效轉換覆蓋率 = 測試的箭頭數 / 總箭頭數 × 100%</code></pre>
 <p><strong>範例</strong>：</p>
 <pre><code>狀態圖：
-  S1 → S2 → S3 → S4
-       ↓         ↑
-       └─────────┘
+  S1 → S2 ⇄ S3 → S4
+       ↺（S2 自我轉換）
 
 箭頭數（有效轉換）= 5
   1. S1→S2
@@ -322,7 +323,7 @@ END           -      -      -     -</code></pre>
 
 答案：看能否一條路徑走完所有箭頭
 
-可能需要：2-3個測試案例</code></pre>
+本例只需 1 案：S1→S2→S2→S3→S2→S3→S4。</code></pre>
 <h4 id="覆蓋率3-所有轉換覆蓋">覆蓋率3：所有轉換覆蓋</h4>
 <p><strong>定義</strong>：</p>
 <div class="callout cl-tip">(有效轉換 + 無效轉換) 覆蓋率</div>
@@ -332,7 +333,7 @@ END           -      -      -     -</code></pre>
 所有轉換數 = 有效轉換 + 無效轉換</code></pre>
 <p><strong>無效轉換</strong>：</p>
 <pre><code>定義：
-  沒有箭頭的轉換
+  在特定狀態下，嘗試某事件（含約束）時沒有對應的有效轉換
   系統不應該發生的轉換
 
 為什麼要測？
@@ -390,9 +391,7 @@ S1 → S2
   箭頭數量 = 0-Switch 數量</code></pre>
 <p><strong>範例</strong>：</p>
 <pre><code>狀態圖：
-  S1 → S2 → S3
-       ↓     ↑
-       └─────┘
+  S1 → S2 ⇄ S3
 
 0-Switch（箭頭）：
   1. S1→S2 ✓
@@ -437,11 +436,8 @@ S1 → S2 → S3 → S4
     ↑
   特定路徑才觸發的Bug</code></pre>
 <p><strong>考試範圍 ⚠️</strong>：</p>
-<pre><code>Foundation考試：
-  最多考到 1-Switch
-
-不會考：
-  2-Switch, 3-Switch...</code></pre>
+<pre><code>CTFL v4.0.1 列出全狀態、有效轉換（0-switch）和全轉換覆蓋。
+本節的 1-switch 以上序列屬延伸練習，非大綱列明要求。</code></pre>
 <hr class="sec-divider">
 </section>
 <section class="ls"><h2 id="13-7-狀態轉換測試案例設計"><span class="sec-num">09</span> 13.7 狀態轉換測試案例設計 ⭐⭐⭐</h2>
@@ -457,9 +453,8 @@ S1 → S2 → S3 → S4
   找第二條補足未覆蓋的</code></pre>
 <p><strong>範例</strong>：</p>
 <pre><code>狀態圖：
-  S0 → S1 → S2 → S3 → S4
-       ↓         ↑
-       └─────────┘
+  S0 → S1 → S2 ⇄ S3 → S4
+            ↺（S2 自我轉換）
 
 有效轉換：
   1. S0→S1
@@ -470,13 +465,9 @@ S1 → S2 → S3 → S4
   6. S3→S2
 
 設計：
-  TC1: S0→S1→S2→S3→S4
-    ↑ 覆蓋：1,2,3,4
-
-  TC2: S0→S1→S2→S2→S3→S2→...
-    ↑ 覆蓋：5,6
-
-  最少2個測試案例</code></pre>
+  TC1: S0→S1→S2→S2→S3→S2→S3→S4
+  依序走過 1、2、5、3、6、3、4；涵蓋所有 6 條。
+  最少 1 個測試案例。</code></pre>
 <h4 id="方法2-系統化枚舉">方法2：系統化枚舉</h4>
 <p><strong>步驟</strong>：</p>
 <pre><code>1. 列出所有有效轉換
@@ -497,7 +488,7 @@ S1 → S2 → S3 → S4
 <section class="ls"><h2 id="13-8-覆蓋率計算實例"><span class="sec-num">10</span> 13.8 覆蓋率計算實例 ⭐⭐⭐</h2>
 <h3 id="實例1-狀態覆蓋">實例1：狀態覆蓋</h3>
 <p><strong>題目</strong>：</p>
-<pre><code>狀態圖有3個狀態：S1, S2, S3
+<pre><code>狀態圖有一條可行路徑 S1 → S2 → S3，且只有這三個狀態。
 問：最少需要幾個測試案例達到100%？</code></pre>
 <p><strong>解答</strong>：</p>
 <pre><code>答案：1個
@@ -584,11 +575,11 @@ Step 2：數無效轉換
   TC6: 完成後能否取消？（應失敗）</code></pre>
 <h3 id="案例2-ATM狀態">案例2：ATM狀態</h3>
 <p><strong>狀態圖</strong>：</p>
-<pre><code>  待機 → 插卡 → 驗證PIN
-         ↓       ↓[正確]  ↓[錯誤3次]
-        退卡    交易     鎖卡
-                 ↓
-                退卡</code></pre>
+<pre><code>  待機 -- 插卡 → 驗證 PIN（錯誤計數歸零）
+  驗證 PIN -- 輸錯 [累計未滿 3 次] → 驗證 PIN
+  驗證 PIN -- 輸錯 [累計達 3 次] → 鎖卡
+  驗證 PIN -- 正確 → 交易 -- 完成 → 退卡
+  驗證 PIN -- 取消 → 退卡</code></pre>
 <p><strong>重點測試</strong>：</p>
 <pre><code>✓ PIN輸入錯誤1次 → 繼續
 ✓ PIN輸入錯誤2次 → 繼續
@@ -653,28 +644,23 @@ Step 4：計算
 <pre><code>觀察：
   ✓ 有沒有自我轉換（要特別測）
   ✓ 有沒有雙向（要來回測）
-  ✓ 有沒有分支（要分開測）</code></pre>
+  ✓ 有沒有分支（若可繞回來，同一案例也可以走到不同分支）</code></pre>
 <h3 id="題型3-判斷可行路徑-K3">題型3：判斷可行路徑（K3）</h3>
 <p><strong>題目範例</strong>：</p>
-<pre><code>給四個事件序列，問哪個可行？
+<pre><code>起始為空，最多容納 3 件。Add 加 1 件，Remove 減 1 件，不能超量或變成負數。哪個序列每一步都可行？
 
 選項A: Add, Add, Add, Remove
 選項B: Add, Add, Add, Add
 選項C: Remove, Add, Add
 選項D: Add, Remove, Remove</code></pre>
 <p><strong>解法</strong>：</p>
-<pre><code>根據狀態圖：
-  逐步模擬每個選項
+<pre><code>依序記下每一步後的件數：
+A：1、2、3、2，全部在 0–3，正確。
+B：第四步超過上限。
+C：第一步就從空箱取件。
+D：第二步已清空，第三步不能再取。
 
-選項A：
-  Add → OK
-  Add → OK
-  Add → 滿了，不能再Add → ✗
-
-選項B：
-  第4個Add可能不可行 → 檢查
-
-依此類推...</code></pre>
+答案：A</code></pre>
 <h3 id="題型4-覆蓋率計算-K3">題型4：覆蓋率計算（K3）</h3>
 <p><strong>題目</strong>：</p>
 <pre><code>狀態圖有7個有效轉換
@@ -955,7 +941,7 @@ K3覆蓋率計算：1-2分鐘
 <h3 id="核心概念">核心概念</h3>
 <p>✅ 狀態轉換測試適合「目前狀態會影響下一步」的系統 ✅ 狀態圖用圓圈表示狀態、箭頭表示有效轉換 ✅ 狀態表能列出有效與無效轉換 ✅ 有效轉換覆蓋就是 0-switch 覆蓋 ✅ 全轉換覆蓋比有效轉換覆蓋更強，因為包含無效轉換</p>
 <h3 id="考試要點">考試要點</h3>
-<div class="callout cl-exam">📝 <strong>必考</strong>：狀態、轉換、事件的定義（K1） 📝 <strong>必考</strong>：狀態圖與狀態表差異（K2） 📝 <strong>必考</strong>：狀態覆蓋、有效轉換覆蓋、全轉換覆蓋的強度關係（K2） 📝 <strong>必考</strong>：覆蓋率與 N-switch 計算（K3）</div>
+<div class="callout cl-exam">📝 <strong>必考</strong>：狀態、轉換、事件的定義（K1） 📝 <strong>必考</strong>：狀態圖與狀態表差異（K2） 📝 <strong>必考</strong>：狀態覆蓋、有效轉換覆蓋、全轉換覆蓋的強度關係（K2） 📝 <strong>必考</strong>：依狀態模型推導測試案例（K3）；1-switch 以上為延伸練習</div>
 <h3 id="證照準備">證照準備</h3>
 <ul><li>[ ] 熟記狀態圖與狀態表的差異</li><li>[ ] 能從狀態圖數出有效轉換</li><li>[ ] 能從狀態表找出無效轉換</li><li>[ ] 會計算狀態覆蓋、有效轉換覆蓋、全轉換覆蓋</li><li>[ ] 能判斷 0-switch、1-switch 的序列</li></ul>
 <h3 id="下一步學習">下一步學習</h3>

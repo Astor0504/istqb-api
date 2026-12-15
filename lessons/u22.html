@@ -31,7 +31,7 @@
     <h1>ISTQB 模擬試題與解析</h1>
     <div class="progress"><span></span></div>
     <div class="progress-label">本課進度 0 / 4</div>
-    <div class="tldr"><strong>TL;DR — 30 秒看懂</strong><p style="margin:6px 0 0">完整的模擬考試與解題技巧，幫你在考試前確認學習成效。</p></div>
+    <div class="tldr"><strong>TL;DR — 30 秒看懂</strong><p style="margin:6px 0 0">40 題自製綜合練習與解題技巧，題型及章節分配不完全等同正式考試。</p></div>
     <article class="md-body">
 <div class="lesson-meta"><span class="meta-pill">📖 約 15 分鐘</span><span class="meta-pill">🧩 5 個段落</span><span class="meta-pill">🎯 結構化學習版</span></div>
 <section class="ls"><h2 id="單元22-ISTQB-CTFL-4-0-模擬試題與詳解"><span class="sec-num">01</span> 單元22：ISTQB CTFL 4.0 模擬試題與詳解</h2>
@@ -45,11 +45,11 @@
 <hr class="sec-divider">
 <p><strong>Q2. Error、Defect、Failure 的正確因果關係為何？</strong> [K2]</p>
 <p>a) Failure → Defect → Error b) Error → Failure → Defect c) Error → Defect → Failure d) Defect → Error → Failure</p>
-<p><strong>答案：C</strong> <strong>解析</strong>：人為錯誤(Error)產生缺陷(Defect)，缺陷導致失效(Failure)。</p>
+<p><strong>答案：C</strong> <strong>解析</strong>：人為錯誤可能引入缺陷；在符合觸發條件時，缺陷可能導致失效。</p>
 <hr class="sec-divider">
 <p><strong>Q3. 根據測試原則，以下何者正確？</strong> [K2]</p>
 <p>a) 窮舉測試是可行的 b) 測試可以證明軟體沒有缺陷 c) 缺陷會群集在某些模組 d) 相同的測試永遠有效</p>
-<p><strong>答案：C</strong> <strong>解析</strong>：原則4「缺陷群集效應」- 80/20法則，20%的模組包含80%的缺陷。</p>
+<p><strong>答案：C</strong> <strong>解析</strong>：原則4「缺陷群集效應」- 缺陷經常集中在少數元件；80／20 是理解集中現象的例子，不是固定配額。</p>
 <hr class="sec-divider">
 <p><strong>Q4. 「無缺陷謬論」指的是什麼？</strong> [K2]</p>
 <p>a) 軟體永遠不可能有缺陷 b) 零缺陷不等於產品成功 c) 測試可以找到所有缺陷 d) 缺陷是不可避免的</p>
@@ -59,9 +59,9 @@
 <p>a) 檢測導向 b) 預防導向 c) 修復缺陷 d) 執行測試</p>
 <p><strong>答案：B</strong> <strong>解析</strong>：QA是預防導向（流程改善），QC是檢測導向（發現問題），測試是QC的一部分。</p>
 <hr class="sec-divider">
-<p><strong>Q6. ISO 25010 定義了幾個產品品質特徵？</strong> [K1]</p>
+<p><strong>Q6. ISO/IEC 25010:2023 的產品品質模型定義了幾個品質特徵？</strong> [K1]</p>
 <p>a) 7 個 b) 8 個 c) 9 個 d) 10 個</p>
-<p><strong>答案：C</strong> <strong>解析</strong>：功能適用性、效能效率、相容性、互動能力(Usability)、可靠性、安全性、可維護性、彈性(Flexibility)、安全保障性(Safety)，共9個。</p>
+<p><strong>答案：C</strong> <strong>解析</strong>：功能適用性、效能效率、相容性、互動能力（Interaction Capability；舊版稱 Usability）、可靠性、安全性、可維護性、彈性(Flexibility)、安全保障性(Safety)，共9個。</p>
 <hr class="sec-divider">
 <p><strong>Q7. 驗證(Verification)與確認(Validation)的差異為何？</strong> [K2]</p>
 <p>a) 驗證檢查是否符合使用者需求，確認檢查是否符合規格 b) 驗證檢查是否符合規格，確認檢查是否符合使用者需求 c) 兩者相同 d) 驗證是動態測試，確認是靜態測試</p>
@@ -69,7 +69,7 @@
 <hr class="sec-divider">
 <p><strong>Q8. 測試左移(Shift Left)的主要好處是？</strong> [K2]</p>
 <p>a) 減少測試人員數量 b) 早期發現問題，降低修復成本 c) 讓開發人員不用測試 d) 取消系統測試</p>
-<p><strong>答案：B</strong> <strong>解析</strong>：測試左移強調越早測試越好，早期發現的缺陷修復成本較低（1:30-100倍）。</p>
+<p><strong>答案：B</strong> <strong>解析</strong>：測試左移強調越早測試越好，較早在對應的工作產品找出問題，通常能降低後續重工與修復成本。</p>
 <hr class="sec-divider">
 <h3 id="第二章-SDLC-中的測試-5題">第二章：SDLC 中的測試（5題）</h3>
 <p><strong>Q9. 下列何者「不是」SDLC模型的類別？</strong> [K1]</p>
@@ -84,9 +84,9 @@
 <p>a) 3 個 b) 4 個 c) 5 個 d) 6 個</p>
 <p><strong>答案：C</strong> <strong>解析</strong>：5個測試層級：單元測試、元件整合測試、系統測試、系統整合測試、驗收測試。</p>
 <hr class="sec-divider">
-<p><strong>Q12. 元件整合測試由誰負責執行？</strong> [K2]</p>
-<p>a) 測試人員 b) 開發人員 c) 使用者 d) 專案經理</p>
-<p><strong>答案：B</strong> <strong>解析</strong>：元件整合測試（系統內部整合）由開發人員負責；系統整合測試（外部系統整合）由測試人員負責。</p>
+<p><strong>Q12. 元件整合測試最關注什麼？</strong> [K2]</p>
+<p>a) 使用者是否接受系統 b) 系統內元件間的介面與互動 c) 與外部服務的連線 d) 完整系統的端到端能力</p>
+<p><strong>答案：B</strong> <strong>解析</strong>：元件整合著重元件間互動；系統整合關注與其他系統或外部服務的互動。</p>
 <hr class="sec-divider">
 <p><strong>Q13. TDD的核心概念是？</strong> [K2]</p>
 <p>a) 先寫程式碼，再寫測試 b) 先寫測試，再寫程式碼 c) 不需要測試 d) 測試和開發同時進行</p>
@@ -105,7 +105,7 @@
 <p>a) 檢閱 b) 技術審查 c) 演練導覽 d) 非正式審查</p>
 <p><strong>答案：C</strong> <strong>解析</strong>：Walkthrough（演練導覽）由作者主導，目的是教育訓練、達成共識。</p>
 <hr class="sec-divider">
-<p><strong>Q17. 有效審查的關鍵角色是？</strong> [K2]</p>
+<p><strong>Q17. 如果審查需要開會，哪一角色負責確保討論順利進行？</strong> [K2]</p>
 <p>a) 管理者 b) 作者 c) 主持人 d) 記錄者</p>
 <p><strong>答案：C</strong> <strong>解析</strong>：主持人(Facilitator/Moderator)確保會議有效進行，是有效審查的關鍵角色。</p>
 <hr class="sec-divider">
@@ -118,7 +118,7 @@
 <p>a) 等價劃分 b) 邊界值分析 c) 分支測試 d) 決策表測試</p>
 <p><strong>答案：C</strong> <strong>解析</strong>：分支測試(Branch Testing)是白箱測試技術。黑箱技術：等價劃分、邊界值分析、決策表、狀態轉換。</p>
 <hr class="sec-divider">
-<p><strong>Q20. 年齡欄位為20-100，使用等價劃分應分為幾類？</strong> [K2]</p>
+<p><strong>Q20. 只考慮整數年齡，欄位分別處理低於20、20至100、高於100三種情形，應分成幾個等價分區？</strong> [K2]</p>
 <p>a) 2 類 b) 3 類 c) 4 類 d) 5 類</p>
 <p><strong>答案：B</strong> <strong>解析</strong>：一個區間分三類：無效(&lt;20)、有效(20-100)、無效(&gt;100)。</p>
 <hr class="sec-divider">
@@ -130,17 +130,17 @@
 <p>a) 0, 10 b) -1, 0, 10, 11 c) 0, 5, 10 d) -1, 0, 5, 10, 11</p>
 <p><strong>答案：B</strong> <strong>解析</strong>：二值法：每個邊界取兩個值（邊界值+比它小/大的最近值）。0的兩值：-1,0；10的兩值：10,11。</p>
 <hr class="sec-divider">
-<p><strong>Q23. 三值法比二值法多測試什麼？</strong> [K2]</p>
-<p>a) 邊界外的值 b) 邊界內側的值 c) 中間值 d) 隨機值</p>
-<p><strong>答案：B</strong> <strong>解析</strong>：三值法額外測試邊界內側的值（如範圍0-10，三值法多測1和9）。</p>
+<p><strong>Q23. 0–10 為有效的整數區間，兩側相鄰無效分區都可再向外取值。相對二值法，三值法多測哪些值？</strong> [K3]</p>
+<p>a) -1、11 b) -2、1、9、12 c) 5 d) 0、10</p>
+<p><strong>答案：B</strong> <strong>解析</strong>：從四個分區邊界 -1、0、10、11 各取兩側最近整數，去除重複後新增 -2、1、9、12。</p>
 <hr class="sec-divider">
-<p><strong>Q24. 3個條件各有2個值，決策表有幾個規則？</strong> [K3]</p>
+<p><strong>Q24. 3個條件各有2個值，全部組合均可行且不合併，完整決策表有幾個規則？</strong> [K3]</p>
 <p>a) 6 b) 8 c) 9 d) 12</p>
 <p><strong>答案：B</strong> <strong>解析</strong>：決策規則數=各條件值數相乘：2×2×2=8。</p>
 <hr class="sec-divider">
 <p><strong>Q25. 決策規則數量與什麼「無關」？</strong> [K2]</p>
 <p>a) 條件數量 b) 條件的可能值 c) 結果數量 d) 以上皆非</p>
-<p><strong>答案：C</strong> <strong>解析</strong>：決策規則只看條件的組合，與結果數量無關。</p>
+<p><strong>答案：C</strong> <strong>解析</strong>：未合併且各組合可行的完整表，欄數由條件值組合決定，不直接乘上動作種類數。</p>
 <hr class="sec-divider">
 <p><strong>Q26. 狀態轉換測試中，0-Switch等同於？</strong> [K2]</p>
 <p>a) 狀態覆蓋 b) 有效轉換覆蓋 c) 無效轉換覆蓋 d) 所有轉換覆蓋</p>
@@ -183,7 +183,7 @@
 <p>a) 優先性 &gt; 依賴關係 b) 依賴關係 &gt; 優先性 c) 兩者無關 d) 視情況而定</p>
 <p><strong>答案：B</strong> <strong>解析</strong>：依賴關係必須先滿足，才能考慮優先性。不滿足依賴=無法執行。</p>
 <hr class="sec-divider">
-<p><strong>Q36. 缺陷報告「必須」包含？</strong> [K1]</p>
+<p><strong>Q36. 發生可重現的操作問題時，缺陷報告通常應包含哪項有助於重現的資訊？</strong> [K1]</p>
 <p>a) 程式碼修復方法 b) 重現步驟 c) 開發人員姓名 d) 成本估計</p>
 <p><strong>答案：B</strong> <strong>解析</strong>：缺陷報告必須包含重現步驟，讓開發人員能夠重現問題。</p>
 <hr class="sec-divider">
@@ -202,7 +202,7 @@
 <hr class="sec-divider">
 <p><strong>Q40. 下列何者最適合自動化？</strong> [K2]</p>
 <p>a) 探索性測試 b) 迴歸測試 c) 可用性測試 d) 一次性測試</p>
-<p><strong>答案：B</strong> <strong>解析</strong>：迴歸測試重複執行頻率高，自動化投資報酬率最高。</p>
+<p><strong>答案：B</strong> <strong>解析</strong>：高頻且結果可判定的迴歸檢查，通常可優先估算自動化效益，再與維護成本比較。</p>
 <hr class="sec-divider">
 </section>
 <section class="ls"><h2 id="答案速查表"><span class="sec-num">03</span> 答案速查表</h2>
@@ -292,14 +292,12 @@
 答案：0.4, 0.5, 10.0, 10.1（4個值）</code></pre>
 <hr class="sec-divider">
 <p><strong>BVA-3. 範圍：20-100，精確度：1</strong></p>
-<p>已達成二值法100%（測試：19,20,100,101） 問：升級到三值法需額外測哪些值？</p>
+<p>有效輸入為20至100的整數，兩側無效分區也包含18與102。已用19、20、100、101達到兩個分區界面的二值法100%覆蓋。問：升級為三值法還要測哪些值？</p>
 <p><strong>解答</strong>：</p>
-<pre><code>三值法需要：
-  邊界1：19, 20, 21
-  邊界2：99, 100, 101
-
-已有：19, 20, 100, 101
-額外需要：21, 99</code></pre>
+<pre><code>兩側相鄰無效分區的邊界也算。
+對 19、20、100、101 各取本身與相鄰整數，去除重複後得到：
+18、19、20、21、99、100、101、102。
+原有 19、20、100、101，額外需要 18、21、99、102。</code></pre>
 <hr class="sec-divider">
 <p><strong>BVA-4. 覆蓋率計算</strong></p>
 <p>範圍：10-50，精確度：1 測試值：10, 30, 50 問：二值法覆蓋率？</p>
@@ -315,8 +313,8 @@
 </section>
 <section class="ls"><h2 id="Part-3-決策表規則數計算"><span class="sec-num">11</span> Part 3：決策表規則數計算</h2>
 <h3 id="公式">公式</h3>
-<pre><code>規則數 = 各條件可能值相乘
-（與結果數量無關！）</code></pre>
+<pre><code>未合併、未刪除組合的完整表組合數 = 各條件可能值相乘。
+覆蓋率則以表中可行的規則欄計算。</code></pre>
 <h3 id="練習題">練習題</h3>
 <p><strong>DT-1. 基本計算</strong></p>
 <p>C1: 2個值 C2: 3個值 C3: 2個值 問：規則數？</p>
@@ -374,25 +372,18 @@ TC2: S1→S2→S4（覆蓋1個新轉換）
 <pre><code>覆蓋率 = 執行到的分支數 / 總分支數 × 100%</code></pre>
 <h3 id="練習題">練習題</h3>
 <p><strong>WB-1. 敘述覆蓋</strong></p>
-<pre><code>1  x = 5
-2  if (x &gt; 0)
+<pre><code>輸入 x
+1  y = 0
+2  if x &gt; 0:
 3    y = 10
 4  print(y)</code></pre>
-<p>TC: x=5 問：敘述覆蓋率？</p>
-<p><strong>解答</strong>：</p>
-<pre><code>執行：1→2→3→4（全部）
-覆蓋率 = 4/4 = 100%</code></pre>
+<p>以 x=5 執行，四個列出的可執行敘述皆經過，敘述覆蓋為 4/4 = 100%。</p>
 <hr class="sec-divider">
-<p><strong>WB-2. 分支覆蓋</strong></p>
-<p>同上程式碼 TC: x=5 問：分支覆蓋率？</p>
-<p><strong>解答</strong>：</p>
-<pre><code>分支：2→3(真), 2→4(假)
-TC執行：2→3→4
-
-覆蓋：2→3(真) ✓, 2→4(假) ✗
-覆蓋率 = 1/2 = 50%
-
-需TC2: x=-1 才能100%</code></pre>
+<p><strong>WB-2. 分支覆蓋（按題給的控制流程圖計算）</strong></p>
+<pre><code>以行號 1、2、3、4 為節點，不另計入口、出口與讀取輸入。
+依此模型，圖有四條邊：1→2、2→3、2→4、3→4。
+x=5 經過 1→2、2→3、3→4，覆蓋 3/4。
+加入 x=-1，補經 2→4，整組達 4/4。</code></pre>
 <hr class="sec-divider">
 <p><strong>WB-3. 包含關係</strong></p>
 <p>100%分支覆蓋達成後，敘述覆蓋一定是多少？</p>
@@ -446,20 +437,20 @@ SD = (21 - 5) / 6 = 16/6 ≈ 2.67天</code></pre>
 ⚠️ 一個區間分三類（不是兩類）</code></pre>
 <h3 id="2-邊界值陷阱">2. 邊界值陷阱</h3>
 <pre><code>⚠️ 依精確度取值，不要死背±1
-⚠️ 三值法比二值法多「邊界內側」的值</code></pre>
+⚠️ 三值法要看各分區邊界的兩側最近值；可能同時增加有效區內及無效區內的值。</code></pre>
 <h3 id="3-決策表陷阱">3. 決策表陷阱</h3>
 <pre><code>⚠️ 規則數與結果數量無關
 ⚠️ 只看條件的組合</code></pre>
 <h3 id="4-白箱測試陷阱">4. 白箱測試陷阱</h3>
-<pre><code>⚠️ if判斷式本身一定會執行
+<pre><code>⚠️ 只有流程到達 if 時才判斷條件；走過 if 也不代表兩個結果都測過。
 ⚠️ 100%敘述 ≠ 100%分支</code></pre>
 <h3 id="5-三點估計陷阱">5. 三點估計陷阱</h3>
 <pre><code>⚠️ 4m不要忘了乘
-⚠️ SD是(最大-最小)/6，不是(悲觀-樂觀)</code></pre>
+⚠️ 在本章的加權三點估計中，SD =（最悲觀估計 b − 最樂觀估計 a）÷ 6。</code></pre>
 <hr class="sec-divider">
 </section>
 <section class="ls"><h2 id="快速檢核表"><span class="sec-num">17</span> 快速檢核表</h2>
-<div class="table-wrap"><table><thead><tr><th>技術</th><th>分母（覆蓋項目）</th></tr></thead><tbody><tr><td>等價劃分</td><td>等價類別數</td></tr><tr><td>邊界值分析</td><td>邊界值數（×2或×3）</td></tr><tr><td>決策表</td><td>決策規則數</td></tr><tr><td>狀態轉換</td><td>有效轉換數（箭頭數）</td></tr><tr><td>敘述測試</td><td>可執行敘述數</td></tr><tr><td>分支測試</td><td>分支數</td></tr></tbody></table></div>
+<div class="table-wrap"><table><thead><tr><th>技術</th><th>分母（覆蓋項目）</th></tr></thead><tbody><tr><td>等價劃分</td><td>等價類別數</td></tr><tr><td>邊界值分析</td><td>依二值法或三值法選出的不同覆蓋項數（去除重複）</td></tr><tr><td>決策表</td><td>決策規則數</td></tr><tr><td>狀態轉換</td><td>有效轉換數（箭頭數）</td></tr><tr><td>敘述測試</td><td>可執行敘述數</td></tr><tr><td>分支測試</td><td>分支數</td></tr></tbody></table></div>
 <hr class="sec-divider">
 <p><em>版本：ISTQB CTFL 4.0</em> <em>建議：每題練習3遍以上</em></p></section>
     </article>

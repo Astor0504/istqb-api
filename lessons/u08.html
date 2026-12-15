@@ -47,7 +47,7 @@
 <p><strong>靜態測試</strong>：</p>
 <ul><li>軟體不用執行</li><li>檢查文件、程式碼</li><li>早期發現問題</li></ul>
 <p><strong>動態測試</strong>：</p>
-<ul><li>軟體要能執行</li><li>實際運行測試</li><li>中後期進行</li></ul>
+<ul><li>軟體要能執行</li><li>實際運行測試</li><li>一旦有可執行的受測物即可進行</li></ul>
 <h3 id="靜態測試的兩大技術-必考">靜態測試的兩大技術 ⭐⭐⭐ 必考</h3>
 <h4 id="1-審查-Review">1. 審查（Review）</h4>
 <p><strong>特性</strong>：</p>
@@ -67,7 +67,7 @@
 <ol><li>評估工作產品品質</li><li>儘快找到缺陷</li></ol>
 <p><strong>關係</strong>：互補</p>
 <h3 id="主要差異">主要差異</h3>
-<div class="table-wrap"><table><thead><tr><th>項目</th><th>靜態測試</th><th>動態測試</th></tr></thead><tbody><tr><td>執行軟體</td><td><strong>否</strong></td><td><strong>是</strong></td></tr><tr><td>時機</td><td>早期</td><td>中後期</td></tr><tr><td>發現方式</td><td><strong>直接找 Bug</strong></td><td>透過失敗證明 Bug</td></tr><tr><td>成本</td><td>低（早期）</td><td>高（晚期）</td></tr><tr><td>適用對象</td><td>文件、程式碼</td><td>可執行軟體</td></tr></tbody></table></div>
+<div class="table-wrap"><table><thead><tr><th>項目</th><th>靜態測試</th><th>動態測試</th></tr></thead><tbody><tr><td>執行軟體</td><td><strong>否</strong></td><td><strong>是</strong></td></tr><tr><td>時機</td><td>有可分析的工作產品時</td><td>有可執行的受測物時</td></tr><tr><td>發現方式</td><td><strong>直接找缺陷</strong></td><td>觀察失效後調查原因</td></tr><tr><td>成本</td><td>視方法與時機而定</td><td>視方法與時機而定</td></tr><tr><td>適用對象</td><td>文件、程式碼</td><td>可執行軟體</td></tr></tbody></table></div>
 <h3 id="尋找缺陷的方式">尋找缺陷的方式</h3>
 <p><strong>靜態測試</strong>：</p>
 <pre><code>審查程式碼
@@ -79,8 +79,8 @@ Bug（程式錯誤）
 <pre><code>執行程式
   ↓ 發現
 Failure（失敗現象）
-  ↓ 證明
-Bug 存在
+  ↓ 分析原因
+若確認為程式缺陷
   ↓ 找出
 Bug 位置
   ↓ 最後
@@ -196,7 +196,7 @@ Bug 位置
 <hr class="sec-divider">
 </section>
 <section class="ls"><h2 id="8-5-審查流程活動-必考"><span class="sec-num">07</span> 8.5 審查流程活動 ⭐⭐⭐ 必考</h2>
-<h3 id="五個流程活動-順序固定">五個流程活動（順序固定）</h3>
+<h3 id="五個流程活動-順序固定">通用審查的五個活動（依情境調整）</h3>
 <p><strong>記憶</strong>：規啟個審修</p>
 <h4 id="1-規劃-Planning">1. 規劃（Planning）</h4>
 <p><strong>定義</strong>：定義審查目標與範圍</p>
@@ -260,8 +260,8 @@ Bug 位置
   確實是 Bug</code></pre>
 <p><strong>會議產出</strong>：</p>
 <ul><li>確認的缺陷清單</li><li>修復責任分配</li><li>優先順序排定</li></ul>
-<h4 id="5-修復與跟催-Fixing-and-Reporting">5. 修復與跟催（Fixing and Reporting）</h4>
-<p><strong>定義</strong>：修正缺陷並確認完成</p>
+<h4 id="5-修復與跟催-Fixing-and-Reporting">5. 修復與報告（Fixing and Reporting）</h4>
+<p><strong>定義</strong>：逐項記錄缺陷、追蹤修正，達到退出準則時可接受工作產品，並正式報告審查結果</p>
 <p><strong>主要工作</strong>：</p>
 <p><strong>修復階段</strong>：</p>
 <ul><li>作者修正缺陷</li><li>回報修復狀態</li></ul>
@@ -271,9 +271,9 @@ Bug 位置
 <ul><li>審查時間</li><li>發現缺陷數</li><li>修復時間</li><li>用於持續改善</li></ul>
 <h3 id="流程順序-必考">流程順序 ⭐⭐⭐ 必考</h3>
 <p><strong>完整順序</strong>：</p>
-<ol><li>規劃</li><li>審查者啟動</li><li>個人審查</li><li>溝通與分析</li><li>修復與跟催</li></ol>
+<ol><li>規劃</li><li>審查者啟動</li><li>個人審查</li><li>溝通與分析</li><li>修復與報告</li></ol>
 <p><strong>注意</strong>：</p>
-<ul><li>個人審查是<strong>非必要</strong></li><li>其他 4 個通常都要執行</li></ul>
+<ul><li>演練的事前個人審查<strong>可選</strong></li><li>檢閱則走完整流程；其他情況視類型及目的調整</li></ul>
 <p><strong>考試重點</strong>：</p>
 <ul><li>會考順序</li><li><strong>監控不在順序中</strong>（隨時進行）</li></ul>
 <hr class="sec-divider">
@@ -282,10 +282,10 @@ Bug 位置
 <h3 id="六種審查角色">六種審查角色</h3>
 <h4 id="1-管理者-Manager">1. 管理者（Manager）</h4>
 <p><strong>職責</strong>：</p>
-<ul><li>出人</li><li>出錢</li><li>出資源</li></ul>
-<p><strong>特性</strong>：</p>
-<ul><li><strong>不建議參加審查會議</strong></li><li>提供支援即可</li></ul>
-<p><strong>為何不建議參加</strong>：</p>
+<ul><li>決定要審查哪些工作產品</li><li>提供所需人力與時間等資源</li></ul>
+<p><strong>參與方式</strong>：</p>
+<ul><li>是否出席審查會議依情況安排，不出席也仍須決定審查對象並提供資源。</li></ul>
+<p><strong>考慮不出席的可能原因</strong>：</p>
 <pre><code>原因1：可能阻礙自由討論
   - 有老闆在，大家不敢暢所欲言
 
@@ -303,7 +303,7 @@ Bug 位置
 <p><strong>重要性</strong>：</p>
 <div class="callout cl-tip">有效審查的關鍵角色</div>
 <p><strong>考題常考</strong>：</p>
-<div class="callout cl-tip">哪個角色是有效審查的關鍵？ 答案：主持人</div>
+<div class="callout cl-tip">哪個角色負責維持審查會議效率、管理時間與調解分歧？ 答案：主持人</div>
 <h4 id="4-審查者-Reviewer">4. 審查者（Reviewer）</h4>
 <p><strong>職責</strong>：</p>
 <ul><li>審查工作產品</li><li>提出問題</li><li>客觀評論</li></ul>
@@ -446,8 +446,8 @@ Bug 位置
 <p><strong>目的</strong>：</p>
 <ul><li>評估技術品質</li><li>提出解決方案</li><li>給予替代方案</li></ul>
 <p><strong>個人審查</strong>：</p>
-<ul><li><strong>必要</strong></li></ul>
-<h4 id="為何個人審查必要">為何個人審查必要？</h4>
+<ul><li><strong>可依流程安排事前準備</strong></li></ul>
+<h4 id="為何個人審查必要">為何建議事前個人審查？</h4>
 <p><strong>原因</strong>：</p>
 <pre><code>技術審查需要：
   - 思考解決方案
@@ -482,7 +482,7 @@ Bug 位置
 <p><strong>流程</strong>：</p>
 <ul><li><strong>5 個流程活動都要執行</strong></li></ul>
 <p><strong>角色</strong>：</p>
-<ul><li><strong>6 個角色都要有</strong></li><li><strong>各自獨立，不兼任</strong></li></ul>
+<ul><li><strong>依完整審查流程安排職責</strong></li><li><strong>作者不得兼任審查負責人或記錄者</strong></li></ul>
 <p><strong>文件</strong>：</p>
 <ul><li>大量文件產出</li><li>詳細記錄</li></ul>
 <h4 id="度量指標收集">度量指標收集 ⭐</h4>
@@ -505,14 +505,14 @@ Bug 位置
 <hr class="sec-divider">
 </section>
 <section class="ls"><h2 id="8-8-審查類型比較大補帖"><span class="sec-num">10</span> 8.8 審查類型比較大補帖 📋</h2>
-<h3 id="角色參與對照表">角色參與對照表</h3>
+<h3 id="角色參與對照表">角色配置示意（各表勾叉僅示例，不是官方必備或禁止清單）</h3>
 <div class="table-wrap"><table><thead><tr><th>角色</th><th>非正式</th><th>演練</th><th>技術</th><th>檢閱</th></tr></thead><tbody><tr><td>作者</td><td><span class="ok">✓</span></td><td><span class="ok">✓</span></td><td><span class="ok">✓</span></td><td><span class="ok">✓</span></td></tr><tr><td>審查者</td><td><span class="ok">✓</span>（1位）</td><td><span class="ok">✓</span>（1位↑）</td><td><span class="ok">✓</span>（多位）</td><td><span class="ok">✓</span>（多位）</td></tr><tr><td>記錄者</td><td><span class="ng">✗</span></td><td><span class="ok">✓</span></td><td><span class="ok">✓</span></td><td><span class="ok">✓</span></td></tr><tr><td>主持人</td><td><span class="ng">✗</span></td><td><span class="ng">✗</span></td><td><span class="ok">✓</span></td><td><span class="ok">✓</span></td></tr><tr><td>審查負責人</td><td><span class="ng">✗</span></td><td><span class="ng">✗</span></td><td><span class="ok">✓</span></td><td><span class="ok">✓</span></td></tr><tr><td>管理者</td><td><span class="ng">✗</span></td><td><span class="ng">✗</span></td><td><span class="ng">✗</span></td><td><span class="ok">✓</span></td></tr></tbody></table></div>
 <h3 id="流程執行對照表">流程執行對照表</h3>
 <div class="table-wrap"><table><thead><tr><th>流程</th><th>非正式</th><th>演練</th><th>技術</th><th>檢閱</th></tr></thead><tbody><tr><td>規劃</td><td><span class="ng">✗</span></td><td><span class="ok">✓</span></td><td><span class="ok">✓</span></td><td><span class="ok">✓</span></td></tr><tr><td>啟動</td><td><span class="ng">✗</span></td><td><span class="ok">✓</span></td><td><span class="ok">✓</span></td><td><span class="ok">✓</span></td></tr><tr><td>個人審查</td><td><span class="ng">✗</span></td><td>選配</td><td><span class="ok">✓</span></td><td><span class="ok">✓</span></td></tr><tr><td>會議</td><td><span class="ng">✗</span></td><td><span class="ok">✓</span></td><td><span class="ok">✓</span></td><td><span class="ok">✓</span></td></tr><tr><td>修復</td><td><span class="ng">✗</span></td><td><span class="ok">✓</span></td><td><span class="ok">✓</span></td><td><span class="ok">✓</span></td></tr></tbody></table></div>
 <h3 id="文件產出對照表">文件產出對照表</h3>
 <div class="table-wrap"><table><thead><tr><th>文件</th><th>非正式</th><th>演練</th><th>技術</th><th>檢閱</th></tr></thead><tbody><tr><td>查核表</td><td>選配</td><td>選配</td><td>選配</td><td><span class="ok">✓</span></td></tr><tr><td>Issue Log</td><td><span class="ng">✗</span></td><td>選配</td><td><span class="ok">✓</span></td><td><span class="ok">✓</span></td></tr><tr><td>Bug Report</td><td><span class="ng">✗</span></td><td>選配</td><td><span class="ok">✓</span></td><td><span class="ok">✓</span></td></tr><tr><td>度量指標</td><td><span class="ng">✗</span></td><td><span class="ng">✗</span></td><td><span class="ng">✗</span></td><td><span class="ok">✓</span></td></tr></tbody></table></div>
 <h3 id="特色比較表">特色比較表</h3>
-<div class="table-wrap"><table><thead><tr><th>項目</th><th>非正式</th><th>演練</th><th>技術</th><th>檢閱</th></tr></thead><tbody><tr><td>正式程度</td><td>最低</td><td>低</td><td>高</td><td>最高</td></tr><tr><td>成本</td><td>最低</td><td>低</td><td>高</td><td>最高</td></tr><tr><td>時間</td><td>最短</td><td>短</td><td>長</td><td>最長</td></tr><tr><td>主導者</td><td>-</td><td><strong>作者</strong></td><td>主持人</td><td>主持人</td></tr><tr><td>主要目的</td><td>快速發現</td><td><strong>教育訓練</strong></td><td><strong>技術評估</strong></td><td>最嚴謹審查</td></tr></tbody></table></div>
+<div class="table-wrap"><table><thead><tr><th>項目</th><th>非正式</th><th>演練</th><th>技術</th><th>檢閱</th></tr></thead><tbody><tr><td>正式程度</td><td>最低</td><td>低</td><td>高</td><td>最高</td></tr><tr><td>成本</td><td>最低</td><td>低</td><td>高</td><td>最高</td></tr><tr><td>時間</td><td>最短</td><td>短</td><td>長</td><td>最長</td></tr><tr><td>主導者</td><td>-</td><td><strong>作者</strong></td><td>主持人</td><td>主持人</td></tr><tr><td>主要目的</td><td>快速發現</td><td><strong>教育訓練</strong></td><td><strong>技術評估</strong></td><td>找出盡可能多的異常</td></tr></tbody></table></div>
 <h3 id="記憶技巧">記憶技巧 🎯</h3>
 <p><strong>階梯記憶法</strong>：</p>
 <p><strong>角色階梯</strong>：</p>
@@ -643,7 +643,7 @@ Bug 位置
 2. 審查者啟動
 3. 個人審查（非所有類型都必要）
 4. 溝通與分析
-5. 修復與跟催</code></pre>
+5. 修復與報告</code></pre>
 <h3 id="審查角色">審查角色</h3>
 <pre><code>管理者：提供資源
 審查負責人：安排與跟催
@@ -706,7 +706,7 @@ Bug 位置
 <ul><li>[ ] 說明靜態測試的定義</li><li>[ ] 列出審查與靜態分析兩大技術</li><li>[ ] 列出審查流程、角色與類型</li></ul>
 <p>✅ <strong>理解層面（K2）</strong></p>
 <ul><li>[ ] 區分靜態測試與動態測試</li><li>[ ] 解釋 Issue Log 為什麼不等於 Bug Report</li><li>[ ] 說明非正式審查、演練導覽、技術審查、檢閱的差異</li></ul>
-<p>✅ <strong>應用層面（K3）</strong></p>
+<p>✅ <strong>延伸實務練習（第 3 章官方學習目標為 K1、K2）</strong></p>
 <ul><li>[ ] 能依專案風險選擇審查類型</li><li>[ ] 能判斷哪些問題適合用靜態分析工具找</li><li>[ ] 能規劃一次基本審查活動</li></ul>
 <p><strong>預估學習時間</strong>：3小時 <strong>建議練習題數</strong>：12-18題</p>
 <hr class="sec-divider">

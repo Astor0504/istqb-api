@@ -43,18 +43,18 @@
 <section class="ls"><h2 id="16-1-使用者故事概述"><span class="sec-num">03</span> 16.1 使用者故事概述 ⭐⭐⭐</h2>
 <h3 id="什麼是使用者故事">什麼是使用者故事</h3>
 <p><strong>定義</strong> ⚠️：</p>
-<div class="callout cl-tip">使用者故事不是需求本身，而是討論需求的媒介或催化劑</div>
+<div class="callout cl-tip">使用者故事描述對使用者或購買者有價值的功能，並促成需求討論。</div>
 <p><strong>核心概念</strong>：</p>
 <pre><code>傳統需求：
   詳細、完整的需求文件
 
 使用者故事：
-  只有三句話
+  可用角色、目標和價值作為簡短開頭
   用來引發討論
 
 重點：
-  ✗ 不等於需求
-  ✓ 討論需求的工具
+  ✗ 只看卡片上幾句話就當成完整規格
+  ✓ 配合對話與驗收標準釐清需求
   ✓ 達成共識的媒介</code></pre>
 <h3 id="使用者故事格式">使用者故事格式 ⭐⭐⭐</h3>
 <p><strong>標準格式（必背）</strong>：</p>
@@ -124,7 +124,7 @@ So that（價值）：
 <p><strong>定義</strong>：</p>
 <div class="callout cl-tip">透過對話討論使用者故事，達成共識</div>
 <p><strong>誰參與對話？</strong> ⭐⭐⭐（必考）</p>
-<pre><code>必須有3種角色：
+<pre><code>應兼顧三種觀點，常見參與角色如下：
 
 1. 商業角色
    └─ 客戶代表、PO（Product Owner）
@@ -185,9 +185,9 @@ Confirmation：⭐⭐⭐
   ✓ 不互相依賴
 
 範例：
-  ✓ 好：登入功能（獨立）
-  ✗ 壞：必須先完成註冊才能登入
-       （有依賴）</code></pre>
+  ✓ 好：已有測試帳號，可單獨實作與驗收登入
+  ✗ 壞：必須等另一則故事先建立帳戶服務
+       才能交付登入功能</code></pre>
 <p><strong>N - Negotiable（可協商）</strong>：</p>
 <pre><code>使用者故事透過討論產生
 不依賴制式合約
@@ -204,7 +204,7 @@ Confirmation：⭐⭐⭐
 
 答案：
   ✓ 對客戶/使用者有價值
-  ✗ 不是對開發者有價值</code></pre>
+  ✗ 只說開發方便，未交代對使用者或客戶的效益</code></pre>
 <p><strong>E - Estimable（可估計）</strong>：</p>
 <pre><code>可以估計工作量
 
@@ -281,10 +281,10 @@ Confirmation：⭐⭐⭐
 
 兩者都要有！</code></pre>
 <h3 id="驗收標準的用途">驗收標準的用途</h3>
-<p><strong>4大用途 ⭐⭐</strong>：</p>
+<p><strong>5 大用途 ⭐⭐</strong>：定義範疇、達成共識、描述正向與負向情境（見上一節）、作為驗收測試基礎、支援規劃與估計。以下逐項說明其中四項：</p>
 <p><strong>1. 定義範疇</strong></p>
-<pre><code>驗收標準越多 = 範疇越大
-驗收標準越少 = 範疇越小
+<pre><code>以標準的內容界定應交付和不涵蓋的行為，
+不能單憑標準條數比較範疇。
 
 清楚的範疇：
   ✓ 避免範疇蔓延
@@ -297,8 +297,8 @@ Confirmation：⭐⭐⭐
 <p><strong>3. 驗收測試基礎</strong></p>
 <pre><code>驗收標準 → 驗收測試案例
 
-一對一關係：
-  每個驗收標準 = 至少一個測試案例</code></pre>
+追溯關係不限定一對一：
+  單一標準可有多種情境，一個案例也可涵蓋多項標準。</code></pre>
 <p><strong>4. 準確估計</strong></p>
 <pre><code>清楚的驗收標準：
   ✓ 更準確估計工作量
@@ -319,7 +319,9 @@ Confirmation：⭐⭐⭐
 I want to transfer money instantly
 So that I can send money to friends quickly</code></pre>
 <p><strong>驗收標準（規則導向）</strong>：</p>
-<pre><code>AC1：
+<pre><code>先檢查金額：預轉帳金額 ≤ 0 時拒絕並顯示「金額必須&gt;0」，不再檢查餘額。
+僅在金額為正時套用以下兩條規則。
+AC1：
 若使用者帳戶餘額 ≥ 預轉帳金額
 則：
   - 系統應完成該筆轉帳
@@ -476,11 +478,11 @@ Step 4：執行測試，確認通過</code></pre>
 <h3 id="ATDD與BDD的關係">ATDD與BDD的關係</h3>
 <p><strong>BDD（行為驅動開發）</strong>：</p>
 <pre><code>關係：
-  ATDD著重在驗收測試層級
-  BDD著重在系統測試層級
+  ATDD 依驗收標準先設計測試，據此開發
+  BDD 用易懂的行為情境說明期望結果，不限於系統測試
 
 共同點：
-  ✓ 都用Given/When/Then
+  ✓ 都在實作前定義測試；Given/When/Then 是 BDD 常見格式，並非兩者硬性規定
   ✓ 都強調自然語言
   ✓ 都促進溝通
 
@@ -598,10 +600,14 @@ When 點擊某筆訂單
 Then 系統顯示該訂單詳情
   And 包含所有商品的名稱、價格、數量
 
-測試AC3：
-Given 訂單清單已顯示
+測試AC3（兩個獨立情境）：
+Given 有訂單號 32、18、45 的清單
 When 點擊「升序排序」
-Then 訂單依訂單號由小到大排列</code></pre>
+Then 依序顯示 18、32、45
+
+Given 同一份清單
+When 點擊「降序排序」
+Then 依序顯示 45、32、18</code></pre>
 <h3 id="案例2-編輯審查功能">案例2：編輯審查功能</h3>
 <p><strong>使用者故事</strong>：</p>
 <pre><code>As an Editor
@@ -680,8 +686,8 @@ AC3：Special使用者擁有Regular使用者的所有權限</code></pre>
 <section class="ls"><h2 id="16-11-與傳統需求的比較"><span class="sec-num">13</span> 16.11 與傳統需求的比較 ⭐⭐</h2>
 <h3 id="如何等於需求">如何等於需求？</h3>
 <p><strong>問題</strong>：</p>
-<pre><code>使用者故事 ≠ 需求
-  （只有三句話）
+<pre><code>故事卡片的簡短描述 ≠ 完整規格
+  （角色、目標與價值是常用寫法，不限三句）
 
 那如何表達完整需求？</code></pre>
 <p><strong>答案</strong>：⭐⭐⭐</p>
@@ -740,9 +746,9 @@ T - Testable（可測試）</code></pre>
   When  觸發行為
   Then  預期結果</code></pre>
 <p><strong>5. ATDD</strong>：⭐⭐</p>
-<pre><code>先討論驗收標準
-再開發
-最後用驗收測試確認是否完成
+<pre><code>先討論驗收標準，據以寫出驗收測試案例
+再依案例開發
+執行測試確認結果
 
 核心精神：
   用可測試的範例建立共同理解</code></pre>
@@ -812,7 +818,7 @@ D. Testable
 3. 3C = Card, Conversation, Confirmation ⭐⭐⭐
 4. INVEST 的 T 是 Testable，不是 Traceable ⭐⭐⭐
 5. 情境導向驗收標準使用 Given-When-Then ⭐⭐⭐
-6. ATDD 強調先定義驗收標準，再開發 ⭐⭐</code></pre>
+6. ATDD 強調依驗收標準先設計測試，再開發 ⭐⭐</code></pre>
 <h3 id="選項判斷技巧">選項判斷技巧</h3>
 <pre><code>看到「三句式角色/功能/價值」：
   使用者故事
@@ -848,7 +854,7 @@ D. Testable
 <p>✅ <strong>理解層面（K2）</strong></p>
 <ul><li>[ ] 說明使用者故事為什麼不是完整需求</li><li>[ ] 判斷驗收標準是否明確且可測試</li><li>[ ] 區分規則導向與情境導向驗收標準</li></ul>
 <p>✅ <strong>應用層面（K3）</strong></p>
-<ul><li>[ ] 撰寫簡短使用者故事</li><li>[ ] 為故事補上 Given-When-Then 驗收標準</li><li>[ ] 用 INVEST 檢查故事品質</li></ul>
+<ul><li>[ ] 運用 ATDD 從使用者故事與驗收標準推導測試案例，寫出前提、輸入與預期結果</li><li>[ ] 延伸練習：撰寫故事、補充驗收標準並以 INVEST 檢核</li></ul>
 <p><strong>預估學習時間</strong>：3-4小時 <strong>建議練習題數</strong>：15-20題</p>
 <hr class="sec-divider">
 <p><em>本單元完成 <span class="ok">✓</span></em> <em>版本：1.1 | 更新日期：2026-07-12</em></p></section>

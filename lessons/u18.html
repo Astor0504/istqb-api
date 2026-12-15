@@ -69,7 +69,7 @@
 TC2: 查詢（低風險）
 TC3: 支付（高風險）
 
-排序：TC1, TC3, TC2</code></pre>
+若無額外依賴，TC1、TC3 同為高風險，兩者先後皆可，TC2 排最後。</code></pre>
 <h3 id="策略2-依覆蓋率">策略2：依覆蓋率</h3>
 <p><strong>核心</strong>：</p>
 <pre><code>高覆蓋率 → 優先測試</code></pre>
@@ -83,10 +83,8 @@ TC3: 支付（高風險）
 <section class="ls"><h2 id="18-3-處理依賴關係"><span class="sec-num">05</span> 18.3 處理依賴關係 ⭐⭐⭐</h2>
 <h3 id="依賴-vs-優先性">依賴 vs 優先性</h3>
 <p><strong>核心原則</strong>：⭐⭐⭐</p>
-<pre><code>依賴關係 &gt; 優先性
-
-原因：
-  不滿足依賴 = 無法執行</code></pre>
+<pre><code>先確認依賴和資源，再比較可執行案例的優先性。
+例如設備中午才到，即使前置測試已完成，仍須調整時段。</code></pre>
 <h3 id="解題範例">解題範例</h3>
 <p><strong>題目</strong>：</p>
 <pre><code>測試案例    優先性    依賴
@@ -96,7 +94,7 @@ TC003       1         TC002
 TC004       2         TC002
 TC005       3         TC002
 
-問：第三個執行誰？</code></pre>
+假設資源充足，每次從前置已完成的案例中選數字最小者（1 最高）。問：第三個執行誰？</code></pre>
 <p><strong>分析</strong>：</p>
 <pre><code>TC003優先性最高（1）
 但依賴TC002
@@ -139,7 +137,8 @@ TC002後可執行：
 <pre><code>最後剩下的就是答案</code></pre>
 <h3 id="實戰範例">實戰範例 ⭐⭐⭐</h3>
 <p><strong>題目</strong>：</p>
-<pre><code>TC1: 優先性1，依賴TC2
+<pre><code>每次都在已滿足依賴的案例中挑優先性數字最小者，同分可互換。哪個選項符合？
+TC1: 優先性1，依賴TC2
 TC2: 優先性2，無依賴
 TC3: 優先性1，依賴TC2
 TC4: 優先性3，無依賴
@@ -162,7 +161,7 @@ TC3依賴TC2 → TC3不能第一個
 Step 2：比較b和c
 
 選項b：TC2第一個
-  已TC2無依賴，優先性2 ✓
+  TC2 無依賴，優先性 2 ✓
 
 選項c：TC4第一個
   TC4無依賴，但優先性3（最低）
@@ -211,8 +210,8 @@ TC2和TC3可能第二個
 <hr class="sec-divider">
 </section>
 <section class="ls"><h2 id="重點提醒"><span class="sec-num">10</span> 重點提醒</h2>
-<p>⭐⭐⭐ <strong>考試必考</strong>：</p>
-<ol><li>排序策略定義</li><li>依賴關係處理</li><li>選項回推解題</li></ol>
+<p>⭐⭐⭐ <strong>應用重點（K3）</strong>：</p>
+<ol><li>依風險、覆蓋或需求優先級安排測試</li><li>考慮依賴關係及資源限制</li><li>選項回推只是本課的解題技巧</li></ol>
 <div class="callout cl-mnemonic"><strong>記憶口訣</strong>：</div></section>
     </article>
     <div class="checklist"><h4>✅ 本課任務</h4><label><input type="checkbox" data-key="0"><span class="box"></span><span class="txt">看懂「當時間不夠不能測所有案例時，該先測哪個？三種排序策」</span></label><label><input type="checkbox" data-key="1"><span class="box"></span><span class="txt">把核心觀念全部勾完</span></label><label><input type="checkbox" data-key="2"><span class="box"></span><span class="txt">記住考試重點</span></label><label><input type="checkbox" data-key="3"><span class="box"></span><span class="txt">用「解排序題時，先畫依賴圖，找出哪些可以「第…」記憶法複習</span></label></div>

@@ -31,13 +31,13 @@
     <h1>驗收測試與測試類型</h1>
     <div class="progress"><span></span></div>
     <div class="progress-label">本課進度 0 / 4</div>
-    <div class="tldr"><strong>TL;DR — 30 秒看懂</strong><p style="margin:6px 0 0">驗收測試的 4 種類型，以及測試可以分成功能性、非功能性、確認性和迴歸測試。</p></div>
+    <div class="tldr"><strong>TL;DR — 30 秒看懂</strong><p style="margin:6px 0 0">認識驗收測試的常見形式，以及功能性、非功能性、黑箱、白箱四種測試類型；另比較變更後的確認與迴歸測試。</p></div>
     <article class="md-body">
 <div class="lesson-meta"><span class="meta-pill">📖 約 18 分鐘</span><span class="meta-pill">🧩 13 個段落</span><span class="meta-pill">🎯 結構化學習版</span></div>
 <section class="ls"><h2 id="單元7-驗收測試與測試類型"><span class="sec-num">01</span> 單元7：驗收測試與測試類型</h2>
 </section>
 <section class="ls"><h2 id="學習目標"><span class="sec-num">02</span> 學習目標</h2>
-<ul><li>理解驗收測試的目的與執行方式</li><li>掌握四種驗收測試類型</li><li>區分功能性測試與非功能性測試</li><li>了解黑箱、白箱測試的差異</li><li>理解確認性測試與迴歸測試</li></ul>
+<ul><li>理解驗收測試的目的與執行方式</li><li>掌握六種常見驗收形式</li><li>區分功能性測試與非功能性測試</li><li>了解黑箱、白箱測試的差異</li><li>理解確認性測試與迴歸測試</li></ul>
 <hr class="sec-divider">
 </section>
 <section class="ls"><h2 id="7-1-驗收測試-Acceptance-Testing"><span class="sec-num">03</span> 7.1 驗收測試（Acceptance Testing）⭐⭐⭐</h2>
@@ -46,7 +46,7 @@
 <h3 id="核心目的">核心目的</h3>
 <p><strong>不是</strong>：找 Bug <strong>而是</strong>：建立信心</p>
 <p><strong>說明</strong>：</p>
-<ul><li>大部分 Bug 應在系統測試階段發現</li><li>驗收測試發現太多 Bug，使用者會不滿</li><li>目的是增加使用者對系統的信賴感</li></ul>
+<ul><li>前面各階段均應盡早找出缺陷，驗收則著重業務需求與交付準備度</li><li>驗收測試發現太多 Bug，使用者會不滿</li><li>目的是增加使用者對系統的信賴感</li></ul>
 <h3 id="執行者">執行者</h3>
 <p><strong>理想</strong>：最終使用者</p>
 <p><strong>原因</strong>：</p>
@@ -54,7 +54,7 @@
 <h3 id="測試時機">測試時機</h3>
 <p><strong>時間點</strong>：</p>
 <ul><li>上線前</li><li>可執行多次</li><li>直到使用者滿意</li></ul>
-<h3 id="四種驗收測試類型-必背">四種驗收測試類型 ⭐⭐⭐ 必背</h3>
+<h3 id="四種驗收測試類型-必背">六種常見驗收形式（下分四組介紹）</h3>
 <hr class="sec-divider">
 </section>
 <section class="ls"><h2 id="7-2-使用者驗收測試-UAT"><span class="sec-num">04</span> 7.2 使用者驗收測試（UAT）</h2>
@@ -77,7 +77,7 @@
   - 報表是否完整
   - 資料是否準確</code></pre>
 <p><strong>2. 真實環境</strong></p>
-<ul><li>盡量在實際環境測試</li><li>使用真實資料</li><li>模擬實際作業流程</li></ul>
+<ul><li>盡量在實際環境測試</li><li>使用具代表性的測試資料，優先採合成或經核准且去識別化的資料</li><li>模擬實際作業流程</li></ul>
 <p><strong>3. 業務場景</strong></p>
 <ul><li>測試完整業務流程</li><li>端到端測試</li><li>確保符合業務目標</li></ul>
 <h4 id="執行方式">執行方式</h4>
@@ -118,7 +118,7 @@
 <p><strong>重視項目變化</strong>：</p>
 <ul><li>備份還原：雲端自動處理</li><li>使用者管理：線上自助</li><li>系統維護：服務商負責</li></ul>
 <p><strong>結論</strong>：</p>
-<ul><li>傳統環境：運行驗收測試很重要</li><li>現代環境：重要性降低（但仍需要）</li></ul>
+<ul><li>傳統環境：運行驗收測試很重要</li><li>雲端環境：確認責任分工，仍要依風險演練還原、存取與維運流程</li></ul>
 <hr class="sec-divider">
 </section>
 <section class="ls"><h2 id="7-4-合約與法規測試"><span class="sec-num">06</span> 7.4 合約與法規測試</h2>
@@ -143,11 +143,7 @@
 <ul><li>強制遵守</li><li>違反有罰則</li><li>不符合無法上市</li></ul>
 <h4 id="4-功能安全標準-車載通">4. 功能安全標準（車載通）</h4>
 <p><strong>例子</strong>：ISO 26262</p>
-<ul><li>定義 ASIL 等級（A, B, C, D）</li><li>要求特定覆蓋率</li><li>必須符合才能上市</li></ul>
-<p><strong>要求</strong>：</p>
-<pre><code>ASIL B：需達到分支覆蓋
-ASIL C：需達到 MC/DC 覆蓋
-ASIL D：更嚴格要求</code></pre>
+<p>不同風險等級可能影響驗證方法；應依適用標準版本、產品及市場要求查證，不能據此直接判斷上市資格。</p>
 <hr class="sec-divider">
 </section>
 <section class="ls"><h2 id="7-5-Alpha-Beta-測試"><span class="sec-num">07</span> 7.5 Alpha/Beta 測試</h2>
@@ -226,7 +222,7 @@ ASIL D：更嚴格要求</code></pre>
 <h4 id="定義">定義</h4>
 <div class="callout cl-tip">測試系統是否正確執行應有的功能</div>
 <h4 id="重點">重點</h4>
-<p><strong>關注</strong>：功能有沒有 <strong>不關注</strong>：功能好不好</p>
+<p><strong>關注</strong>：功能是否完整、正確、適切 <strong>另評估</strong>：速度、可靠性等非功能特徵</p>
 <p><strong>例子</strong>：</p>
 <pre><code>✓ 有查詢功能嗎？
 ✓ 有新增功能嗎？
@@ -338,7 +334,7 @@ ASIL D：更嚴格要求</code></pre>
 安全組：安全性、安全保障性
 維護組：可維護性、靈活性（舊稱可攜性）</code></pre>
 <p><strong>考試重點</strong>：</p>
-<ul><li>只需記 9 個品質特徵（v4.0.1）名稱</li><li>進階題才需背 35 個子特徵</li></ul>
+<ul><li>只需記 9 個品質特徵（v4.0.1）名稱</li><li>本章學習目標是分辨測試類型，不以固定的子特徵數量作背誦要求</li></ul>
 <h3 id="非功能性測試的重要性">非功能性測試的重要性</h3>
 <h4 id="現代競爭重點">現代競爭重點</h4>
 <div class="callout cl-tip">功能性容易達成，非功能性才是差異</div>
@@ -371,7 +367,7 @@ ASIL D：更嚴格要求</code></pre>
 <h3 id="區分技巧">區分技巧</h3>
 <h4 id="判斷方法">判斷方法</h4>
 <p><strong>關鍵字</strong>：程度</p>
-<p><strong>有程度</strong> → 非功能性 <strong>無程度</strong> → 功能性</p>
+<p><strong>功能性</strong> → 檢查功能完整、正確與適切性；<strong>非功能性</strong> → 檢查效能、可靠性等其他品質特徵</p>
 <h4 id="例子分析">例子分析</h4>
 <p><strong>例1</strong>：「有查詢功能嗎？」</p>
 <ul><li>有/無：功能性 <span class="ok">✓</span></li></ul>
@@ -380,13 +376,13 @@ ASIL D：更嚴格要求</code></pre>
 <p><strong>例3</strong>：「介面美觀嗎？」</p>
 <ul><li>美/醜（程度）：非功能性 <span class="ok">✓</span></li></ul>
 <p><strong>例4</strong>：「查詢功能必須在 5 秒內回應」</p>
-<ul><li>同時包含功能性與非功能性</li><li>可視為功能性的延伸</li></ul>
+<ul><li>「5 秒內回應」是非功能性的效能要求</li><li>若同時檢查查詢結果是否正確，才另驗證了功能性</li></ul>
 <h3 id="模糊地帶">模糊地帶</h3>
 <p><strong>情境</strong>：口罩預約系統</p>
 <pre><code>功能：可以點擊預約按鈕 ✓（功能性）
 問題：點擊後一直轉圈 ✗（非功能性）</code></pre>
 <p><strong>分析</strong>：</p>
-<ul><li>功能存在（按鈕可按）</li><li>但效能不佳（轉圈太久）</li></ul>
+<ul><li>按鈕可按不代表預約交易成功</li><li>先查有無完成及結果，再判斷是功能失敗、回應過慢或兩者兼有</li></ul>
 <h3 id="測試環境考量">測試環境考量</h3>
 <h4 id="非功能性測試的特殊需求">非功能性測試的特殊需求</h4>
 <p><strong>1. 可用性測試</strong></p>
@@ -498,7 +494,7 @@ ASIL D：更嚴格要求</code></pre>
   ↓ 查詢
 R1 對應測試案例：TC1, TC3
   ↓ 執行
-只測 TC1, TC3（節省時間）</code></pre>
+先檢查 TC1、TC3，再評估修改影響的相依功能與環境</code></pre>
 <p><strong>無可追溯性</strong>：</p>
 <pre><code>修改需求 R1
   ↓ 不知道
@@ -516,7 +512,7 @@ R1 對應測試案例：TC1, TC3
 <hr class="sec-divider">
 </section>
 <section class="ls"><h2 id="7-12-重點整理"><span class="sec-num">14</span> 7.12 重點整理 ⭐⭐⭐</h2>
-<h3 id="驗收測試四種類型">驗收測試四種類型</h3>
+<h3 id="驗收測試四種類型">驗收測試的六種常見形式</h3>
 <pre><code>1. 使用者驗收測試（UAT）
    使用者確認系統是否支援實際工作
 
@@ -527,7 +523,13 @@ R1 對應測試案例：TC1, TC3
    確認是否符合合約條款
 
 4. 法規驗收測試
-   確認是否符合相關法律、規範或標準</code></pre>
+   確認是否符合相關法律、規範或標準
+
+5. Alpha 測試
+   在開發方環境進行的驗收測試
+
+6. Beta 測試
+   在開發方以外由使用者試用並回饋</code></pre>
 <h3 id="測試類型整理">測試類型整理</h3>
 <pre><code>功能性測試：
   系統做什麼？
@@ -578,7 +580,7 @@ R1 對應測試案例：TC1, TC3
 <h3 id="核心概念">核心概念</h3>
 <p>本單元把「測試層級之後還會怎麼分類」整理在一起：驗收測試用來確認系統是否能被接受；測試類型則從功能、非功能、黑箱、白箱等角度看測試目標；系統變更後，確認性測試與迴歸測試要搭配使用。</p>
 <h3 id="考試要點">考試要點</h3>
-<div class="callout cl-exam">📝 <strong>必考</strong>：四種驗收測試的差異 📝 <strong>必考</strong>：功能性與非功能性測試判斷 📝 <strong>必考</strong>：確認性測試與迴歸測試差異 📝 <strong>常見陷阱</strong>：修復成功不代表沒有副作用</div>
+<div class="callout cl-exam">📝 <strong>必考</strong>：六種常見驗收形式的差異 📝 <strong>必考</strong>：功能性與非功能性測試判斷 📝 <strong>必考</strong>：確認性測試與迴歸測試差異 📝 <strong>常見陷阱</strong>：修復成功不代表沒有副作用</div>
 <h3 id="證照準備">證照準備</h3>
 <ul><li>[ ] 能說明驗收測試的目的</li><li>[ ] 能區分 UAT、OAT、合約與法規驗收測試</li><li>[ ] 能判斷功能性與非功能性需求</li><li>[ ] 能說明黑箱與白箱測試差異</li><li>[ ] 能區分確認性測試與迴歸測試</li></ul>
 <h3 id="下一步學習">下一步學習</h3>
@@ -588,10 +590,10 @@ R1 對應測試案例：TC1, TC3
 <section class="ls"><h2 id="學習檢核表"><span class="sec-num">17</span> 學習檢核表</h2>
 <p>完成本單元後，你應該能夠：</p>
 <p>✅ <strong>知識層面（K1）</strong></p>
-<ul><li>[ ] 列出四種驗收測試</li><li>[ ] 說明功能性、非功能性、黑箱、白箱測試的基本定義</li><li>[ ] 說明確認性測試與迴歸測試的目的</li></ul>
+<ul><li>[ ] 列出六種常見驗收形式</li><li>[ ] 說明功能性、非功能性、黑箱、白箱測試的基本定義</li><li>[ ] 說明確認性測試與迴歸測試的目的</li></ul>
 <p>✅ <strong>理解層面（K2）</strong></p>
 <ul><li>[ ] 從情境判斷適合哪種驗收測試</li><li>[ ] 從需求文字判斷功能性或非功能性</li><li>[ ] 說明為什麼修復缺陷後仍需要迴歸測試</li></ul>
-<p>✅ <strong>應用層面（K3）</strong></p>
+<p>✅ <strong>實務延伸練習（FL-2.2.3 為 K2；優先排序另見 FL-5.1.5）</strong></p>
 <ul><li>[ ] 能為系統變更規劃確認性測試與迴歸測試範圍</li><li>[ ] 能依風險挑選優先迴歸測試案例</li></ul>
 <p><strong>預估學習時間</strong>：3-4小時 <strong>建議練習題數</strong>：15-20題</p>
 <hr class="sec-divider">

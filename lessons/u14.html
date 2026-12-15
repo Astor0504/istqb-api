@@ -31,7 +31,7 @@
     <h1>白箱測試技術</h1>
     <div class="progress"><span></span></div>
     <div class="progress-label">本課進度 0 / 4</div>
-    <div class="tldr"><strong>TL;DR — 30 秒看懂</strong><p style="margin:6px 0 0">看程式碼內部結構來設計測試，確保每行程式碼、每個分支都被執行到。</p></div>
+    <div class="tldr"><strong>TL;DR — 30 秒看懂</strong><p style="margin:6px 0 0">依內部結構設計測試；敘述與分支是不同的覆蓋目標，做了白箱測試並不保證全部走遍。</p></div>
     <article class="md-body">
 <div class="lesson-meta"><span class="meta-pill">📖 約 31 分鐘</span><span class="meta-pill">🧩 19 個段落</span><span class="meta-pill">🎯 結構化學習版</span></div>
 <section class="ls"><h2 id="單元14-白箱測試技術"><span class="sec-num">01</span> 單元14：白箱測試技術</h2>
@@ -54,10 +54,10 @@
 ────────────────────────────────────
 依據          外部規格            內部結構
 關注點        做什麼（What）      如何做（How）
-需要看程式碼  不需要              需要
-測試者        測試人員            開發/測試人員
-時機          任何階段            有程式碼後
-文件依賴      高度依賴            不依賴
+需要看程式碼  不需要              需要（程式碼或虛擬碼）
+測試者        不限職稱            不限職稱
+時機          有依據時            有內部結構資訊時
+文件依賴      依規格或業務規則    依內部設計或程式碼
 自動化        部分可              容易自動化
 覆蓋率        可計算              可計算</code></pre>
 <p><strong>資源劃分圖</strong>：</p>
@@ -111,11 +111,8 @@
   ✗ 註解
   ✗ 單獨的括號</code></pre>
 <p><strong>考試注意 ⚠️</strong>：</p>
-<pre><code>有標行號的 → 要計算
-沒標行號的 → 不計算
-
-若都沒標行號：
-  → 全部都要算</code></pre>
+<pre><code>只計可執行的敘述，與是否標行號無關。
+一行若含兩條可執行敘述，按兩條算；註解即使有編號仍不計。</code></pre>
 <hr class="sec-divider">
 </section>
 <section class="ls"><h2 id="14-3-敘述測試-Statement-Testing"><span class="sec-num">05</span> 14.3 敘述測試（Statement Testing）⭐⭐⭐</h2>
@@ -147,20 +144,12 @@
 <p><strong>測試案例</strong>：</p>
 <pre><code>TC1: x=10, y=5
   執行：1,2,3,4,7
-  覆蓋：5/5 = 100% ✓
-
-為什麼100%？
-  第6行（z=y）沒執行，但它與第4行（z=x）
-  只會執行其中一個，所以只需執行5行</code></pre>
+  覆蓋：5/6 ≈ 83.3%
+  尚未執行第 6 行。再測 x=1, y=2 可補齊。</code></pre>
 <p><strong>計算要點</strong>：</p>
-<pre><code>總敘述數 = 5（不是7）
-  因為：
-    行3的if算1行
-    行4和行6只需執行一個
-
-實際可執行敘述：
-  read(x), read(y), if判斷, z賦值, print(z)
-  共5行</code></pre>
+<pre><code>依本課虛擬碼，把 if 判斷計為一條。
+可執行敘述是 1、2、3、4、6、7，共六條。
+兩條賦值敘述雖然互斥，分母仍須分開計。</code></pre>
 <p><strong>範例2：100%覆蓋率實例</strong></p>
 <pre><code>1  input(A)
 2  if (A &gt; 10)
@@ -175,9 +164,9 @@
   1 → 2 → 3 → 6
 
 覆蓋率：
-  執行：1,2,3,6（4行）
-  總數：4行（2,3,5,6只需執行其一）
-  覆蓋率：4/4 = 100% ✓</code></pre>
+  已執行：1、2、3、6。
+  可執行：1、2、3、5、6，共五條。
+  覆蓋率：4/5 = 80%。加測 A=10 經第 5 行後，合併才達 100%。</code></pre>
 <hr class="sec-divider">
 </section>
 <section class="ls"><h2 id="14-4-分支測試-Branch-Testing"><span class="sec-num">06</span> 14.4 分支測試（Branch Testing）⭐⭐⭐</h2>
@@ -226,22 +215,15 @@ else
 4    z = 0
 5  print(z)</code></pre>
 <p><strong>分支分析</strong>：</p>
-<pre><code>分支1: 3→4（x&gt;y為真）
-分支2: 3→5（x&gt;y為假）
-總分支數：2</code></pre>
+<pre><code>以每個編號為一節點，不另設進出口，且假設 z 在進入前已有預設值。
+無條件邊：1→2、2→3、4→5。
+條件邊：3→4、3→5。共五條。</code></pre>
 <p><strong>測試</strong>：</p>
 <pre><code>TC1: x=10, y=5
-  路徑：1→2→3→4→5
-  覆蓋：分支1
-  覆蓋率：1/2 = 50%
-
+  1→2→3→4→5，分支覆蓋為 4/5 = 80%。
 TC2: x=3, y=8
-  路徑：1→2→3→5
-  覆蓋：分支2
-  覆蓋率：1/2 = 50%
-
-TC1+TC2:
-  覆蓋率：2/2 = 100% ✓</code></pre>
+  1→2→3→5，分支覆蓋為 3/5 = 60%。
+兩案聯集為 5/5。若只算條件結果，單案才是 1/2。</code></pre>
 <p><strong>範例2：複雜if結構</strong></p>
 <pre><code>1  read(x)
 2  read(y)
@@ -258,7 +240,7 @@ TC1+TC2:
   分支3: 4→5（y&gt;0真）
   分支4: 4→6（y&gt;0假）
 
-總分支數：4</code></pre>
+以上是 4 條條件邊；若每行一節點且不另設出入口，另有 1→2、2→3、5→6，共 7 條。假設進入前 z 已有預設值。</code></pre>
 <hr class="sec-divider">
 </section>
 <section class="ls"><h2 id="14-5-敘述覆蓋-vs-分支覆蓋"><span class="sec-num">07</span> 14.5 敘述覆蓋 vs 分支覆蓋 ⭐⭐⭐</h2>
@@ -273,7 +255,8 @@ TC1+TC2:
   → 不保證 100% 分支覆蓋</code></pre>
 <h3 id="為什麼分支更強">為什麼分支更強？</h3>
 <p><strong>範例說明</strong>：</p>
-<pre><code>1  read(x)
+<pre><code>假設進入時 y 已有預設值。
+1  read(x)
 2  if (x == 0)
 3    y = 1
 4  print(y)</code></pre>
@@ -284,8 +267,8 @@ TC1+TC2:
 覆蓋：100%敘述 ✓
 
 但是：
-  分支覆蓋：50%
-  因為只測了x=0的分支
+  條件結果覆蓋為 1/2；若每個編號一節點且無額外出入口，分支覆蓋為 3/4 = 75%
+  因為走過 1→2、2→3、3→4
   沒測x≠0的分支</code></pre>
 <p><strong>分支覆蓋</strong>：</p>
 <pre><code>TC1: x=0
@@ -441,8 +424,7 @@ TC: x=15
   執行：第一個if的A
   但未執行：第二個if的B
 
-若兩個if內部都要執行：
-  可能需要2個測試案例</code></pre>
+若 A 不改變 x，輸入 21 就能同時執行 A 與 B，一個案例即可達到敘述全覆蓋。</code></pre>
 <hr class="sec-divider">
 </section>
 <section class="ls"><h2 id="14-8-分支測試實戰"><span class="sec-num">10</span> 14.8 分支測試實戰 ⭐⭐⭐</h2>
@@ -458,7 +440,9 @@ TC: x=15
 2  read(y)
 3  if (x &gt; y)
 4    z = 0
-5  print(z)</code></pre>
+   else
+5    z = 1
+6  print(z)</code></pre>
 <p><strong>控制流程圖</strong>：</p>
 <pre><code>  ○1
   ↓
@@ -481,16 +465,11 @@ TC: x=15
 <p><strong>測試</strong>：</p>
 <pre><code>TC1: x=10, y=5
   路徑：1→2→3→4→6
-  覆蓋：5個分支
-  覆蓋率：5/6 ≈ 83%
-
+  覆蓋 4/6 ≈ 66.7%。
 TC2: x=3, y=8
   路徑：1→2→3→5→6
-  覆蓋：5個分支
-  覆蓋率：5/6 ≈ 83%
-
-但注意：
-  兩個測試有重疊（1→2）
+  覆蓋 4/6 ≈ 66.7%。
+兩案重疊 1→2 與 2→3；合計 4+4−2 = 6 條。
 
 合併覆蓋：6/6 = 100% ✓</code></pre>
 <h3 id="分支測試的強度">分支測試的強度</h3>
@@ -517,7 +496,7 @@ TC2: x=3, y=8
 
 敘述覆蓋100%：
   但只用TC1（x&gt;0），未測x≤0
-  只達成50%分支覆蓋
+  只測到 if 的其中一個結果。若每條敘述算一個節點（假設進入前 y 已有預設值），共 3 條邊，只走過 2 條，分支覆蓋為 2/3
 
 分支覆蓋100%：
   TC1: x=2, z=3
@@ -578,7 +557,7 @@ TC2: x=3, y=8
 <h3 id="限制">限制 ⭐⭐⭐</h3>
 <h4 id="限制1-無法發現遺漏功能">限制1：無法發現遺漏功能 ⚠️⚠️⚠️</h4>
 <p><strong>關鍵弱點</strong>：</p>
-<pre><code>整個功能沒做 → 白箱測試找不到</code></pre>
+<pre><code>整個功能沒做 → 只依既有實作設計測試時可能漏掉</code></pre>
 <p><strong>範例</strong>：</p>
 <pre><code>需求：
   白金會員折扣20%
@@ -596,7 +575,7 @@ TC2: x=3, y=8
 
 但是：
   白金會員功能完全沒實作！
-  黑箱測試才能發現這個問題</code></pre>
+  按需求設計白金會員的黑箱案例可發現，需求與實作的追溯檢查也可能找出。</code></pre>
 <p><strong>教訓</strong>：</p>
 <pre><code>白箱測試：
   只對"已寫的程式碼"做測試
@@ -697,11 +676,11 @@ Step 4：用經驗導向補充
 <hr class="sec-divider">
 </section>
 <section class="ls"><h2 id="14-11-ISO標準的白箱技術"><span class="sec-num">13</span> 14.11 ISO標準的白箱技術 ⭐</h2>
-<h3 id="ISO-29119標準的7種白箱技術">ISO 29119標準的7種白箱技術</h3>
-<p><strong>完整列表</strong>：</p>
+<h3 id="ISO-29119標準的7種白箱技術">其他白箱技術示例（CTFL 大綱只涵蓋敘述與分支測試）</h3>
+<p><strong>例示清單</strong>：</p>
 <pre><code>1. 敘述測試（Statement Testing）⭐⭐⭐ 本課程教
 2. 分支測試（Branch Testing）⭐⭐⭐ 本課程教
-3. 決策測試（Branch Testing）
+3. 決策測試（Decision Testing）
 4. 分支條件測試（Branch Condition Testing）
 5. 分支條件組合測試（Branch Condition Combination）
 6. 修改條件/決策測試（MC/DC）
@@ -750,7 +729,7 @@ Step 4：計算百分比</code></pre>
   總敘述：5行
   執行到：1,2,3,4,5（全部）
   覆蓋率：5/5 = 100%</code></pre>
-<h3 id="題型2-最少測試案例數-K3">題型2：最少測試案例數（K3）</h3>
+<h3 id="題型2-最少測試案例數-K3">延伸練習：估算最少測試案例數（非大綱的 K3 目標）</h3>
 <p><strong>標準題型</strong>：</p>
 <pre><code>給定程式碼/流程圖
 問：100%覆蓋需要幾個測試案例？</code></pre>
@@ -762,7 +741,7 @@ Step 4：計算百分比</code></pre>
   看有幾個決策點
   每個決策至少2個分支</code></pre>
 <p><strong>範例</strong>：</p>
-<pre><code>程式碼有2個if（沒有else）：
+<pre><code>假設兩個 if 前後並列，能同時為真、同時為假，且每個判斷每案只執行一次：
 
 最少需要？2個測試案例
   TC1：兩個if都走真分支
@@ -795,18 +774,10 @@ Step 4：計算百分比</code></pre>
 TC2: A=10，覆蓋率是？
 合併覆蓋率是？</code></pre>
 <p><strong>解答</strong>：</p>
-<pre><code>可執行敘述：6行（1,2,3,5,6，4是else關鍵字）
-實際算：1,2, (3或5二選一), 6 = 4行
-
-TC1 (A=5)：
-  執行：1,2,3,6
-  覆蓋：4/4 = 100%
-
-TC2 (A=10)：
-  執行：1,2,5,6
-  覆蓋：4/4 = 100%
-
-任一測試都可達100%</code></pre>
+<pre><code>可執行敘述：1、2、3、5、6，共五條。
+TC1 (A=5)：1、2、3、6，覆蓋 4/5 = 80%。
+TC2 (A=10)：1、2、5、6，覆蓋 4/5 = 80%。
+取聯集才是 5/5 = 100%。</code></pre>
 <h3 id="練習2-分支覆蓋">練習2：分支覆蓋</h3>
 <p><strong>題目</strong>：</p>
 <pre><code>1  read(X)
@@ -826,7 +797,7 @@ TC2 (A=10)：
     4→5（Y&gt;20真）
     4→6（Y&gt;20假）
 
-總分支：4個
+條件分支 4 條。若一行一節點，另加無條件邊 1→2、2→3、5→6，共 7 條。假設 Z 已有預設值。
 
 測試設計：
   TC1: X=15, Y=25 → 執行3→4→5→6
@@ -921,7 +892,7 @@ D. T1+T2達到100%分支覆蓋 ✗
   以為if(條件)這行可能不執行
 
 正確觀念：
-  if(條件)一定會執行
+  走到該 if 時才會判斷；外層若未放行，內層 if 也會被略過
   只有內部程式碼才依條件執行</code></pre>
 <p><strong>技巧3：看圖做答</strong></p>
 <pre><code>給控制流程圖：
@@ -942,7 +913,7 @@ K3計算題：1-2分鐘
 <h3 id="核心概念">核心概念</h3>
 <p>✅ 白箱測試關注內部結構，獨立於外部規格 ✅ 敘述測試是最基本的白箱技術 ✅ 分支測試比敘述測試更強 ✅ 100%覆蓋率不代表沒有Bug ✅ 需與黑箱測試互補使用</p>
 <h3 id="考試要點">考試要點</h3>
-<div class="callout cl-exam">📝 <strong>必考</strong>：敘述測試、分支測試定義（K1） 📝 <strong>必考</strong>：敘述與分支包含關係（K2） 📝 <strong>必考</strong>：覆蓋率計算（K3） 📝 <strong>送分題</strong>：白箱測試價值與限制（K2）</div>
+<div class="callout cl-exam">📝 <strong>必考</strong>：敘述測試、分支測試定義（K1） 📝 <strong>必考</strong>：敘述與分支包含關係（K2） 📝 <strong>必考</strong>：覆蓋概念與包含關係（K2）；另有本站計算練習 📝 <strong>送分題</strong>：白箱測試價值與限制（K2）</div>
 <h3 id="證照準備">證照準備</h3>
 <ul><li>[ ] 熟記敘述測試與分支測試定義</li><li>[ ] 理解並能說明兩者包含關係</li><li>[ ] 練習覆蓋率計算題至少10題</li><li>[ ] 了解白箱測試的優缺點</li><li>[ ] 能快速識別程式碼中的分支</li></ul>
 <h3 id="下一步學習">下一步學習</h3>
