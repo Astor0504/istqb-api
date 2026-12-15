@@ -6,12 +6,12 @@
 - **GitHub**: Astor0504/istqb-api
 
 ## 環境變數（Vercel Production）
-- `ANTHROPIC_KEY`、`ANTHROPIC_MODEL=claude-sonnet-4-6`（考題深度解析用 Sonnet）
+- `GROQ_API_KEY`：AI 教練用 Groq **免費方案**（不綁信用卡）。Astor 2026-12-15 要求網站不得呼叫付費 AI，**不要改回 Anthropic 或其他付費 API**；模型與長度限制在 `api/_ai.js`。沒設金鑰時回 503
 - `AZURE_KEY`、`AZURE_REGION=eastasia`
 - `ALLOWED_ORIGINS` — CORS 白名單已設定
 
-## 為什麼用 Sonnet 不用 Haiku
-ISTQB 題目常涉及多層邏輯推理（例：決策覆蓋 vs 條件覆蓋差異、不同測試層級的邊界）。Haiku 在這類題型準確度不夠，使用者實測後決定升級 Sonnet。**不要為省 token 降回 Haiku**。
+## AI 模型（歷史）
+2026-12-15 前用 Claude Sonnet（Haiku 在考題推理上準確度不夠）。現在只能用免費方案，回答品質可能較差，考題一律以頁面上寫好的解析為準。
 
 ## 內容慣例
 - 題目解析要**先給答案，再給推理**（結論前置）
