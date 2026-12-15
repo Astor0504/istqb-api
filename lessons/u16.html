@@ -67,24 +67,24 @@ So that 【價值】
 以便【為什麼】</code></pre>
 <p><strong>範例</strong>：</p>
 <pre><code>範例1：
-As a registered customer
-I want to be able to view my previous orders
-So that I can keep track of my purchases
+As a store clerk
+I want to see my shift swap requests
+So that I know which shifts I still need to cover
 
-作為一個註冊客戶
-我想要能夠查看我的歷史訂單
-以便我可以追蹤我的購買記錄
+作為一個門市店員
+我想要查看我的換班申請
+以便我知道還有哪些班要找人代
 
 ────────────────────
 
 範例2：
-As an Editor
-I want to review content before it is published
-So that I can ensure the grammar is correct
+As a library member
+I want to renew a borrowed book online
+So that I can finish it without an extra trip
 
-作為一個編輯
-我想要在內容發布前審查
-以便確保語法正確</code></pre>
+作為一個圖書館讀者
+我想要在網路上續借
+以便不用多跑一趟就能把書看完</code></pre>
 <p><strong>為什麼這樣寫？</strong> ⭐⭐</p>
 <pre><code>As a（角色）：
   → 明確使用者是誰
@@ -568,85 +568,83 @@ BDD額外強調：
 <hr class="sec-divider">
 </section>
 <section class="ls"><h2 id="16-9-實戰案例分析"><span class="sec-num">11</span> 16.9 實戰案例分析 ⭐⭐⭐</h2>
-<h3 id="案例1-訂單查詢功能">案例1：訂單查詢功能</h3>
+<h3 id="案例1-換班申請">案例1：換班申請</h3>
 <p><strong>使用者故事</strong>：</p>
-<pre><code>As a registered customer
-I want to view my previous orders
-So that I can keep track of my purchases</code></pre>
+<pre><code>As a store clerk
+I want to see my shift swap requests
+So that I know which shifts I still need to cover</code></pre>
 <p><strong>驗收標準（規則導向）</strong>：</p>
 <pre><code>AC1：
-使用者登入後點擊「查看訂單歷史」
-應顯示所有歷史訂單清單
-包含：日期、訂單號、總金額
+店員只看得到自己送出或收到的申請
+每筆顯示：班別日期、對方姓名、處理狀態
 
 AC2：
-點擊單一訂單
-應顯示訂單詳情
-包含：商品名稱、價格、數量
+沒有任何申請時
+顯示「目前沒有換班申請」
 
 AC3：
-訂單清單應可依訂單號排序
-支援升序與降序</code></pre>
+班別日期早於今天的申請標為「已過期」
+過期的申請不能再按「同意」</code></pre>
 <p><strong>轉換為測試案例</strong>：</p>
 <pre><code>測試AC1：
-Given 客戶已登入帳戶
-When 點擊「查看訂單歷史」按鈕
-Then 系統顯示所有歷史訂單
-  And 每筆訂單包含日期、訂單號、總金額
+Given 小芸有一筆送出的申請，阿哲和別人另有一筆
+When 小芸打開「換班申請」
+Then 只顯示小芸那一筆
+  And 看得到班別日期、對方姓名、處理狀態
 
 測試AC2：
-Given 訂單清單已顯示
-When 點擊某筆訂單
-Then 系統顯示該訂單詳情
-  And 包含所有商品的名稱、價格、數量
+Given 小芸沒有任何申請
+When 小芸打開「換班申請」
+Then 顯示「目前沒有換班申請」
 
-測試AC3（兩個獨立情境）：
-Given 有訂單號 32、18、45 的清單
-When 點擊「升序排序」
-Then 依序顯示 18、32、45
+測試AC3（兩個獨立情境，今天是 6 月 10 日）：
+Given 一筆 6 月 9 日的待處理申請
+When 打開這筆申請
+Then 標為「已過期」，不能按「同意」
 
-Given 同一份清單
-When 點擊「降序排序」
-Then 依序顯示 45、32、18</code></pre>
-<h3 id="案例2-編輯審查功能">案例2：編輯審查功能</h3>
+Given 一筆 6 月 10 日的待處理申請
+When 打開這筆申請
+Then 仍可按「同意」</code></pre>
+<h3 id="案例2-線上續借">案例2：線上續借</h3>
 <p><strong>使用者故事</strong>：</p>
-<pre><code>As an Editor
-I want to review content before it is published
-So that I can ensure the grammar is correct</code></pre>
+<pre><code>As a library member
+I want to renew a borrowed book online
+So that I can finish it without an extra trip</code></pre>
 <p><strong>驗收標準</strong>：</p>
-<pre><code>AC1：使用者可用「Editor」角色登入
-AC2：編輯可查看現有內容頁面
-AC3：編輯可編輯頁面內容
-AC4：編輯可新增標記註解
-AC5：編輯可儲存變更
-AC6：編輯可重新指派給「內容擁有者」角色進行更新</code></pre>
+<pre><code>AC1：沒有逾期、也沒有人預約的書可以續借，到期日延後 14 天
+AC2：已有人預約的書不能續借，並說明原因
+AC3：每本書最多續借 2 次
+AC4：續借成功後，立刻顯示新的到期日</code></pre>
 <p><strong>ATDD測試範例</strong>：</p>
-<pre><code>最佳測試：
-Given 以Editor身份登入
-When 開啟某內容頁面
-  And 編輯頁面內容
-  And 儲存變更
-Then 變更應該成功儲存
+<pre><code>先寫最主要的成功流程：
+Given 一本 6 月 10 日到期的書，沒有逾期、沒有人預約、還沒續借過
+When 讀者按「續借」
+Then 到期日變成 6 月 24 日
+  And 畫面顯示新的到期日
 
-為什麼最佳？
-  → 涵蓋AC2、AC3、AC5</code></pre>
-<h3 id="案例3-電梯門禁系統">案例3：電梯門禁系統</h3>
+涵蓋 AC1、AC4。
+
+接著補限制條件：
+  → 有人預約（AC2）
+  → 已續借 2 次，再按一次（AC3）</code></pre>
+<h3 id="案例3-影展入場">案例3：影展入場</h3>
 <p><strong>使用者故事</strong>：</p>
-<pre><code>As a Regular or Special user
-I want to use my electronic floor card
-So that I can access specific floors</code></pre>
+<pre><code>As a festival pass holder
+I want to enter screenings with my pass
+So that I do not have to buy a ticket each time</code></pre>
 <p><strong>驗收標準</strong>：</p>
-<pre><code>AC1：Regular使用者可進入1-3樓
-AC2：4樓僅Special使用者可進入
-AC3：Special使用者擁有Regular使用者的所有權限</code></pre>
+<pre><code>AC1：單場票只能進票上那一場
+AC2：多日票在有效日期內可進任何一場
+AC3：多日票的座位保留到開演後 10 分鐘為止</code></pre>
 <p><strong>測試AC3的關鍵</strong>：⭐⭐</p>
-<pre><code>錯誤理解：
-  測試Regular使用者能否進1-3樓 ✗
+<pre><code>測錯地方：
+  拿單場票進別場，看會不會被擋 ✗
   （這是測AC1）
 
-正確理解：
-  測試Special使用者能否進1-3樓 ✓
-  （確認Special有Regular的權限）</code></pre>
+測對地方：
+  多日票在開演後 10 分鐘到場 → 還有保留座位 ✓
+  多日票在開演後 11 分鐘到場 → 不再保留 ✓
+  （時間限制要測邊界的兩側）</code></pre>
 <hr class="sec-divider">
 </section>
 <section class="ls"><h2 id="16-10-測試人員在使用者故事中的價值"><span class="sec-num">12</span> 16.10 測試人員在使用者故事中的價值 ⭐⭐⭐</h2>
