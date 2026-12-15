@@ -1,0 +1,1805 @@
+{
+  "terms": [
+    {
+      "en": "acceptance criteria",
+      "zh": "驗收標準",
+      "zh_alt": [
+        "驗收準則"
+      ],
+      "chapter": 4,
+      "lesson": "u16",
+      "meaning": "在交付前先約定什麼情況算符合故事期待，讓團隊能以相同例子判斷是否接受。",
+      "keyword": true,
+      "vs": {
+        "en": "exit criteria",
+        "diff": "對照：驗收標準針對交付物；引出標準決定某活動何時可收尾。"
+      }
+    },
+    {
+      "en": "acceptance test-driven development",
+      "zh": "驗收測試驅動開發",
+      "zh_alt": [],
+      "chapter": 4,
+      "lesson": "u16",
+      "meaning": "開發前由業務、開發與測試一起把期待寫成驗收測試，用案例引導實作。",
+      "keyword": true,
+      "vs": {
+        "en": "TDD",
+        "diff": "驗收測試驅動開發以跨角色約定的驗收測試指導實作；測試驅動開發以先寫小測試的反覆流程帶動程式設計。"
+      }
+    },
+    {
+      "en": "acceptance testing",
+      "zh": "驗收測試",
+      "zh_alt": [
+        "接受測試"
+      ],
+      "chapter": 2,
+      "lesson": "u07",
+      "meaning": "以能否接受交付為目的，在代表性的使用情境下查系統是否滿足業務或其他接受條件。",
+      "keyword": true
+    },
+    {
+      "en": "actual result",
+      "zh": "實際結果",
+      "zh_alt": [],
+      "chapter": 1,
+      "lesson": "u02",
+      "meaning": "測試跑完時真正看到的值或行為，例如要求拒收卻寫入了一筆資料，應如實記下。",
+      "keyword": false,
+      "vs": {
+        "en": "expected result",
+        "diff": "預期結果先定義應出現什麼；實際結果記錄真正出現什麼。"
+      }
+    },
+    {
+      "en": "alpha testing",
+      "zh": "Alpha 測試",
+      "zh_alt": [],
+      "chapter": 2,
+      "lesson": "u07",
+      "meaning": "通常在開發組織提供的環境中，由不是開發團隊的人先看產品是否符合需要。",
+      "keyword": false,
+      "vs": {
+        "en": "beta testing",
+        "diff": "Alpha 測試在開發方環境進行；Beta 測試在不屬於開發方測試環境的外部場地進行。"
+      }
+    },
+    {
+      "en": "anomaly",
+      "zh": "異常",
+      "zh_alt": [],
+      "chapter": 3,
+      "lesson": "u08",
+      "meaning": "觀察到和預期不一致的現象，先記錄再判斷，還不能直接認定是產品裡的缺陷。",
+      "keyword": true,
+      "vs": {
+        "en": "defect",
+        "diff": "異常先描述不一致的現象，缺陷要指出工作產物裡哪個地方有問題。"
+      }
+    },
+    {
+      "en": "baseline",
+      "zh": "基準線",
+      "zh_alt": [
+        "基線"
+      ],
+      "chapter": 5,
+      "lesson": "u20",
+      "meaning": "經確認後保留的一組版本，後續改動要有控管，便於重建當時的測試條件。",
+      "keyword": false
+    },
+    {
+      "en": "BDD",
+      "zh": "行為驅動開發",
+      "zh_alt": [],
+      "chapter": 2,
+      "lesson": "u06",
+      "meaning": "讓不同角色一起用具體情境說明預期行為，例如班表已鎖定時不能改班，再以這些情境指引實作與測試。",
+      "keyword": false
+    },
+    {
+      "en": "beta testing",
+      "zh": "Beta 測試",
+      "zh_alt": [],
+      "chapter": 2,
+      "lesson": "u07",
+      "meaning": "讓開發組織以外的人在他們自己的環境使用產品，回報實際遇到的問題。",
+      "keyword": false,
+      "vs": {
+        "en": "alpha testing",
+        "diff": "Alpha 測試在開發方環境進行；Beta 測試在不屬於開發方測試環境的外部場地進行。"
+      }
+    },
+    {
+      "en": "black-box test technique",
+      "zh": "黑箱測試技術",
+      "zh_alt": [],
+      "chapter": 4,
+      "lesson": "u09",
+      "meaning": "依外部規格挑選代表性的測試輸入和情境，不假定使用某一種程式結構。",
+      "keyword": true,
+      "vs": {
+        "en": "white-box test technique",
+        "diff": "對照：黑箱從對外規格選案例，白箱從內部結構選案例。"
+      }
+    },
+    {
+      "en": "black-box testing",
+      "zh": "黑箱測試",
+      "zh_alt": [
+        "黑盒測試"
+      ],
+      "chapter": 2,
+      "lesson": "u07",
+      "meaning": "從需求與外部可觀察的行為來檢查系統，不需要知道程式內部怎麼走。",
+      "keyword": true
+    },
+    {
+      "en": "boundary value analysis",
+      "zh": "邊界值分析",
+      "zh_alt": [],
+      "chapter": 4,
+      "lesson": "u11",
+      "meaning": "針對有順序的等價類，挑出邊界及相鄰值來查規則是否把界線放對位置。",
+      "keyword": true,
+      "vs": {
+        "en": "equivalence partitioning",
+        "diff": "對照：劃分挑各類代表，邊界分析特別挑界線附近的值。"
+      }
+    },
+    {
+      "en": "branch coverage",
+      "zh": "分支覆蓋率",
+      "zh_alt": [
+        "分支涵蓋率"
+      ],
+      "chapter": 4,
+      "lesson": "u14",
+      "meaning": "把已執行至少一次的不同分支數除以全部分支數；分支指控制流程圖上的邊，無條件通過的邊也算。",
+      "keyword": true,
+      "vs": {
+        "en": "statement coverage",
+        "diff": "對照：分支數控制流程的邊，敘述數可執行指令。"
+      }
+    },
+    {
+      "en": "branch testing",
+      "zh": "分支測試",
+      "zh_alt": [],
+      "chapter": 4,
+      "lesson": "u14",
+      "meaning": "依程式控制流程中要走到的分支選案例，例如讓排程器分別走有空位與無空位的路徑。",
+      "keyword": false
+    },
+    {
+      "en": "checklist-based testing",
+      "zh": "查表測試",
+      "zh_alt": [
+        "檢查表式測試"
+      ],
+      "chapter": 4,
+      "lesson": "u15",
+      "meaning": "以檢查表提示要看的重點，實際輸入與走法可依情境決定，不一定有逐步腳本。",
+      "keyword": true,
+      "vs": {
+        "en": "test procedure",
+        "diff": "檢查表提示要看什麼，程序描述執行時要遵循的順序。"
+      }
+    },
+    {
+      "en": "collaboration-based test approach",
+      "zh": "協作式測試方法",
+      "zh_alt": [],
+      "chapter": 4,
+      "lesson": "u16",
+      "meaning": "讓業務、開發和測試在實作前一起澄清需求與例子，而不是做完才把規格丟給測試人員。",
+      "keyword": true
+    },
+    {
+      "en": "component integration testing",
+      "zh": "元件整合測試",
+      "zh_alt": [
+        "組件整合測試"
+      ],
+      "chapter": 2,
+      "lesson": "u06",
+      "meaning": "把同一系統中的幾個元件接起來，專看它們交換資料與交接流程時是否配合。",
+      "keyword": true,
+      "vs": {
+        "en": "component testing",
+        "diff": "單元測試獨立檢查元件；元件整合測試則查元件之間的互動。"
+      }
+    },
+    {
+      "en": "component testing",
+      "zh": "單元測試",
+      "zh_alt": [
+        "元件測試"
+      ],
+      "chapter": 2,
+      "lesson": "u06",
+      "meaning": "先單獨檢查一個小單位，例如一個費率計算函式，必要時用替代物隔離其他部分。",
+      "keyword": true,
+      "vs": {
+        "en": "component integration testing",
+        "diff": "單元測試獨立檢查元件；元件整合測試則查元件之間的互動。"
+      }
+    },
+    {
+      "en": "configuration management",
+      "zh": "構型管理",
+      "zh_alt": [
+        "組態管理",
+        "配置管理"
+      ],
+      "chapter": 5,
+      "lesson": "u20",
+      "meaning": "標記並管控版本與設定，讓人知道測試結果用了哪一組程式、資料與案例。",
+      "keyword": false
+    },
+    {
+      "en": "confirmation testing",
+      "zh": "確認性測試",
+      "zh_alt": [
+        "確認測試",
+        "再測試"
+      ],
+      "chapter": 2,
+      "lesson": "u07",
+      "meaning": "修正之後重看原本出錯的情境，確認當初通報的問題這次是否真的消失。",
+      "keyword": true,
+      "vs": {
+        "en": "regression testing",
+        "diff": "確認性測試確認原缺陷已修好；迴歸測試追查改動是否波及其他部分。"
+      }
+    },
+    {
+      "en": "coverage",
+      "zh": "覆蓋率",
+      "zh_alt": [
+        "涵蓋率"
+      ],
+      "chapter": 1,
+      "lesson": "u04",
+      "meaning": "衡量已碰到的項目占應涵蓋項目的比例，可以換算成百分比；先確定要數的是需求、分支還是別的項目。",
+      "keyword": true,
+      "vs": {
+        "en": "coverage item",
+        "diff": "覆蓋率是比例；覆蓋項目是計算比例時逐項點名的單位。"
+      }
+    },
+    {
+      "en": "coverage item",
+      "zh": "覆蓋項目",
+      "zh_alt": [],
+      "chapter": 4,
+      "lesson": "u09",
+      "meaning": "計算覆蓋率時拿來逐項點名的單位，例如分割出的每一組輸入或圖上的每條轉換。",
+      "keyword": true,
+      "vs": {
+        "en": "coverage",
+        "diff": "覆蓋率是比例；覆蓋項目是計算比例時逐項點名的單位。"
+      }
+    },
+    {
+      "en": "debugging",
+      "zh": "除錯",
+      "zh_alt": [],
+      "chapter": 1,
+      "lesson": "u02",
+      "meaning": "發現程式行為不對後，找出是哪一段造成問題並修正，再交由測試確認結果。",
+      "keyword": true,
+      "vs": {
+        "en": "testing",
+        "diff": "對照：除錯瞄準定位原因並修正，測試提供品質與風險的證據。"
+      }
+    },
+    {
+      "en": "decision rule",
+      "zh": "決策規則",
+      "zh_alt": [],
+      "chapter": 4,
+      "lesson": "u12",
+      "meaning": "在決策表中把一種條件組合對應到該做的動作，通常用一個欄位表示。",
+      "keyword": false
+    },
+    {
+      "en": "decision table testing",
+      "zh": "決策表測試",
+      "zh_alt": [],
+      "chapter": 4,
+      "lesson": "u12",
+      "meaning": "把條件組合與應採取的動作排進表格，依可行規則挑案例，避免漏掉多條件交集。",
+      "keyword": true,
+      "vs": {
+        "en": "state transition testing",
+        "diff": "對照：決策表看條件組合，狀態轉換也要看先前處於哪個狀態以及操作次序。"
+      }
+    },
+    {
+      "en": "defect",
+      "zh": "缺陷",
+      "zh_alt": [
+        "瑕疵"
+      ],
+      "chapter": 1,
+      "lesson": "u02",
+      "meaning": "需求文件、程式或其他工作產物裡有不符合預期的地方，即使還沒被執行到也存在。",
+      "keyword": true,
+      "vs": {
+        "en": "failure",
+        "diff": "對照：缺陷留在工作產物內，失效是運作時看見的問題。"
+      }
+    },
+    {
+      "en": "defect clustering",
+      "zh": "缺陷群聚",
+      "zh_alt": [
+        "缺陷聚集"
+      ],
+      "chapter": 1,
+      "lesson": "u03",
+      "meaning": "實務中不少問題集中在少數區域，所以過去常出事的模組值得多留測試時間。",
+      "keyword": false
+    },
+    {
+      "en": "defect management",
+      "zh": "缺陷管理",
+      "zh_alt": [],
+      "chapter": 5,
+      "lesson": "u20",
+      "meaning": "從通報開始，訂出如何分類、處理、確認修正、關閉與追蹤尚未解決的缺陷。",
+      "keyword": true
+    },
+    {
+      "en": "defect report",
+      "zh": "缺陷報告",
+      "zh_alt": [
+        "缺陷通報"
+      ],
+      "chapter": 5,
+      "lesson": "u20",
+      "meaning": "把觀察到的問題、重現方法、實際與預期結果等資訊交給處理者，讓他能接手查證。",
+      "keyword": true
+    },
+    {
+      "en": "DevOps",
+      "zh": "開發與維運協作",
+      "zh_alt": [],
+      "chapter": 2,
+      "lesson": "u06",
+      "meaning": "讓開發與維運共同改善交付與回饋速度，往往也把建置與測試放入自動化流程。",
+      "keyword": false
+    },
+    {
+      "en": "dynamic testing",
+      "zh": "動態測試",
+      "zh_alt": [],
+      "chapter": 3,
+      "lesson": "u08",
+      "meaning": "讓軟體實際運作並觀察它做了什麼；有些問題，例如執行太慢，通常要真的跑才看得出來。",
+      "keyword": true,
+      "vs": {
+        "en": "static testing",
+        "diff": "對照：動態要執行軟體，靜態不執行受測軟體。"
+      }
+    },
+    {
+      "en": "entry criteria",
+      "zh": "引入標準",
+      "zh_alt": [
+        "進入準則"
+      ],
+      "chapter": 5,
+      "lesson": "u17",
+      "meaning": "啟動某段測試前必須先備好的條件，例如版本已部署且假資料已可使用。",
+      "keyword": true,
+      "vs": {
+        "en": "exit criteria",
+        "diff": "引入是開始前要滿足的前提，引出是結束時要檢查的條件。"
+      }
+    },
+    {
+      "en": "equivalence partition",
+      "zh": "等價類別",
+      "zh_alt": [
+        "等價分區"
+      ],
+      "chapter": 4,
+      "lesson": "u10",
+      "meaning": "預期會引發同類行為的一組資料，例如所有小於最低寄送重量的數值。",
+      "keyword": false
+    },
+    {
+      "en": "equivalence partitioning",
+      "zh": "等價劃分",
+      "zh_alt": [
+        "等價類劃分"
+      ],
+      "chapter": 4,
+      "lesson": "u10",
+      "meaning": "把預期有相同行為的值放進同一組，每組挑代表來測，有效與無效的組別都要考慮。",
+      "keyword": true,
+      "vs": {
+        "en": "boundary value analysis",
+        "diff": "劃分挑各類代表，邊界分析特別挑界線附近的值。"
+      }
+    },
+    {
+      "en": "error",
+      "zh": "錯誤",
+      "zh_alt": [],
+      "chapter": 1,
+      "lesson": "u02",
+      "meaning": "人做了不恰當的判斷或操作，例如把核准上限看錯，可能因此在規格或程式中留下缺陷。",
+      "keyword": true,
+      "vs": {
+        "en": "failure",
+        "diff": "錯誤是人的失誤；失效是執行中的不正常行為。"
+      }
+    },
+    {
+      "en": "error guessing",
+      "zh": "錯誤推測法",
+      "zh_alt": [
+        "錯誤猜測"
+      ],
+      "chapter": 4,
+      "lesson": "u15",
+      "meaning": "利用以往缺陷和常見人為疏失，預想這次可能壞在哪裡，再安排有針對性的測試。",
+      "keyword": true,
+      "vs": {
+        "en": "exploratory testing",
+        "diff": "對照：錯誤推測用經驗猜弱點；探索式測試一邊學習一邊調整測試。"
+      }
+    },
+    {
+      "en": "estimation",
+      "zh": "估計",
+      "zh_alt": [],
+      "chapter": 5,
+      "lesson": "u17",
+      "meaning": "根據現有資訊推算需要的工作量或時間，條件改變後應重新檢視，而非當成保證。",
+      "keyword": false
+    },
+    {
+      "en": "exhaustive testing",
+      "zh": "窮盡測試",
+      "zh_alt": [
+        "完整測試"
+      ],
+      "chapter": 1,
+      "lesson": "u03",
+      "meaning": "想把所有輸入與條件組合完整跑過，大多數現實系統做不到，因此要選代表案例。",
+      "keyword": false
+    },
+    {
+      "en": "exit criteria",
+      "zh": "引出標準",
+      "zh_alt": [
+        "退出準則",
+        "離開準則"
+      ],
+      "chapter": 5,
+      "lesson": "u17",
+      "meaning": "用來判斷測試何時可有根據地結束的條件，例如覆蓋率與尚未解決的缺陷上限。",
+      "keyword": true,
+      "vs": {
+        "en": "acceptance criteria",
+        "diff": "驗收標準針對交付物；引出標準決定某活動何時可收尾。"
+      }
+    },
+    {
+      "en": "expected result",
+      "zh": "預期結果",
+      "zh_alt": [],
+      "chapter": 1,
+      "lesson": "u02",
+      "meaning": "測試前根據需求或規則寫下應看到的結果，例如超量時顯示拒收，不事後跟著畫面改答案。",
+      "keyword": false,
+      "vs": {
+        "en": "actual result",
+        "diff": "預期結果先定義應出現什麼；實際結果記錄真正出現什麼。"
+      }
+    },
+    {
+      "en": "experience-based test technique",
+      "zh": "經驗導向測試技術",
+      "zh_alt": [
+        "經驗式測試技術"
+      ],
+      "chapter": 4,
+      "lesson": "u15",
+      "meaning": "用品質風險、過往事故與對領域的理解挑測試重點，可以和其他技術並用。",
+      "keyword": true
+    },
+    {
+      "en": "exploratory testing",
+      "zh": "探索性測試",
+      "zh_alt": [
+        "探索式測試"
+      ],
+      "chapter": 4,
+      "lesson": "u15",
+      "meaning": "邊操作邊理解產品，根據剛觀察到的結果調整下一個測試問題與做法。",
+      "keyword": true,
+      "vs": {
+        "en": "error guessing",
+        "diff": "錯誤推測用經驗猜弱點；探索式測試一邊學習一邊調整測試。"
+      }
+    },
+    {
+      "en": "failure",
+      "zh": "失效",
+      "zh_alt": [
+        "故障"
+      ],
+      "chapter": 1,
+      "lesson": "u02",
+      "meaning": "系統運作時出現不該有的可觀察行為，例如送出一張訂單卻產生兩筆配送任務。",
+      "keyword": true,
+      "vs": {
+        "en": "defect",
+        "diff": "缺陷留在工作產物內，失效是運作時看見的問題。"
+      }
+    },
+    {
+      "en": "formal review",
+      "zh": "正式審查",
+      "zh_alt": [
+        "正式評審"
+      ],
+      "chapter": 3,
+      "lesson": "u08",
+      "meaning": "按事先約定的角色、階段與紀錄要求檢查工作產物，因此較容易查清楚誰負責跟進。",
+      "keyword": true,
+      "vs": {
+        "en": "informal review",
+        "diff": "對照：正式審查採用約定流程及紀錄，非正式審查不要求同樣的程序。"
+      }
+    },
+    {
+      "en": "functional testing",
+      "zh": "功能測試",
+      "zh_alt": [],
+      "chapter": 2,
+      "lesson": "u07",
+      "meaning": "查系統能不能完成指定工作，例如輸入正確資料後能否成功建立出貨單。",
+      "keyword": true,
+      "vs": {
+        "en": "non-functional testing",
+        "diff": "功能測試看能否完成要求的事；非功能測試看完成得怎麼樣。"
+      }
+    },
+    {
+      "en": "guard condition",
+      "zh": "約束條件",
+      "zh_alt": [
+        "守衛條件"
+      ],
+      "chapter": 4,
+      "lesson": "u13",
+      "meaning": "用來限制轉換能否發生的額外條件，例如按核准前，金額必須在授權上限內。",
+      "keyword": false
+    },
+    {
+      "en": "independence of testing",
+      "zh": "測試獨立性",
+      "zh_alt": [],
+      "chapter": 1,
+      "lesson": "u05",
+      "meaning": "讓不同於原作者的人檢查同一成果，有機會發現原本的盲點，但仍需要溝通。",
+      "keyword": false
+    },
+    {
+      "en": "informal review",
+      "zh": "非正式審查",
+      "zh_alt": [
+        "非正式評審"
+      ],
+      "chapter": 3,
+      "lesson": "u08",
+      "meaning": "不要求固定流程或正式紀錄的審查，例如請同事快速讀一段規格指出疑問。",
+      "keyword": true,
+      "vs": {
+        "en": "formal review",
+        "diff": "正式審查採用約定流程及紀錄，非正式審查不要求同樣的程序。"
+      }
+    },
+    {
+      "en": "inspection",
+      "zh": "檢閱",
+      "zh_alt": [
+        "檢視"
+      ],
+      "chapter": 3,
+      "lesson": "u08",
+      "meaning": "規範相當完整的審查方式，除了找缺陷，也會留下可用於改善流程的資訊。",
+      "keyword": true,
+      "vs": {
+        "en": "walkthrough",
+        "diff": "對照：檢閱有較完整的流程與度量要求，演練導覽由作者帶領。"
+      }
+    },
+    {
+      "en": "integration testing",
+      "zh": "整合測試",
+      "zh_alt": [],
+      "chapter": 2,
+      "lesson": "u06",
+      "meaning": "把原本分開的部分接在一起，看看它們交接資料、呼叫與回應時是否按約定運作。",
+      "keyword": true
+    },
+    {
+      "en": "INVEST",
+      "zh": "使用者故事檢查原則",
+      "zh_alt": [],
+      "chapter": 4,
+      "lesson": "u16",
+      "meaning": "提醒團隊檢查一張故事是否夠獨立、可協商、有價值、可估計、夠小且可測。",
+      "keyword": false
+    },
+    {
+      "en": "maintenance testing",
+      "zh": "維護測試",
+      "zh_alt": [],
+      "chapter": 2,
+      "lesson": "u07",
+      "meaning": "針對已使用的系統，在更新、搬遷或退役時檢查受影響的行為和資料。",
+      "keyword": true
+    },
+    {
+      "en": "moderator",
+      "zh": "主持人",
+      "zh_alt": [
+        "審查主持人"
+      ],
+      "chapter": 3,
+      "lesson": "u08",
+      "meaning": "審查時協助維持步調、焦點和討論方式，讓每個角色能完成負責的工作。",
+      "keyword": false,
+      "vs": {
+        "en": "review leader",
+        "diff": "對照：主持人引導討論與協作，審查負責人安排人員和時程。"
+      }
+    },
+    {
+      "en": "non-functional testing",
+      "zh": "非功能測試",
+      "zh_alt": [],
+      "chapter": 2,
+      "lesson": "u07",
+      "meaning": "查功能做得怎麼樣，例如多人同時操作時反應是否夠快、畫面是否好操作。",
+      "keyword": true,
+      "vs": {
+        "en": "functional testing",
+        "diff": "功能測試看能否完成要求的事；非功能測試看完成得怎麼樣。"
+      }
+    },
+    {
+      "en": "operational acceptance testing",
+      "zh": "運行驗收測試",
+      "zh_alt": [
+        "營運驗收測試"
+      ],
+      "chapter": 2,
+      "lesson": "u07",
+      "meaning": "從實際上線維護的角度確認是否能接手，例如例行備份能不能成功還原。",
+      "keyword": false
+    },
+    {
+      "en": "planning poker",
+      "zh": "規劃撲克",
+      "zh_alt": [
+        "計畫撲克"
+      ],
+      "chapter": 5,
+      "lesson": "u17",
+      "meaning": "團隊成員先各自選工作量估值，一起亮牌並討論落差，再視需要下一輪估計。",
+      "keyword": false
+    },
+    {
+      "en": "priority",
+      "zh": "優先順序",
+      "zh_alt": [
+        "優先級"
+      ],
+      "chapter": 5,
+      "lesson": "u20",
+      "meaning": "說明應先處理哪一項，會考慮時程、商業或其他限制，不一定依嚴重度排列。",
+      "keyword": false,
+      "vs": {
+        "en": "severity",
+        "diff": "對照：嚴重度談影響大小，優先順序談何時處理。"
+      }
+    },
+    {
+      "en": "product risk",
+      "zh": "產品風險",
+      "zh_alt": [],
+      "chapter": 5,
+      "lesson": "u19",
+      "meaning": "交付品若表現不如預期可能造成的損失，例如退款服務偶爾把同一筆款項退兩次。",
+      "keyword": true,
+      "vs": {
+        "en": "project risk",
+        "diff": "產品風險可能傷害產品品質；專案風險可能妨礙計畫或交付。"
+      }
+    },
+    {
+      "en": "project risk",
+      "zh": "專案風險",
+      "zh_alt": [],
+      "chapter": 5,
+      "lesson": "u19",
+      "meaning": "可能讓專案無法按期或按預算前進的事，例如測試環境遲未搭好或人員離職。",
+      "keyword": true,
+      "vs": {
+        "en": "product risk",
+        "diff": "產品風險可能傷害產品品質；專案風險可能妨礙計畫或交付。"
+      }
+    },
+    {
+      "en": "quality",
+      "zh": "品質",
+      "zh_alt": [],
+      "chapter": 1,
+      "lesson": "u02",
+      "meaning": "用交付成果符合約定與使用需求的程度來看，而不是只看測試通過了多少筆。",
+      "keyword": true
+    },
+    {
+      "en": "quality assurance",
+      "zh": "品質保證",
+      "zh_alt": [],
+      "chapter": 1,
+      "lesson": "u02",
+      "meaning": "先把工作流程做穩，例如建立同儕審查與改進機制，讓品質問題比較不容易反覆發生。",
+      "keyword": true,
+      "vs": {
+        "en": "quality control",
+        "diff": "品質保證偏向改善流程以預防問題；品質控制偏向檢查交付物。"
+      }
+    },
+    {
+      "en": "quality control",
+      "zh": "品質控制",
+      "zh_alt": [],
+      "chapter": 1,
+      "lesson": "u02",
+      "meaning": "檢查交付物是否達到品質要求並找出偏差，測試便是其中一種做法。",
+      "keyword": false,
+      "vs": {
+        "en": "quality assurance",
+        "diff": "品質保證偏向改善流程以預防問題；品質控制偏向檢查交付物。"
+      }
+    },
+    {
+      "en": "regression testing",
+      "zh": "迴歸測試",
+      "zh_alt": [
+        "回歸測試"
+      ],
+      "chapter": 2,
+      "lesson": "u07",
+      "meaning": "改動之後重新檢查可能被波及的舊功能，不限於本來要修的那個缺陷。",
+      "keyword": true,
+      "vs": {
+        "en": "confirmation testing",
+        "diff": "確認性測試確認原缺陷已修好；迴歸測試追查改動是否波及其他部分。"
+      }
+    },
+    {
+      "en": "retrospective",
+      "zh": "回顧會議",
+      "zh_alt": [],
+      "chapter": 2,
+      "lesson": "u06",
+      "meaning": "團隊一起看近期做法有何成效與困難，選出可以在下一輪實際嘗試的改善。",
+      "keyword": false
+    },
+    {
+      "en": "review",
+      "zh": "審查",
+      "zh_alt": [
+        "評審"
+      ],
+      "chapter": 3,
+      "lesson": "u08",
+      "meaning": "由人閱讀或討論工作產物，找出不清楚、矛盾或可能不符期待的地方。",
+      "keyword": true,
+      "vs": {
+        "en": "static analysis",
+        "diff": "對照：審查主要靠人讀與討論，靜態分析通常用工具查結構或規則。"
+      }
+    },
+    {
+      "en": "review leader",
+      "zh": "審查負責人",
+      "zh_alt": [],
+      "chapter": 3,
+      "lesson": "u08",
+      "meaning": "安排審查時機和參與人員，確認適合的資源與流程都已就位。",
+      "keyword": false,
+      "vs": {
+        "en": "moderator",
+        "diff": "主持人引導討論與協作，審查負責人安排人員和時程。"
+      }
+    },
+    {
+      "en": "risk",
+      "zh": "風險",
+      "zh_alt": [],
+      "chapter": 5,
+      "lesson": "u19",
+      "meaning": "還沒確定會發生的不利情況，要同時問發生的可能性和發生後的影響。",
+      "keyword": true
+    },
+    {
+      "en": "risk analysis",
+      "zh": "風險分析",
+      "zh_alt": [],
+      "chapter": 5,
+      "lesson": "u19",
+      "meaning": "衡量已列出的風險有多可能、後果多大，讓不同問題能被比較與排序。",
+      "keyword": true,
+      "vs": {
+        "en": "risk identification",
+        "diff": "對照：識別先列事件，分析接著衡量可能性與影響。"
+      }
+    },
+    {
+      "en": "risk assessment",
+      "zh": "風險評估",
+      "zh_alt": [],
+      "chapter": 5,
+      "lesson": "u19",
+      "meaning": "先把不利情況找出來，再分析它們的可能性與影響；不等於已經採取處置。",
+      "keyword": true,
+      "vs": {
+        "en": "risk control",
+        "diff": "對照：評估找出並衡量風險，控制做處置並追蹤。"
+      }
+    },
+    {
+      "en": "risk control",
+      "zh": "風險控制",
+      "zh_alt": [],
+      "chapter": 5,
+      "lesson": "u19",
+      "meaning": "針對已評估的風險做處置並持續追蹤，避免風險清單列完就放在一旁。",
+      "keyword": true,
+      "vs": {
+        "en": "risk assessment",
+        "diff": "評估找出並衡量風險，控制做處置並追蹤。"
+      }
+    },
+    {
+      "en": "risk identification",
+      "zh": "風險識別",
+      "zh_alt": [
+        "風險辨識"
+      ],
+      "chapter": 5,
+      "lesson": "u19",
+      "meaning": "用討論或檢查等方式找出可能出問題的事件，先記下它，再決定如何評級。",
+      "keyword": true,
+      "vs": {
+        "en": "risk analysis",
+        "diff": "識別先列事件，分析接著衡量可能性與影響。"
+      }
+    },
+    {
+      "en": "risk level",
+      "zh": "風險等級",
+      "zh_alt": [
+        "風險水準"
+      ],
+      "chapter": 5,
+      "lesson": "u19",
+      "meaning": "把可能性與影響合起來判斷風險高低，不一定要換成精確數字。",
+      "keyword": true
+    },
+    {
+      "en": "risk management",
+      "zh": "風險管理",
+      "zh_alt": [],
+      "chapter": 5,
+      "lesson": "u19",
+      "meaning": "從找出風險、判斷大小到採取措施與追蹤，是一套反覆進行的工作。",
+      "keyword": true
+    },
+    {
+      "en": "risk mitigation",
+      "zh": "風險緩解",
+      "zh_alt": [
+        "風險降低"
+      ],
+      "chapter": 5,
+      "lesson": "u19",
+      "meaning": "採取實際手段降低發生機會或減輕後果，例如限制高風險功能的第一批使用人數。",
+      "keyword": true,
+      "vs": {
+        "en": "risk monitoring",
+        "diff": "對照：緩解改變風險大小，監控看風險與措施有沒有變化。"
+      }
+    },
+    {
+      "en": "risk monitoring",
+      "zh": "風險監控",
+      "zh_alt": [],
+      "chapter": 5,
+      "lesson": "u19",
+      "meaning": "盯著既有風險有沒有變化，也留意措施奏不奏效以及是否出現新風險。",
+      "keyword": true,
+      "vs": {
+        "en": "risk mitigation",
+        "diff": "緩解改變風險大小，監控看風險與措施有沒有變化。"
+      }
+    },
+    {
+      "en": "risk-based testing",
+      "zh": "風險導向測試",
+      "zh_alt": [
+        "基於風險的測試"
+      ],
+      "chapter": 5,
+      "lesson": "u19",
+      "meaning": "依產品風險分配測試力氣，影響大或容易發生的情境優先測，也可能需要測得更深。",
+      "keyword": true
+    },
+    {
+      "en": "root cause",
+      "zh": "根本原因",
+      "zh_alt": [],
+      "chapter": 1,
+      "lesson": "u02",
+      "meaning": "往回找出問題為何會產生的深層原因，例如交接流程從未定義費率更新由誰核准。",
+      "keyword": true,
+      "vs": {
+        "en": "error",
+        "diff": "錯誤是當下做錯的動作，根因解釋為什麼那種錯誤會發生。"
+      }
+    },
+    {
+      "en": "scribe",
+      "zh": "記錄者",
+      "zh_alt": [
+        "記錄員"
+      ],
+      "chapter": 3,
+      "lesson": "u08",
+      "meaning": "把審查中的異常、討論結論與行動記下，避免散會後沒人記得誰負責跟進。",
+      "keyword": false
+    },
+    {
+      "en": "SDLC",
+      "zh": "軟體開發生命週期",
+      "zh_alt": [],
+      "chapter": 2,
+      "lesson": "u06",
+      "meaning": "描述軟體從需求、實作到維護各項工作如何銜接，以及測試在什麼時候參與。",
+      "keyword": false
+    },
+    {
+      "en": "session-based testing",
+      "zh": "會期式測試",
+      "zh_alt": [],
+      "chapter": 4,
+      "lesson": "u15",
+      "meaning": "給探索一段固定時間和任務方向，結束後帶著紀錄一起檢視發現與未查清楚的地方。",
+      "keyword": false
+    },
+    {
+      "en": "severity",
+      "zh": "嚴重度",
+      "zh_alt": [
+        "嚴重性"
+      ],
+      "chapter": 5,
+      "lesson": "u20",
+      "meaning": "說明一個缺陷造成的影響有多重，例如完全無法下單，不等於要排第幾個修。",
+      "keyword": false,
+      "vs": {
+        "en": "priority",
+        "diff": "嚴重度談影響大小，優先順序談何時處理。"
+      }
+    },
+    {
+      "en": "shift left",
+      "zh": "測試左移",
+      "zh_alt": [
+        "左移測試"
+      ],
+      "chapter": 2,
+      "lesson": "u06",
+      "meaning": "把有價值的檢查提前，例如寫程式前先一起檢查需求，不代表後面的測試全都取消。",
+      "keyword": true
+    },
+    {
+      "en": "state",
+      "zh": "狀態",
+      "zh_alt": [],
+      "chapter": 4,
+      "lesson": "u13",
+      "meaning": "在某一刻描述系統所處情形，例如申請單目前已核准，會影響下一個可用操作。",
+      "keyword": false,
+      "vs": {
+        "en": "transition",
+        "diff": "對照：狀態回答現在在哪，轉換回答事件會把系統帶去哪。"
+      }
+    },
+    {
+      "en": "state transition testing",
+      "zh": "狀態轉換測試",
+      "zh_alt": [
+        "狀態遷移測試"
+      ],
+      "chapter": 4,
+      "lesson": "u13",
+      "meaning": "先畫出狀態與事件如何連接，再選操作順序來查有效或無效的轉換。",
+      "keyword": true,
+      "vs": {
+        "en": "decision table testing",
+        "diff": "決策表看條件組合，狀態轉換也要看先前處於哪個狀態以及操作次序。"
+      }
+    },
+    {
+      "en": "statement coverage",
+      "zh": "敘述覆蓋率",
+      "zh_alt": [
+        "語句覆蓋率"
+      ],
+      "chapter": 4,
+      "lesson": "u14",
+      "meaning": "把至少跑到一次的可執行敘述數除以可執行敘述總數，不表示每種轉向都發生過。",
+      "keyword": true,
+      "vs": {
+        "en": "branch coverage",
+        "diff": "分支數控制流程的邊，敘述數可執行指令。"
+      }
+    },
+    {
+      "en": "statement testing",
+      "zh": "敘述測試",
+      "zh_alt": [
+        "語句測試"
+      ],
+      "chapter": 4,
+      "lesson": "u14",
+      "meaning": "把可執行敘述當成測試要跑到的項目，再安排能執行那些敘述的輸入。",
+      "keyword": false
+    },
+    {
+      "en": "static analysis",
+      "zh": "靜態分析",
+      "zh_alt": [],
+      "chapter": 3,
+      "lesson": "u08",
+      "meaning": "不用執行受測軟體，常透過工具查原始碼的結構、規則違反或其他可辨認的問題。",
+      "keyword": true,
+      "vs": {
+        "en": "review",
+        "diff": "審查主要靠人讀與討論，靜態分析通常用工具查結構或規則。"
+      }
+    },
+    {
+      "en": "static testing",
+      "zh": "靜態測試",
+      "zh_alt": [],
+      "chapter": 3,
+      "lesson": "u08",
+      "meaning": "不跑受測軟體也能檢查工作產物，例如審查規格、比對資料定義或分析原始碼。",
+      "keyword": true,
+      "vs": {
+        "en": "dynamic testing",
+        "diff": "動態要執行軟體，靜態不執行受測軟體。"
+      }
+    },
+    {
+      "en": "system integration testing",
+      "zh": "系統整合測試",
+      "zh_alt": [],
+      "chapter": 2,
+      "lesson": "u06",
+      "meaning": "驗證本系統和外部服務或其他系統能否正確交換訊息，例如對帳平台與銀行介面。",
+      "keyword": true,
+      "vs": {
+        "en": "system testing",
+        "diff": "系統測試看完整系統本身；系統整合測試看系統與外部服務或其他系統如何對接。"
+      }
+    },
+    {
+      "en": "system testing",
+      "zh": "系統測試",
+      "zh_alt": [],
+      "chapter": 2,
+      "lesson": "u06",
+      "meaning": "把完整系統當成測試對象，查它的整體功能與特性，而不只查個別元件。",
+      "keyword": true,
+      "vs": {
+        "en": "system integration testing",
+        "diff": "系統測試看完整系統本身；系統整合測試看系統與外部服務或其他系統如何對接。"
+      }
+    },
+    {
+      "en": "TDD",
+      "zh": "測試驅動開發",
+      "zh_alt": [],
+      "chapter": 2,
+      "lesson": "u06",
+      "meaning": "先寫會失敗的小測試，再寫足以通過的程式，之後整理設計並重複這個反覆流程。",
+      "keyword": false,
+      "vs": {
+        "en": "acceptance test-driven development",
+        "diff": "驗收測試驅動開發以跨角色約定的驗收測試指導實作；測試驅動開發以先寫小測試的反覆流程帶動程式設計。"
+      }
+    },
+    {
+      "en": "technical review",
+      "zh": "技術審查",
+      "zh_alt": [
+        "技術評審"
+      ],
+      "chapter": 3,
+      "lesson": "u08",
+      "meaning": "由具備技術能力的人討論工作產物，在找異常之外也可能需要對技術方案形成共識。",
+      "keyword": true
+    },
+    {
+      "en": "test analysis",
+      "zh": "測試分析",
+      "zh_alt": [],
+      "chapter": 1,
+      "lesson": "u04",
+      "meaning": "讀需求或流程，列出值得檢查的行為與風險，回答這次要測什麼。",
+      "keyword": true,
+      "vs": {
+        "en": "test design",
+        "diff": "分析決定測什麼，設計推進到用什麼案例去測。"
+      }
+    },
+    {
+      "en": "test approach",
+      "zh": "測試方法",
+      "zh_alt": [
+        "測試途徑"
+      ],
+      "chapter": 5,
+      "lesson": "u17",
+      "meaning": "把大方向落到本次實作，說明使用哪些層級、技術與做法來應對具體產品風險。",
+      "keyword": true,
+      "vs": {
+        "en": "test strategy",
+        "diff": "對照：策略提供方向，測試方法替本次工作把方向具體化。"
+      }
+    },
+    {
+      "en": "test automation",
+      "zh": "測試自動化",
+      "zh_alt": [],
+      "chapter": 6,
+      "lesson": "u21",
+      "meaning": "使用工具來輔助測試工作，例如準備資料、執行檢查或彙整結果，不只限於重跑案例。",
+      "keyword": true,
+      "vs": {
+        "en": "test tool",
+        "diff": "對照：自動化是把工作交由工具完成；工具亦可支援人工活動，不代表流程全自動。"
+      }
+    },
+    {
+      "en": "test basis",
+      "zh": "測試依據",
+      "zh_alt": [],
+      "chapter": 1,
+      "lesson": "u04",
+      "meaning": "讓團隊有理由設計測試的材料，例如需求、操作流程或風險清單。",
+      "keyword": true,
+      "vs": {
+        "en": "test object",
+        "diff": "對照：依據供設計時參考，物件是這次被檢查的對象；同一文件可在不同活動中兼任。"
+      }
+    },
+    {
+      "en": "test case",
+      "zh": "測試案例",
+      "zh_alt": [],
+      "chapter": 1,
+      "lesson": "u04",
+      "meaning": "為了檢查某件事，記下需要的條件、輸入和預期結果，讓其他人也能照著查。",
+      "keyword": true,
+      "vs": {
+        "en": "test condition",
+        "diff": "對照：條件指出要檢查的面向，案例給出可依循的具體輸入與預期。"
+      }
+    },
+    {
+      "en": "test case prioritization",
+      "zh": "測試案例排序",
+      "zh_alt": [],
+      "chapter": 5,
+      "lesson": "u18",
+      "meaning": "依風險、覆蓋需求或案例依賴排執行順序，讓有限時間先拿到最有用的結果。",
+      "keyword": false
+    },
+    {
+      "en": "test charter",
+      "zh": "測試章程",
+      "zh_alt": [
+        "測試任務書"
+      ],
+      "chapter": 4,
+      "lesson": "u15",
+      "meaning": "探索前寫的任務方向，說明要查哪一區、重點風險是什麼，留給測試者決定走法。",
+      "keyword": false
+    },
+    {
+      "en": "test completion",
+      "zh": "測試完成",
+      "zh_alt": [],
+      "chapter": 1,
+      "lesson": "u04",
+      "meaning": "一段測試告一段落時，彙整結果、交接未解問題、保存可重用的材料，並回顧做法。",
+      "keyword": true,
+      "vs": {
+        "en": "test execution",
+        "diff": "對照：執行取得每次觀察，完成則彙整交接並作收尾。"
+      }
+    },
+    {
+      "en": "test completion report",
+      "zh": "測試總結報告",
+      "zh_alt": [
+        "測試完成報告"
+      ],
+      "chapter": 5,
+      "lesson": "u20",
+      "meaning": "在一段測試結束時交代做過什麼、達成多少、有哪些殘餘風險和未解問題。",
+      "keyword": true,
+      "vs": {
+        "en": "test progress report",
+        "diff": "對照：進度報告支援測試中的調整，總結報告支援收尾與交接。"
+      }
+    },
+    {
+      "en": "test condition",
+      "zh": "測試條件",
+      "zh_alt": [],
+      "chapter": 1,
+      "lesson": "u04",
+      "meaning": "值得驗證的一個面向，例如超過一天不能取消，不必在此時決定所有測試輸入。",
+      "keyword": true,
+      "vs": {
+        "en": "test case",
+        "diff": "條件指出要檢查的面向，案例給出可依循的具體輸入與預期。"
+      }
+    },
+    {
+      "en": "test control",
+      "zh": "測試控制",
+      "zh_alt": [],
+      "chapter": 1,
+      "lesson": "u04",
+      "meaning": "發現測試偏離目標或計畫後採取行動，例如調整優先順序或重新分配測試時間。",
+      "keyword": true,
+      "vs": {
+        "en": "test monitoring",
+        "diff": "對照：監控蒐集並辨識偏差，控制採取調整行動。"
+      }
+    },
+    {
+      "en": "test data",
+      "zh": "測試數據",
+      "zh_alt": [
+        "測試資料"
+      ],
+      "chapter": 1,
+      "lesson": "u04",
+      "meaning": "執行測試要準備的具體輸入或記錄，例如三種不同付款狀態的假訂單。",
+      "keyword": true
+    },
+    {
+      "en": "test design",
+      "zh": "測試設計",
+      "zh_alt": [],
+      "chapter": 1,
+      "lesson": "u04",
+      "meaning": "把已列出的測試條件變成案例、輸入需求、覆蓋項目與預期結果。",
+      "keyword": true,
+      "vs": {
+        "en": "test implementation",
+        "diff": "對照：設計先決定案例和資料需求，建置才把資料、環境與程序備齊。"
+      }
+    },
+    {
+      "en": "test environment",
+      "zh": "測試環境",
+      "zh_alt": [],
+      "chapter": 1,
+      "lesson": "u04",
+      "meaning": "讓測試能執行的一組設備、軟體、網路及設定，要和測試資料與案例本身分開看。",
+      "keyword": false
+    },
+    {
+      "en": "test execution",
+      "zh": "測試執行",
+      "zh_alt": [],
+      "chapter": 1,
+      "lesson": "u04",
+      "meaning": "實際跑測試，把觀察值跟預期結果對照，記錄通過、失敗或卡住等狀態。",
+      "keyword": true,
+      "vs": {
+        "en": "test completion",
+        "diff": "執行取得每次觀察，完成則彙整交接並作收尾。"
+      }
+    },
+    {
+      "en": "test implementation",
+      "zh": "測試建置",
+      "zh_alt": [
+        "測試實作",
+        "測試實施"
+      ],
+      "chapter": 1,
+      "lesson": "u04",
+      "meaning": "把設計備妥到能跑的程度，例如建好資料、腳本、執行順序和環境。",
+      "keyword": true,
+      "vs": {
+        "en": "test design",
+        "diff": "設計先決定案例和資料需求，建置才把資料、環境與程序備齊。"
+      }
+    },
+    {
+      "en": "test level",
+      "zh": "測試層級",
+      "zh_alt": [
+        "測試級別"
+      ],
+      "chapter": 2,
+      "lesson": "u06",
+      "meaning": "看這次是哪一種範圍與目標，例如單一元件、整體系統或能否接受交付。",
+      "keyword": true,
+      "vs": {
+        "en": "test type",
+        "diff": "對照：層級按測試目標與受測範圍看，類型按關注的面向看。"
+      }
+    },
+    {
+      "en": "test log",
+      "zh": "測試日誌",
+      "zh_alt": [],
+      "chapter": 1,
+      "lesson": "u04",
+      "meaning": "按時間記錄本次測試做了什麼、看到什麼以及在哪裡卡住，方便事後查找。",
+      "keyword": false
+    },
+    {
+      "en": "test monitoring",
+      "zh": "測試監控",
+      "zh_alt": [],
+      "chapter": 1,
+      "lesson": "u04",
+      "meaning": "持續收集進度與品質訊息，拿實際情況對照計畫，了解目前有沒有偏差。",
+      "keyword": true,
+      "vs": {
+        "en": "test control",
+        "diff": "監控蒐集並辨識偏差，控制採取調整行動。"
+      }
+    },
+    {
+      "en": "test object",
+      "zh": "受測物",
+      "zh_alt": [
+        "測試對象",
+        "測試物件"
+      ],
+      "chapter": 1,
+      "lesson": "u02",
+      "meaning": "這次要被檢查的工作產物，例如退款服務、設定表或規格文件，不等於用來設計測試的資料。",
+      "keyword": true,
+      "vs": {
+        "en": "test basis",
+        "diff": "依據供設計時參考，物件是這次被檢查的對象；同一文件可在不同活動中兼任。"
+      }
+    },
+    {
+      "en": "test objective",
+      "zh": "測試目標",
+      "zh_alt": [],
+      "chapter": 1,
+      "lesson": "u02",
+      "meaning": "說清楚測試要得到什麼證據，例如要知道批次匯入能否阻止重複付款。",
+      "keyword": true
+    },
+    {
+      "en": "test plan",
+      "zh": "測試計劃書",
+      "zh_alt": [
+        "測試計畫"
+      ],
+      "chapter": 5,
+      "lesson": "u17",
+      "meaning": "記錄這次要測的範圍、目標、資源與時程，供團隊協調並核對進度。",
+      "keyword": true,
+      "vs": {
+        "en": "test planning",
+        "diff": "測試規劃是規劃活動；測試計劃書是記下決定的產物。"
+      }
+    },
+    {
+      "en": "test planning",
+      "zh": "測試規劃",
+      "zh_alt": [
+        "測試計畫編製"
+      ],
+      "chapter": 1,
+      "lesson": "u04",
+      "meaning": "先決定測試目標、範圍、人力及方法，說明將如何安排這次工作。",
+      "keyword": true,
+      "vs": {
+        "en": "test plan",
+        "diff": "測試規劃是規劃活動；測試計劃書是記下決定的產物。"
+      }
+    },
+    {
+      "en": "test procedure",
+      "zh": "測試程序",
+      "zh_alt": [
+        "測試步驟"
+      ],
+      "chapter": 1,
+      "lesson": "u04",
+      "meaning": "把測試案例排成可執行的步驟與次序，必要時包含環境準備和清理。",
+      "keyword": true,
+      "vs": {
+        "en": "test suite",
+        "diff": "對照：程序告訴你如何按順序執行，套件是一起管理或執行的那組案例。"
+      }
+    },
+    {
+      "en": "test process",
+      "zh": "測試流程",
+      "zh_alt": [],
+      "chapter": 1,
+      "lesson": "u04",
+      "meaning": "團隊如何安排各項測試活動及其關係，從規劃一路涵蓋到結束交接。",
+      "keyword": true
+    },
+    {
+      "en": "test progress report",
+      "zh": "測試進度報告",
+      "zh_alt": [],
+      "chapter": 5,
+      "lesson": "u20",
+      "meaning": "測試還在做的時候，定期說明目前進度、障礙與接下來要做或調整的事。",
+      "keyword": true,
+      "vs": {
+        "en": "test completion report",
+        "diff": "進度報告支援測試中的調整，總結報告支援收尾與交接。"
+      }
+    },
+    {
+      "en": "test pyramid",
+      "zh": "測試金字塔",
+      "zh_alt": [],
+      "chapter": 5,
+      "lesson": "u17",
+      "meaning": "用形狀提醒團隊通常多安排小而快的底層測試，少安排昂貴的最上層測試。",
+      "keyword": true
+    },
+    {
+      "en": "test result",
+      "zh": "測試結果",
+      "zh_alt": [],
+      "chapter": 1,
+      "lesson": "u04",
+      "meaning": "測完後留下的觀察或判定，例如實際金額與預期不同，因而把案例標為失敗。",
+      "keyword": true
+    },
+    {
+      "en": "test script",
+      "zh": "測試腳本",
+      "zh_alt": [],
+      "chapter": 1,
+      "lesson": "u04",
+      "meaning": "寫成手動指令或自動化程式的執行說明，讓同一套檢查可以按步驟重現。",
+      "keyword": false
+    },
+    {
+      "en": "test strategy",
+      "zh": "測試策略",
+      "zh_alt": [],
+      "chapter": 5,
+      "lesson": "u17",
+      "meaning": "說明組織或計畫的測試大方向，例如一律優先保護重要流程，再由各專案細化。",
+      "keyword": true,
+      "vs": {
+        "en": "test approach",
+        "diff": "策略提供方向，測試方法替本次工作把方向具體化。"
+      }
+    },
+    {
+      "en": "test suite",
+      "zh": "測試套件",
+      "zh_alt": [
+        "測試集"
+      ],
+      "chapter": 1,
+      "lesson": "u04",
+      "meaning": "為一個目的集中安排的多個測試案例，例如每次發版前固定執行的短測試組。",
+      "keyword": false,
+      "vs": {
+        "en": "test procedure",
+        "diff": "程序告訴你如何按順序執行，套件是一起管理或執行的那組案例。"
+      }
+    },
+    {
+      "en": "test technique",
+      "zh": "測試技術",
+      "zh_alt": [],
+      "chapter": 4,
+      "lesson": "u09",
+      "meaning": "一套協助決定測什麼與怎麼測的方法，用來有系統地挑選案例而非隨手試幾次。",
+      "keyword": true
+    },
+    {
+      "en": "test tool",
+      "zh": "測試工具",
+      "zh_alt": [],
+      "chapter": 6,
+      "lesson": "u21",
+      "meaning": "任何支援測試活動的工具，例如用來編排案例、比較輸出或整理分析資料的軟體。",
+      "keyword": false,
+      "vs": {
+        "en": "test automation",
+        "diff": "自動化是把工作交由工具完成；工具亦可支援人工活動，不代表流程全自動。"
+      }
+    },
+    {
+      "en": "test type",
+      "zh": "測試類型",
+      "zh_alt": [],
+      "chapter": 2,
+      "lesson": "u07",
+      "meaning": "按測試關注的面向分組，例如功能或效能，同一種關注也能出現在不同層級。",
+      "keyword": true,
+      "vs": {
+        "en": "test level",
+        "diff": "層級按測試目標與受測範圍看，類型按關注的面向看。"
+      }
+    },
+    {
+      "en": "testing",
+      "zh": "測試",
+      "zh_alt": [],
+      "chapter": 1,
+      "lesson": "u02",
+      "meaning": "透過審查與執行等活動掌握工作產物的品質，也把發現與風險提供給決策者。",
+      "keyword": true,
+      "vs": {
+        "en": "debugging",
+        "diff": "除錯瞄準定位原因並修正，測試提供品質與風險的證據。"
+      }
+    },
+    {
+      "en": "testing quadrant",
+      "zh": "測試象限",
+      "zh_alt": [
+        "測試四象限"
+      ],
+      "chapter": 5,
+      "lesson": "u17",
+      "meaning": "大綱用複數稱測試四象限，分別從面向業務或技術，以及支援團隊或評估產品兩條軸來整理測試用途。",
+      "keyword": true
+    },
+    {
+      "en": "testware",
+      "zh": "測試產物",
+      "zh_alt": [
+        "測試工件"
+      ],
+      "chapter": 1,
+      "lesson": "u04",
+      "meaning": "為了進行測試而建立的材料，例如案例、資料、腳本、計畫或報告。",
+      "keyword": true
+    },
+    {
+      "en": "three-point estimation",
+      "zh": "三點估計",
+      "zh_alt": [],
+      "chapter": 5,
+      "lesson": "u17",
+      "meaning": "先想樂觀、最可能與悲觀三種工作量，再用約定的方式合成估值並呈現不確定性。",
+      "keyword": false
+    },
+    {
+      "en": "three-value boundary value analysis",
+      "zh": "三值法",
+      "zh_alt": [
+        "三值邊界值分析"
+      ],
+      "chapter": 4,
+      "lesson": "u11",
+      "meaning": "對每個邊界值檢查它本身與兩側最近的值，讓只在邊界附近偏掉的規則更容易現形。",
+      "keyword": false
+    },
+    {
+      "en": "traceability",
+      "zh": "可追溯性",
+      "zh_alt": [
+        "可追蹤性"
+      ],
+      "chapter": 1,
+      "lesson": "u04",
+      "meaning": "讓需求、案例、結果和缺陷能互相查回去，例如從改動的規則找出該重跑的測試。",
+      "keyword": true
+    },
+    {
+      "en": "transition",
+      "zh": "轉換",
+      "zh_alt": [
+        "狀態轉移"
+      ],
+      "chapter": 4,
+      "lesson": "u13",
+      "meaning": "特定事件使系統從目前狀態到另一個狀態或回到原狀態的連線。",
+      "keyword": false,
+      "vs": {
+        "en": "state",
+        "diff": "狀態回答現在在哪，轉換回答事件會把系統帶去哪。"
+      }
+    },
+    {
+      "en": "two-value boundary value analysis",
+      "zh": "二值法",
+      "zh_alt": [
+        "二值邊界值分析"
+      ],
+      "chapter": 4,
+      "lesson": "u11",
+      "meaning": "對每個邊界值檢查它本身及相鄰分區中最近的值，挑案例時要留意重複值。",
+      "keyword": false
+    },
+    {
+      "en": "UAT",
+      "zh": "使用者驗收測試",
+      "zh_alt": [],
+      "chapter": 2,
+      "lesson": "u07",
+      "meaning": "由目標使用者或代表查系統能否支援真實工作，例如店員按正常步驟完成交班。",
+      "keyword": false
+    },
+    {
+      "en": "user story",
+      "zh": "使用者故事",
+      "zh_alt": [],
+      "chapter": 4,
+      "lesson": "u16",
+      "meaning": "以使用者的角度說明想完成什麼和為什麼，留待團隊討論細節並約定驗收標準。",
+      "keyword": false
+    },
+    {
+      "en": "v-model",
+      "zh": "V 模型",
+      "zh_alt": [],
+      "chapter": 2,
+      "lesson": "u06",
+      "meaning": "把各種測試層級對照到相應的開發工作，提醒團隊在需求和設計時也準備測試。",
+      "keyword": false
+    },
+    {
+      "en": "validation",
+      "zh": "確認",
+      "zh_alt": [
+        "有效性確認"
+      ],
+      "chapter": 1,
+      "lesson": "u02",
+      "meaning": "看看交付物放進實際工作環境後能否解決使用者的問題，不只查文件規格有沒有逐條達成。",
+      "keyword": true,
+      "vs": {
+        "en": "verification",
+        "diff": "驗證核對明定的要求；確認判斷是否符合真實用途。"
+      }
+    },
+    {
+      "en": "verification",
+      "zh": "驗證",
+      "zh_alt": [],
+      "chapter": 1,
+      "lesson": "u02",
+      "meaning": "依照已訂好的要求逐項核對成果，例如確認輸出的報表確實包含規格要求的欄位。",
+      "keyword": true,
+      "vs": {
+        "en": "validation",
+        "diff": "驗證核對明定的要求；確認判斷是否符合真實用途。"
+      }
+    },
+    {
+      "en": "walkthrough",
+      "zh": "演練導覽",
+      "zh_alt": [
+        "走查",
+        "桌面走查"
+      ],
+      "chapter": 3,
+      "lesson": "u08",
+      "meaning": "作者帶大家逐段走過成果，讓團隊理解內容、提出疑問，也可能找出缺陷。",
+      "keyword": true,
+      "vs": {
+        "en": "inspection",
+        "diff": "檢閱有較完整的流程與度量要求，演練導覽由作者帶領。"
+      }
+    },
+    {
+      "en": "white-box test technique",
+      "zh": "白箱測試技術",
+      "zh_alt": [],
+      "chapter": 4,
+      "lesson": "u14",
+      "meaning": "用內部程式或設計結構找需要跑到的部分，再反推出能走到該處的測試案例。",
+      "keyword": true,
+      "vs": {
+        "en": "black-box test technique",
+        "diff": "黑箱從對外規格選案例，白箱從內部結構選案例。"
+      }
+    },
+    {
+      "en": "white-box testing",
+      "zh": "白箱測試",
+      "zh_alt": [
+        "白盒測試"
+      ],
+      "chapter": 2,
+      "lesson": "u07",
+      "meaning": "依據系統內部結構安排測試，例如用程式可能走的分支來決定要加哪些案例。",
+      "keyword": true
+    },
+    {
+      "en": "whole team approach",
+      "zh": "全團隊方法",
+      "zh_alt": [
+        "全員參與法"
+      ],
+      "chapter": 1,
+      "lesson": "u05",
+      "meaning": "讓整個團隊都對品質有責任，測試人員也和業務及開發直接合作。",
+      "keyword": false
+    },
+    {
+      "en": "wideband delphi",
+      "zh": "寬頻德爾菲法",
+      "zh_alt": [],
+      "chapter": 5,
+      "lesson": "u17",
+      "meaning": "請多人個別估計，討論差異與假設後再各自估一次，逐輪縮小對工作量的落差。",
+      "keyword": false
+    },
+    {
+      "en": "work product",
+      "zh": "工作產品",
+      "zh_alt": [
+        "工作產物"
+      ],
+      "chapter": 1,
+      "lesson": "u02",
+      "meaning": "工作過程做出來的東西，例如規格、資料或程式；當它被選來檢查時，就成了受測物件。",
+      "keyword": false
+    }
+  ],
+  "sources": [
+    {
+      "title": "ISTQB CTFL Syllabus v4.0.1",
+      "url": "https://istqb.org/wp-content/uploads/2024/11/ISTQB_CTFL_Syllabus_v4.0.1.pdf?trk=public_post_comment-text#page=6"
+    },
+    {
+      "title": "ISTQB Glossary（線上查詢入口）",
+      "url": "https://glossary.istqb.org/"
+    },
+    {
+      "title": "ISTQB Glossary v4.8.1（NSTQB 提供的英文匯出）",
+      "url": "https://nstqb.org/istqbGlossary.pdf#page=1"
+    }
+  ]
+}
