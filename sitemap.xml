@@ -32,4 +32,8 @@
   <url><loc>https://istqb-api-alpha.vercel.app/lessons/u20.html</loc></url>
   <url><loc>https://istqb-api-alpha.vercel.app/lessons/u21.html</loc></url>
   <url><loc>https://istqb-api-alpha.vercel.app/lessons/u22.html</loc></url>
+  <url><loc>https://istqb-api-alpha.vercel.app/guides/confirmation-vs-regression-testing.html</loc></url>
+  <url><loc>https://istqb-api-alpha.vercel.app/guides/equivalence-partitioning-examples.html</loc></url>
+  <url><loc>https://istqb-api-alpha.vercel.app/guides/</loc></url>
+  <url><loc>https://istqb-api-alpha.vercel.app/guides/static-testing-without-running-code.html</loc></url>
 </urlset>

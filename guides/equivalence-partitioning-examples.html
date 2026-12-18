@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="zh-TW"><head>
+<meta name="api-base" content="https://istqb-api-alpha.vercel.app">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ISTQB 等價分割怎麼挑代表值？借用件數實例｜ISTQB 學習地圖</title>
+<meta name="description" content="用六個輸入測出六種借用情況，分清有效、無效與不同處理結果，再用邊界值分析補驗門檻。">
+<link rel="stylesheet" href="../styles.css"><link rel="stylesheet" href="../exam.css">
+<script defer src="/_vercel/insights/script.js"></script>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🎯</text></svg>">
+
+<!-- seo:start -->
+<link rel="canonical" href="https://istqb-api-alpha.vercel.app/guides/equivalence-partitioning-examples.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="ISTQB 等價分割怎麼挑代表值？借用件數實例｜ISTQB 學習地圖">
+<meta property="og:description" content="用六個輸入測出六種借用情況，分清有效、無效與不同處理結果，再用邊界值分析補驗門檻。">
+<meta property="og:url" content="https://istqb-api-alpha.vercel.app/guides/equivalence-partitioning-examples.html">
+<meta property="og:locale" content="zh_TW">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "@id": "https://istqb-api-alpha.vercel.app/#website", "name": "ISTQB 學習地圖", "url": "https://istqb-api-alpha.vercel.app/", "inLanguage": "zh-Hant", "alternateName": "ISTQB / RADAR"}, {"@type": "WebPage", "@id": "https://istqb-api-alpha.vercel.app/guides/equivalence-partitioning-examples.html#webpage", "url": "https://istqb-api-alpha.vercel.app/guides/equivalence-partitioning-examples.html", "name": "ISTQB 等價分割怎麼挑代表值？借用件數實例｜ISTQB 學習地圖", "description": "用六個輸入測出六種借用情況，分清有效、無效與不同處理結果，再用邊界值分析補驗門檻。", "inLanguage": "zh-Hant", "isPartOf": {"@id": "https://istqb-api-alpha.vercel.app/#website"}, "breadcrumb": {"@id": "https://istqb-api-alpha.vercel.app/guides/equivalence-partitioning-examples.html#breadcrumb"}, "mainEntity": {"@id": "https://istqb-api-alpha.vercel.app/guides/equivalence-partitioning-examples.html#article"}}, {"@type": "Article", "@id": "https://istqb-api-alpha.vercel.app/guides/equivalence-partitioning-examples.html#article", "headline": "ISTQB 等價分割怎麼挑代表值？用六個輸入測借用規則", "name": "ISTQB 等價分割怎麼挑代表值？借用件數實例｜ISTQB 學習地圖", "description": "用六個輸入測出六種借用情況，分清有效、無效與不同處理結果，再用邊界值分析補驗門檻。", "url": "https://istqb-api-alpha.vercel.app/guides/equivalence-partitioning-examples.html", "inLanguage": "zh-Hant", "isAccessibleForFree": true, "isPartOf": {"@id": "https://istqb-api-alpha.vercel.app/#website"}, "mainEntityOfPage": {"@id": "https://istqb-api-alpha.vercel.app/guides/equivalence-partitioning-examples.html#webpage"}}, {"@type": "BreadcrumbList", "@id": "https://istqb-api-alpha.vercel.app/guides/equivalence-partitioning-examples.html#breadcrumb", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "ISTQB 學習地圖", "item": "https://istqb-api-alpha.vercel.app/"}, {"@type": "ListItem", "position": 2, "name": "核心觀念與案例解析", "item": "https://istqb-api-alpha.vercel.app/guides/"}, {"@type": "ListItem", "position": 3, "name": "ISTQB 等價分割怎麼挑代表值？用六個輸入測借用規則"}]}]}</script>
+<!-- seo:end --></head><body>
+<nav class="nav"><div class="brand"><a href="../index.html" style="color:inherit;text-decoration:none;display:flex;align-items:center;gap:10px"><span class="dot"></span> ISTQB 學習地圖</a></div>
+<div class="tools"><a class="btn" href="../quiz.html">模擬考</a><a class="btn" href="../glossary.html">術語表</a><a class="btn" href="index.html">概念解析</a><button class="btn" id="themeBtn" type="button">🌙</button></div></nav>
+<main class="exam-page" id="main">
+<p><a href="index.html">← 核心觀念與案例解析</a></p>
+<h1>ISTQB 等價分割怎麼挑代表值？用六個輸入測借用規則</h1>
+<div class="callout cl-tip">
+  <p>先按系統應有的處理方式把資料分組，再從每組挑一個容易判斷結果的值。有效和無效分區都要顧到；如果只換數字、預期處理仍相同，就先別浪費測試時間。碰到「剛好在上下限」的風險，再加做邊界值分析。等價分割（EP）也叫等價劃分，站內課程名稱是「<a href="../lessons/u10.html">等價劃分測試技術（EP）</a>」。</p>
+</div>
+
+<h2>先分區，還是先挑好記的數字？</h2>
+<p>先分區。想像教室的器材借用表以文字接收件數：空白不受理；填入非整數時提示格式錯誤；整數少於 2 件提示未達下限；2 至 4 件直接接受；5 至 8 件要交櫃檯審核；超過 8 件拒絕。這是本篇虛構規則，不是真實場館政策。</p>
+<p>不要把 2 到 8 全歸「有效」就停。4 件直接接受，5 件卻進審核，行為不同就要分開。同樣，空白和小數都不能送出，但顯示訊息不同，也不要合成一區。先寫清例外與優先順序：先判斷空白，再解析整數，最後比範圍。可搭配 <a href="../lessons/u10.html">複習有效與無效等價區間（u10：等價劃分測試技術（EP））</a>。</p>
+
+<h2>六個值怎麼挑？</h2>
+<div class="table-wrap"><table><thead><tr><th>分區</th><th>規則說明</th><th>代表值</th><th>預期畫面與記錄</th></tr></thead><tbody>
+<tr><td>分區 1（無效）</td><td>空白</td><td>欄位留空</td><td>提示「請輸入件數」，不建立借用單</td></tr>
+<tr><td>分區 2（無效）</td><td>非整數格式</td><td>2.5</td><td>提示「請輸入整數」，不建立借用單</td></tr>
+<tr><td>分區 3（無效）</td><td>整數低於 2</td><td>0</td><td>提示「未達借用件數」，不建立借用單</td></tr>
+<tr><td>分區 4（有效）</td><td>2 至 4 件</td><td>3</td><td>提示「借用成立」，建立一筆已成立借用單</td></tr>
+<tr><td>分區 5（有效）</td><td>5 至 8 件</td><td>6</td><td>提示「等待櫃檯審核」，只建立待確認單</td></tr>
+<tr><td>分區 6（無效）</td><td>整數高於 8</td><td>10</td><td>提示「超過借用上限」，不建立借用單</td></tr>
+</tbody></table></div>
+<p>練習時把每個值寫在不同便條紙，逐張對照規則，先預測畫面與有沒有建立記錄，再對答案。六種分區都測到，算本例「已辨識分區」覆蓋 6／6；但如果工程師把 5 寫成直接接受，只用 3、6 仍可能看不出錯。分區全覆蓋不等於程式無缺陷。</p>
+
+<h2>該選 3，還是剛好 4？</h2>
+<p>若此刻要驗證「直接接受」的一般行為，3 比 4 容易把範圍中段的錯誤和門檻錯誤分開。若要驗證門檻是否含端點，另測 <code>1／2</code>、<code>4／5</code>、<code>8／9</code>；其中 4 預期接受，5 預期審核。這三組針對本例的整數交界，不能拿來取代空白與非整數檢查。延伸：<a href="../lessons/u11.html">下一步：用邊界值補查交界（u11：邊界值分析測試技術（BVA））</a>。</p>
+
+<h2>常見問題</h2>
+<h3>分區裡一定要選正中間嗎？</h3>
+<p>不一定。挑能穩定準備、容易核對的值。文字種類也能按預期行為分組，不必硬算中間值；若排序有意義而且交界有風險，再補邊界。</p>
+<h3>用 2、3、4 三筆，算覆蓋三區嗎？</h3>
+<p>不算。三筆在本例都只覆蓋「直接接受」一區。要先回到分區清單，找出還沒測的五區。</p>
+<h3>多一個欄位，例如會員類型，還能照同一方式嗎？</h3>
+<p>可以先各自列分區，但各欄位的每一類都出現過，不代表每種組合都測過。如果只有特定會員借 5 至 8 件才要審核，應把兩個條件一起列成規則再測。延伸：<a href="../lessons/u12.html">條件組合多時改用決策表（u12：決策表測試技術）</a>。</p>
+
+<p style="color:var(--muted);font-size:14px">以上是非官方原創練習。技術依據：ISTQB CTFL v4.0.1 考綱 <a href="https://istqb.org/wp-content/uploads/2024/11/ISTQB_CTFL_Syllabus_v4.0.1.pdf#page=39" rel="noopener" target="_blank">§4.2.1 等價分割</a>、<a href="https://istqb.org/wp-content/uploads/2024/11/ISTQB_CTFL_Syllabus_v4.0.1.pdf#page=40" rel="noopener" target="_blank">§4.2.2 邊界值分析</a>、<a href="https://istqb.org/wp-content/uploads/2024/11/ISTQB_CTFL_Syllabus_v4.0.1.pdf#page=41" rel="noopener" target="_blank">§4.2.3 決策表測試</a>。</p>
+
+<h2>延伸閱讀</h2>
+<ul>
+  <li><a href="../lessons/u10.html">u10：等價劃分測試技術（EP）</a></li>
+  <li><a href="../lessons/u11.html">u11：邊界值分析測試技術（BVA）</a></li>
+  <li><a href="../lessons/u12.html">u12：決策表測試技術</a></li>
+</ul>
+</main>
+<footer>一次一小步，你做得到 🌱<!-- legal:start --><span class="legal-links"> · <a href="../about.html">關於與聯絡</a> · <a href="../privacy.html">隱私權政策</a></span><!-- legal:end --></footer>
+<script>(function(){var b=document.getElementById('themeBtn'),r=document.documentElement;try{if(localStorage.getItem('theme')==='dark'){r.dataset.theme='dark';b.textContent='☀️';}}catch(e){}if(b)b.addEventListener('click',function(){var d=r.dataset.theme==='dark';r.dataset.theme=d?'light':'dark';b.textContent=d?'🌙':'☀️';try{localStorage.setItem('theme',r.dataset.theme);}catch(e){}});})();</script>
+</body></html>
