@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="zh-TW"><head>
+<meta name="api-base" content="https://istqb.coachxue.com">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>缺陷報告怎麼寫才能重現？ISTQB 三筆資料範例｜ISTQB 學習地圖</title>
+<meta name="description" content="用匯出漏掉結束日的例子寫版本、前置條件、重現步驟及預期／實際差異，附可照做的小資料。">
+<link rel="stylesheet" href="../styles.css"><link rel="stylesheet" href="../exam.css">
+<script defer src="/_vercel/insights/script.js"></script>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🎯</text></svg>">
+
+<!-- seo:start -->
+<link rel="canonical" href="https://istqb.coachxue.com/guides/reproducible-defect-report.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="缺陷報告怎麼寫才能重現？ISTQB 三筆資料範例｜ISTQB 學習地圖">
+<meta property="og:description" content="用匯出漏掉結束日的例子寫版本、前置條件、重現步驟及預期／實際差異，附可照做的小資料。">
+<meta property="og:url" content="https://istqb.coachxue.com/guides/reproducible-defect-report.html">
+<meta property="og:locale" content="zh_TW">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://istqb.coachxue.com/#website","name":"ISTQB 學習地圖","url":"https://istqb.coachxue.com/","inLanguage":"zh-Hant","alternateName":"ISTQB / RADAR"},{"@type":"WebPage","@id":"https://istqb.coachxue.com/guides/reproducible-defect-report.html#webpage","url":"https://istqb.coachxue.com/guides/reproducible-defect-report.html","name":"缺陷報告怎麼寫才能重現？ISTQB 三筆資料範例｜ISTQB 學習地圖","description":"用匯出漏掉結束日的例子寫版本、前置條件、重現步驟及預期／實際差異，附可照做的小資料。","inLanguage":"zh-Hant","isPartOf":{"@id":"https://istqb.coachxue.com/#website"},"breadcrumb":{"@id":"https://istqb.coachxue.com/guides/reproducible-defect-report.html#breadcrumb"},"mainEntity":{"@id":"https://istqb.coachxue.com/guides/reproducible-defect-report.html#article"}},{"@type":"Article","@id":"https://istqb.coachxue.com/guides/reproducible-defect-report.html#article","headline":"ISTQB 缺陷報告怎麼寫才能重現？用三筆資料找出漏一日","name":"缺陷報告怎麼寫才能重現？ISTQB 三筆資料範例｜ISTQB 學習地圖","description":"用匯出漏掉結束日的例子寫版本、前置條件、重現步驟及預期／實際差異，附可照做的小資料。","url":"https://istqb.coachxue.com/guides/reproducible-defect-report.html","inLanguage":"zh-Hant","isAccessibleForFree":true,"isPartOf":{"@id":"https://istqb.coachxue.com/#website"},"mainEntityOfPage":{"@id":"https://istqb.coachxue.com/guides/reproducible-defect-report.html#webpage"}},{"@type":"BreadcrumbList","@id":"https://istqb.coachxue.com/guides/reproducible-defect-report.html#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"ISTQB 學習地圖","item":"https://istqb.coachxue.com/"},{"@type":"ListItem","position":2,"name":"核心觀念與案例解析","item":"https://istqb.coachxue.com/guides/"},{"@type":"ListItem","position":3,"name":"ISTQB 缺陷報告怎麼寫才能重現？用三筆資料找出漏一日"}]}]}</script>
+<!-- seo:end --></head><body>
+<nav class="nav"><div class="brand"><a href="../index.html" style="color:inherit;text-decoration:none;display:flex;align-items:center;gap:10px"><span class="dot"></span> ISTQB 學習地圖</a></div>
+<div class="tools"><a class="btn" href="../quiz.html">模擬考</a><a class="btn" href="../glossary.html">術語表</a><a class="btn" href="index.html">概念解析</a><button class="btn" id="themeBtn" type="button">🌙</button></div></nav>
+<main class="exam-page" id="main">
+<nav aria-label="麵包屑"><a href="../index.html">ISTQB 學習地圖</a> › <a href="index.html">核心觀念與案例解析</a> › ISTQB 缺陷報告怎麼寫才能重現？用三筆資料找出漏一日</nav>
+<h1>ISTQB 缺陷報告怎麼寫才能重現？用三筆資料找出漏一日</h1>
+<p>缺陷報告要讓下一個人照著做，也能看見同一個問題。把版本、起始資料、重現步驟、預期結果和實際結果分開寫；先交證據，不用先猜是哪一段程式出錯。</p>
+<h2>「匯出偶爾少一筆」為什麼不能直接送？</h2>
+<p>接手的人不知道是匯出前就少一筆、篩選條件不同，還是下載後才發現問題。原稿「日期篩選壞了」也無法說明哪一天有錯。先縮小成可以重新建立的情境，再把規格來源一起附上。參考：ISTQB CTFL v4.0.1 <a href="https://istqb.org/wp-content/uploads/2024/11/ISTQB_CTFL_Syllabus_v4.0.1.pdf">§5.5</a>。</p>
+<h2>一筆能重現的報告，實際怎麼寫？</h2>
+<p>標題：報名明細匯出漏掉結束日（測試版 r17）。範圍：虛構課程；日期型欄位只記日曆日，不含時分秒。需求 R-07：匯出篩選包含起始與結束當日。依 CTFL <a href="https://istqb.org/wp-content/uploads/2024/11/ISTQB_CTFL_Syllabus_v4.0.1.pdf">§5.5</a>，這筆也可記：編號 BUG-R17-042；通報日期 2026-04-12；測試環境為 r17 測試站、桌面瀏覽器、繁中介面；嚴重度「中」（報表漏一日）；修正優先級「高」（結算前待修）；狀態「新建」。嚴重度是影響，優先級是處理順序，兩者不一定相同。</p>
+<p>前置資料：在測試表放三列，D01＝2026-04-10、D02＝2026-04-11、D03＝2026-04-12，無其他篩選。這裡只用代碼，不放真實報名者姓名或聯絡方式。</p>
+<p>重現步驟：清除既有篩選 → 起日輸入 2026-04-10、迄日輸入 2026-04-11 → 點一次匯出 → 開檔對照明細代碼，不把表頭算進筆數。</p>
+<p>預期：D01、D02 共 2 筆，D03 不在範圍。實際（模擬 r17）：只有 D01 共 1 筆，D02 遺漏。不要只寫「少一筆」，因為少了哪一筆是定位問題的線索。</p>
+<p>影響：依匯出名單清點的人可能少算迄日的報名。附件建議保留這三筆去識別樣本、日期條件與匯出檔的測試版號。原因先填「待查」；已看到的是結果不符，尚未證明真實程式為何少算。</p>
+<h2>如何確定這份報告可交接？</h2>
+<p>給同伴資料和步驟，但先遮住結果。請他列預期明細，再分別照「包含迄日」與「不包含迄日」兩張紙卡挑選。前者應選到 D01、D02，後者只選到 D01；若有人把表頭算為資料，修正步驟再試。延伸：<a href="../lessons/u04.html">測試活動與產物</a>、<a href="../lessons/u20.html">測試監控與報告</a>。</p>
+<h2>常見問答</h2>
+<h3>只能重現一次，報告要等嗎？</h3>
+<p>可以先記錄此次的時間、版本、起始資料與結果，清楚寫「目前觀察到一次、重現率未確認」，不用宣稱每次都會發生。</p>
+<h3>貼上截圖就夠嗎？</h3>
+<p>截圖能證明你看到什麼，不能代替步驟。視需要附去識別檔案與對照規格，讓同伴知道哪個差異是缺陷。</p>
+<h3>嚴重度與修正優先級一樣嗎？</h3>
+<p>不一樣。嚴重度描述影響程度，優先級是這件事何時處理。把可見影響說清楚，再由團隊依風險和時程決定。</p>
+<p>本篇為非官方原創練習，規格、版本和資料均為虛構；未取用官方試題。</p>
+</main>
+<footer>一次一小步，你做得到 🌱<!-- legal:start --><span class="legal-links"> · <a href="../about.html">關於與聯絡</a> · <a href="../privacy.html">隱私權政策</a></span><!-- legal:end --></footer>
+<script>(function(){var b=document.getElementById('themeBtn'),r=document.documentElement;try{if(localStorage.getItem('theme')==='dark'){r.dataset.theme='dark';b.textContent='☀️';}}catch(e){}if(b)b.addEventListener('click',function(){var d=r.dataset.theme==='dark';r.dataset.theme=d?'light':'dark';b.textContent=d?'🌙':'☀️';try{localStorage.setItem('theme',r.dataset.theme);}catch(e){}});})();</script>
+</body></html>
