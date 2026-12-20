@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="zh-TW"><head>
+<meta name="api-base" content="https://istqb.coachxue.com">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ISTQB 驗收條件怎麼寫？四個可測案例｜ISTQB 學習地圖</title>
+<meta name="description" content="用試聽室預約練習 Given／When／Then，檢查成功、無空位和缺通行證的畫面與資料結果。">
+<link rel="stylesheet" href="../styles.css"><link rel="stylesheet" href="../exam.css">
+<script defer src="/_vercel/insights/script.js"></script>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🎯</text></svg>">
+
+<!-- seo:start -->
+<link rel="canonical" href="https://istqb.coachxue.com/guides/testable-acceptance-criteria.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="ISTQB 驗收條件怎麼寫？四個可測案例｜ISTQB 學習地圖">
+<meta property="og:description" content="用試聽室預約練習 Given／When／Then，檢查成功、無空位和缺通行證的畫面與資料結果。">
+<meta property="og:url" content="https://istqb.coachxue.com/guides/testable-acceptance-criteria.html">
+<meta property="og:locale" content="zh_TW">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://istqb.coachxue.com/#website","name":"ISTQB 學習地圖","url":"https://istqb.coachxue.com/","inLanguage":"zh-Hant","alternateName":"ISTQB / RADAR"},{"@type":"WebPage","@id":"https://istqb.coachxue.com/guides/testable-acceptance-criteria.html#webpage","url":"https://istqb.coachxue.com/guides/testable-acceptance-criteria.html","name":"ISTQB 驗收條件怎麼寫？四個可測案例｜ISTQB 學習地圖","description":"用試聽室預約練習 Given／When／Then，檢查成功、無空位和缺通行證的畫面與資料結果。","inLanguage":"zh-Hant","isPartOf":{"@id":"https://istqb.coachxue.com/#website"},"breadcrumb":{"@id":"https://istqb.coachxue.com/guides/testable-acceptance-criteria.html#breadcrumb"},"mainEntity":{"@id":"https://istqb.coachxue.com/guides/testable-acceptance-criteria.html#article"}},{"@type":"Article","@id":"https://istqb.coachxue.com/guides/testable-acceptance-criteria.html#article","headline":"ISTQB 驗收條件怎麼寫才可測？用試聽室預約示範","name":"ISTQB 驗收條件怎麼寫？四個可測案例｜ISTQB 學習地圖","description":"用試聽室預約練習 Given／When／Then，檢查成功、無空位和缺通行證的畫面與資料結果。","url":"https://istqb.coachxue.com/guides/testable-acceptance-criteria.html","inLanguage":"zh-Hant","isAccessibleForFree":true,"isPartOf":{"@id":"https://istqb.coachxue.com/#website"},"mainEntityOfPage":{"@id":"https://istqb.coachxue.com/guides/testable-acceptance-criteria.html#webpage"}},{"@type":"BreadcrumbList","@id":"https://istqb.coachxue.com/guides/testable-acceptance-criteria.html#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"ISTQB 學習地圖","item":"https://istqb.coachxue.com/"},{"@type":"ListItem","position":2,"name":"核心觀念與案例解析","item":"https://istqb.coachxue.com/guides/"},{"@type":"ListItem","position":3,"name":"ISTQB 驗收條件怎麼寫才可測？用試聽室預約示範"}]}]}</script>
+<!-- seo:end --></head><body>
+<nav class="nav"><div class="brand"><a href="../index.html" style="color:inherit;text-decoration:none;display:flex;align-items:center;gap:10px"><span class="dot"></span> ISTQB 學習地圖</a></div>
+<div class="tools"><a class="btn" href="../quiz.html">模擬考</a><a class="btn" href="../glossary.html">術語表</a><a class="btn" href="index.html">概念解析</a><button class="btn" id="themeBtn" type="button">🌙</button></div></nav>
+<main class="exam-page" id="main">
+<nav aria-label="麵包屑"><a href="../index.html">ISTQB 學習地圖</a> › <a href="index.html">核心觀念與案例解析</a> › ISTQB 驗收條件怎麼寫才可測？用試聽室預約示範</nav>
+<h1>ISTQB 驗收條件怎麼寫才可測？用試聽室預約示範</h1>
+<p>寫驗收條件（Acceptance Criteria）時，把「好用、夠快、不能出錯」改成看得見的結果：誰在什麼狀態做了什麼，畫面與資料應發生哪些變化。先寫一個成功情境，再寫不應成功的情境。照著條件就能判定通過或失敗，才算寫到可測。</p>
+<h2>為什麼「可以順利預約」還不夠？</h2>
+<p>想像社區錄音室開放試聽。需求原句是「持通行證的訪客可以順利預約空位」。工程師把成功理解成跳出提示，管理員卻認為還要扣掉空位並留一張預約單。先確認真正的驗收結果：有通行證且至少一個空位才可預約；每次只預約一個位置，畫面顯示成功，空位減一並新增一張預約單。</p>
+<h2>怎麼寫出正向和反向情境？</h2>
+<p>用「Given 前置狀態／When 執行動作／Then 可觀察結果」。這是常見寫法，不是唯一格式。如果用規則表比較好讀，也可以寫成「輸入 → 結果」，重點是沒有歧義。參考：ISTQB CTFL v4.0.1 <a href="https://istqb.org/wp-content/uploads/2024/11/ISTQB_CTFL_Syllabus_v4.0.1.pdf#page=45">§4.5.2</a>。</p>
+<p>案例 A｜成功預約</p>
+<p>Given（前置狀態）：訪客已有通行證，剩 2 個空位。</p>
+<p>When（執行動作）：訪客按一次「預約」。</p>
+<p>Then（可觀察結果）：顯示「預約完成」，空位剩 1，新增 1 張預約單。</p>
+<p>案例 B｜已有通行證，剛好剩 1 個空位。按一次預約 → 顯示「預約完成」，空位變 0，新增 1 張單。</p>
+<p>案例 C｜已有通行證，剩 0 個空位。按一次預約 → 顯示「無空位」，空位維持 0，不新增預約單。</p>
+<p>案例 D｜沒有通行證，剩 1 個空位。按一次預約 → 顯示「請先取得通行證」，空位維持 1，不新增預約單。</p>
+<h2>怎麼在紙上就練到判定結果？</h2>
+<p>每個案例重設成題目給的空位和通行證狀態，把「提示／剩餘空位／新增張數」寫在同一列，再依規則走一次。四列的結果依次是「完成／1／1」「完成／0／1」「無空位／0／0」「請先取得通行證／1／0」。假如畫面顯示完成，但新增張數為 0，即使畫面看起來成功，仍不通過。</p>
+<p>有一種情況尚未決定：沒有通行證而且沒空位時，應先提示哪一個問題？以上四個案例沒回答這題。請讓需求負責人定規則，再補雙條件案例；不要把工程師剛好寫出的結果當成原本的規格。延伸閱讀：「<a href="../lessons/u16.html">使用者故事與驗收標準</a>」是站內課程的正式名稱；若兩個條件會一起影響結果，可再讀「<a href="../lessons/u12.html">決策表測試技術</a>」。</p>
+<h2>常見問答</h2>
+<h3>一定得用 Given／When／Then 嗎？</h3>
+<p>不用。規則少時用條列或對照表也可以。確認別人照著讀，會做同一個動作、比對同一個結果。</p>
+<h3>「五秒內完成」這樣就可測了嗎？</h3>
+<p>還要說從哪一刻起算，到哪一刻停止，例如從點按預約到看見成功提示。若用作效能承諾，也要和團隊說定測試條件，不把單次結果當成所有情況的表現。</p>
+<h3>驗收條件寫完，就等於有人驗收過嗎？</h3>
+<p>不等於。條件先說清怎樣算完成；測試再按條件執行、留下實際結果。發現共同規則還未決定時，先記成待釐清，不能算通過。延伸閱讀：<a href="../lessons/u07.html">驗收測試與測試類型</a>。</p>
+<p>本篇是非官方原創練習，情境為虛構。四筆結果已用記憶體內的規則模型核對，沒有操作真實預約系統。</p>
+</main>
+<footer>一次一小步，你做得到 🌱<!-- legal:start --><span class="legal-links"> · <a href="../about.html">關於與聯絡</a> · <a href="../privacy.html">隱私權政策</a></span><!-- legal:end --></footer>
+<script>(function(){var b=document.getElementById('themeBtn'),r=document.documentElement;try{if(localStorage.getItem('theme')==='dark'){r.dataset.theme='dark';b.textContent='☀️';}}catch(e){}if(b)b.addEventListener('click',function(){var d=r.dataset.theme==='dark';r.dataset.theme=d?'light':'dark';b.textContent=d?'🌙':'☀️';try{localStorage.setItem('theme',r.dataset.theme);}catch(e){}});})();</script>
+</body></html>
