@@ -33,7 +33,7 @@ npm start
 | `AZURE_REGION` | | 預設 `eastasia` |
 | `GROQ_API_KEY` | AI 必填 | Groq 免費方案金鑰 |
 | `PORT` | | 預設 `5173` |
-| `ALLOWED_ORIGINS` | ⚠️ 正式環境必設 | CORS 白名單，逗號分隔。例：`https://istqb.example.com` |
+| `ALLOWED_ORIGINS` | ⚠️ 正式環境必設 | CORS 白名單，逗號分隔。例：`https://istqb-api-alpha.vercel.app,https://istqb.coachxue.com,https://coachxue.com,https://www.coachxue.com` |
 | `RATE_LIMIT_RPM` | | 每 IP 每分鐘請求數，預設 60 |
 
 ## 資訊安全重點

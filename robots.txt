@@ -16,4 +16,4 @@ Disallow: /api$
 Disallow: /api/
 Disallow: /api?
 
-Sitemap: https://istqb-api-alpha.vercel.app/sitemap.xml
+Sitemap: https://istqb.coachxue.com/sitemap.xml
