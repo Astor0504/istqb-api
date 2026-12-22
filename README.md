@@ -1,73 +1,52 @@
-# ISTQB CTFL 學習網站
+# ISTQB CTFL 軟體測試證照學習站（ISTQB / RADAR）
 
-靜態講義 + Azure 自然語音朗讀 + AI 教練。
+準備 ISTQB 基礎級（CTFL v4.0.1）證照的線上學習網站：結構化講義、模擬測驗、考前速查，加上 AI 學習教練與中文語音朗讀。
 
-## 功能
+**線上網址：** https://istqb.coachxue.com
 
-- 📚 22 課 ISTQB CTFL v4.0.1 講義（結構化學習版面）
-- 🔊 Azure Speech TTS（台灣腔自然語音，HsiaoChen / HsiaoYu / YunJhe）
-- 🧠 AI 學習教練（後端代理，金鑰不外洩）
-- 📝 測驗、筆記、搜尋、番茄鐘
-- 🌙 明暗主題、進度追蹤
+## 主要功能
 
-## 本機啟動
+- **22 課講義：** 從 ISTQB 認證介紹、軟體測試基礎，到測試工具與自動化，最後一課是模擬試題與解析。
+- **模擬測驗與考前速查表：** 題目解析先給答案再給理由，錯誤選項逐一說明為什麼錯。
+- **AI 學習教練：** 針對課程內容回答問題；考題一律以頁面上的解析為準。
+- **語音朗讀：** Azure Speech 台灣中文語音（HsiaoChen、HsiaoYu、YunJhe）。
+- **學習工具：** 筆記、全站搜尋、番茄鐘、明暗主題、學習進度。
 
-```bash
-# 1. 複製環境變數範本
-cp .env.example .env
-# 編輯 .env 填入 AZURE_KEY / GROQ_API_KEY
+## 使用技術
 
-# 2. 啟動（需要 Node 18+）
-node server.js
-# 或
-npm start
-```
+- **前端：** HTML、CSS、JavaScript
+- **後端：** Node.js，部署為 Vercel Serverless Functions（/api/chat、/api/tts、/api/voices、/api/health）
+- **AI：** Groq 免費方案（主模型 openai/gpt-oss-120b，失敗時改用 gpt-oss-20b）
+- **語音：** Azure Speech
+- **部署：** Vercel
 
-開啟 http://localhost:5173
+## 資訊安全設計
+
+- 所有金鑰只放在後端環境變數，前端程式不含任何金鑰。
+- 每個 IP 每分鐘 60 次的請求上限、CORS 白名單、語音白名單（只允許中文 Neural 語音）、請求內容長度限制。
+- 模型和回覆長度由後端決定，不接受前端指定。
+
+## 我負責的部分
+
+個人獨立專案，搭配 AI 程式助理開發：依 ISTQB 官方大綱整理 22 課講義與測驗、網站開發、AI 教練與語音功能串接、部署與維運。
+
+## 本機執行
+
+需要 Node.js 18 以上。
+1.  複製環境變數範本：cp .env.example .env
+2.  在 .env 填入 AZURE_KEY、GROQ_API_KEY
+3.  啟動：npm start（或 node server.js）
+4.  開啟 http://localhost:5173
 
 ## 環境變數
 
-| 變數 | 必填 | 說明 |
-|---|---|---|
-| `AZURE_KEY` | TTS 必填 | Azure Speech subscription key |
-| `AZURE_REGION` | | 預設 `eastasia` |
-| `GROQ_API_KEY` | AI 必填 | Groq 免費方案金鑰 |
-| `PORT` | | 預設 `5173` |
-| `ALLOWED_ORIGINS` | ⚠️ 正式環境必設 | CORS 白名單，逗號分隔。例：`https://istqb-api-alpha.vercel.app,https://istqb.coachxue.com,https://coachxue.com,https://www.coachxue.com` |
-| `RATE_LIMIT_RPM` | | 每 IP 每分鐘請求數，預設 60 |
+- **GROQ_API_KEY：** AI 教練必填（Groq 免費方案金鑰）
+- **AZURE_KEY：** 語音朗讀必填
+- **AZURE_REGION：** 預設 eastasia
+- **ALLOWED_ORIGINS：** 正式環境的 CORS 白名單，以逗號分隔
+- **RATE_LIMIT_RPM：** 每個 IP 每分鐘請求數，預設 60
+- **PORT：** 預設 5173
 
-## 資訊安全重點
+## 營運成本
 
-✅ **Azure 與 Groq 金鑰只存在於後端環境變數**
-✅ 前端透過 `/tts`、`/chat` 代理呼叫
-✅ 每 IP 速率限制防濫用
-✅ TTS 語音白名單（只允許 `zh-TW/CN/HK-*Neural`）
-✅ payload 長度限制
-⚠️ 正式部署請把 `ALLOWED_ORIGINS` 改成具體網域，不要用 `*`
-⚠️ 不要把 `.env` 提交到 Git（已在 `.gitignore`）
-
-## 部署到雲端
-
-### Render.com（免費）
-1. 推到 GitHub
-2. New → Web Service → 連結 repo
-3. Build Command：留空
-   Start Command：`node server.js`
-4. Environment 填入所有環境變數
-5. 部署完成
-
-### Railway / Fly.io / VPS
-同理：確保 Node 18+、設環境變數、`node server.js`。
-
-### 別用 GitHub Pages / Netlify / Vercel 靜態託管
-這專案需要 Node 後端，純靜態平台不能跑。
-
-## 成本估算
-
-| 服務 | 免費額度 | 超出後 |
-|---|---|---|
-| Azure Speech F0 | 每月 50 萬字 | 不能超過（升 S0 → $4/百萬字）|
-| Groq 免費方案 | 有每分鐘與每日次數上限 | 不綁卡，不付費 |
-| Render Free | 750 小時/月 | 閒置會休眠 |
-
-一般自用每月幾乎 0 成本。
+AI 教練用 Groq 免費方案、語音用 Azure Speech 免費額度（每月 50 萬字），一般使用下幾乎不產生費用。
