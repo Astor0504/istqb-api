@@ -1,6 +1,65 @@
 {
   "version": 2,
   "functions": {
-    "api/*.js": { "maxDuration": 60 }
-  }
+    "api/*.js": {
+      "maxDuration": 60
+    }
+  },
+  "redirects": [
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "host",
+          "value": "istqb-api-alpha\\.vercel\\.app"
+        }
+      ],
+      "destination": "https://istqb.coachxue.com/",
+      "permanent": true
+    },
+    {
+      "source": "/index.html",
+      "has": [
+        {
+          "type": "host",
+          "value": "istqb-api-alpha\\.vercel\\.app"
+        }
+      ],
+      "destination": "https://istqb.coachxue.com/",
+      "permanent": true
+    },
+    {
+      "source": "/guides/confirmation-vs-regression-testing.html",
+      "has": [
+        {
+          "type": "host",
+          "value": "istqb-api-alpha\\.vercel\\.app"
+        }
+      ],
+      "destination": "https://istqb.coachxue.com/guides/confirmation-vs-regression-testing.html",
+      "permanent": true
+    },
+    {
+      "source": "/guides/equivalence-partitioning-examples.html",
+      "has": [
+        {
+          "type": "host",
+          "value": "istqb-api-alpha\\.vercel\\.app"
+        }
+      ],
+      "destination": "https://istqb.coachxue.com/guides/equivalence-partitioning-examples.html",
+      "permanent": true
+    },
+    {
+      "source": "/guides/static-testing-without-running-code.html",
+      "has": [
+        {
+          "type": "host",
+          "value": "istqb-api-alpha\\.vercel\\.app"
+        }
+      ],
+      "destination": "https://istqb.coachxue.com/guides/static-testing-without-running-code.html",
+      "permanent": true
+    }
+  ]
 }
