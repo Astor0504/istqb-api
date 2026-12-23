@@ -4,6 +4,12 @@
 
 **線上網址：** https://istqb.coachxue.com
 
+## 畫面截圖
+
+| 首頁 | 課程頁 | AI 學習教練 |
+| :-: | :-: | :-: |
+| <img src="docs/screenshots/01-home.webp" alt="ISTQB 學習站首頁" width="260"> | <img src="docs/screenshots/02-lesson.webp" alt="ISTQB 學習站課程頁" width="260"> | <img src="docs/screenshots/03-ai-coach.webp" alt="ISTQB 學習站AI 學習教練" width="260"> |
+
 ## 主要功能
 
 - **22 課講義：** 從 ISTQB 認證介紹、軟體測試基礎，到測試工具與自動化，最後一課是模擬試題與解析。
