@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="zh-TW"><head>
+<meta name="api-base" content="https://istqb.coachxue.com">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ISTQB 風險導向測試：時間有限先測哪個｜ISTQB 學習地圖</title>
+<meta name="description" content="用排練預約的四種失敗情境排優先級，手做兩個高風險案例，並記錄未測與被擋住的項目。">
+<link rel="stylesheet" href="../styles.css"><link rel="stylesheet" href="../exam.css">
+<script defer src="/_vercel/insights/script.js"></script>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🎯</text></svg>">
+
+<!-- seo:start -->
+<link rel="canonical" href="https://istqb.coachxue.com/guides/risk-based-testing-priorities.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="ISTQB 風險導向測試：時間有限先測哪個｜ISTQB 學習地圖">
+<meta property="og:description" content="用排練預約的四種失敗情境排優先級，手做兩個高風險案例，並記錄未測與被擋住的項目。">
+<meta property="og:url" content="https://istqb.coachxue.com/guides/risk-based-testing-priorities.html">
+<meta property="og:locale" content="zh_TW">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://istqb.coachxue.com/#website","name":"ISTQB 學習地圖","url":"https://istqb.coachxue.com/","inLanguage":"zh-Hant","alternateName":"ISTQB / RADAR"},{"@type":"WebPage","@id":"https://istqb.coachxue.com/guides/risk-based-testing-priorities.html#webpage","url":"https://istqb.coachxue.com/guides/risk-based-testing-priorities.html","name":"ISTQB 風險導向測試：時間有限先測哪個｜ISTQB 學習地圖","description":"用排練預約的四種失敗情境排優先級，手做兩個高風險案例，並記錄未測與被擋住的項目。","inLanguage":"zh-Hant","isPartOf":{"@id":"https://istqb.coachxue.com/#website"},"breadcrumb":{"@id":"https://istqb.coachxue.com/guides/risk-based-testing-priorities.html#breadcrumb"},"mainEntity":{"@id":"https://istqb.coachxue.com/guides/risk-based-testing-priorities.html#article"}},{"@type":"Article","@id":"https://istqb.coachxue.com/guides/risk-based-testing-priorities.html#article","headline":"ISTQB 風險導向測試先測哪個？時間只夠兩個案例怎麼排","name":"ISTQB 風險導向測試：時間有限先測哪個｜ISTQB 學習地圖","description":"用排練預約的四種失敗情境排優先級，手做兩個高風險案例，並記錄未測與被擋住的項目。","url":"https://istqb.coachxue.com/guides/risk-based-testing-priorities.html","inLanguage":"zh-Hant","isAccessibleForFree":true,"isPartOf":{"@id":"https://istqb.coachxue.com/#website"},"mainEntityOfPage":{"@id":"https://istqb.coachxue.com/guides/risk-based-testing-priorities.html#webpage"}},{"@type":"BreadcrumbList","@id":"https://istqb.coachxue.com/guides/risk-based-testing-priorities.html#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"ISTQB 學習地圖","item":"https://istqb.coachxue.com/"},{"@type":"ListItem","position":2,"name":"核心觀念與案例解析","item":"https://istqb.coachxue.com/guides/"},{"@type":"ListItem","position":3,"name":"ISTQB 風險導向測試先測哪個？時間只夠兩個案例怎麼排"}]}]}</script>
+<!-- seo:end --></head><body>
+<nav class="nav"><div class="brand"><a href="../index.html" style="color:inherit;text-decoration:none;display:flex;align-items:center;gap:10px"><span class="dot"></span> ISTQB 學習地圖</a></div>
+<div class="tools"><a class="btn" href="../quiz.html">模擬考</a><a class="btn" href="../glossary.html">術語表</a><a class="btn" href="index.html">概念解析</a><button class="btn" id="themeBtn" type="button">🌙</button></div></nav>
+<main class="exam-page" id="main">
+<nav aria-label="麵包屑"><a href="../index.html">ISTQB 學習地圖</a> › <a href="index.html">核心觀念與案例解析</a> › ISTQB 風險導向測試先測哪個？時間只夠兩個案例怎麼排</nav>
+<h1>ISTQB 風險導向測試先測哪個？時間只夠兩個案例怎麼排</h1>
+<p>做風險導向測試（risk-based testing）時，先測失敗後果較嚴重又可能發生的情況，不是先測最常按的按鈕。先把每個風險寫成具體後果，再依影響、發生可能性和測試前置條件排順序。沒有測的項目要說清楚，不是自動算通過。</p>
+<h2>四個風險，怎麼排成測試順序？</h2>
+<p>想像小劇場要上線排練預約。團隊只有 7 分鐘，約定用 1–5 分表示從低到高的可能性與影響，兩者相乘做本輪的相對排序；分數是假設，不是機率，也不是考綱要求的固定量表。參考：ISTQB CTFL v4.0.1 <a href="https://istqb.org/wp-content/uploads/2024/11/ISTQB_CTFL_Syllabus_v4.0.1.pdf#page=52">§5.2.3</a>。</p>
+<p>R1｜觀眾誤看到還沒公開的排練名單：可能性 3 × 影響 5＝15；準備好的觀眾／主辦人身分可在 3 分鐘查一次。</p>
+<p>R2｜排練室已滿仍接受預約：4 × 3＝12；用零空位清單跑一案需 4 分鐘。</p>
+<p>R3｜匯出漏掉最後一列：3 × 2＝6；用三人名單對照匯出結果需 3 分鐘。</p>
+<p>R4｜行動版成功提示遮住說明文字：4 × 1＝4；切窄畫面看一次需 2 分鐘。</p>
+<p>依本例排序是 R1 → R2 → R3 → R4。前兩案合計正好七分鐘，先驗名單是否外露，再驗擋超收；不是因為其他兩案不重要，而是先拿到最需要的證據。延伸閱讀：<a href="../lessons/u18.html">測試案例排序策略</a>、<a href="../lessons/u19.html">風險管理基礎</a>。</p>
+<h2>先做的兩個案例，怎麼判通過？</h2>
+<p>R1：用同一筆虛構資料各開啟一次「尚未發布」的排練清單。觀眾畫面預期無清單，主辦人畫面預期看得到。若兩邊都空，也不通過，因為主辦人功能被一起關掉了。</p>
+<p>R2：從空位 0、現有 5 筆的排練室送出 1 筆預約。預期提示「已額滿」，保留 5 筆，空位仍是 0；只有跳出提示、但偷偷增加到 6 筆，也不通過。</p>
+<p>紙上練習：請另一人扮演新版，回報 R1「觀眾看不到／主辦人看得到」、R2「提示已額滿／6 筆／空位 0」。逐項比對，正解是 R1 通過、R2 失敗；R3、R4 未執行。這是虛構輸出，不代表有測過網站。</p>
+<h2>如果最高風險被擋住，怎麼辦？</h2>
+<p>若主辦人測試資料沒準備好，先記「R1 被擋住，不能判定」，並請負責人補齊，不要把它從清單抹掉。可先測能執行的 R2，再回頭測 R1。要發布前，如實告知遺留風險，由負責人決定是否暫緩。參考考綱 <a href="https://istqb.org/wp-content/uploads/2024/11/ISTQB_CTFL_Syllabus_v4.0.1.pdf#page=50">§5.1.5</a>；延伸閱讀：<a href="../lessons/u20.html">測試監控與報告</a>。</p>
+<h2>常見問答</h2>
+<h3>分數一樣時怎麼排？</h3>
+<p>看已約定的打破平手方式，例如先看容易造成難以復原的後果，或先跑能解除另一案阻塞的前置案例。記錄理由，別臨時挑好跑的。</p>
+<h3>分數最高就一定第一個執行嗎？</h3>
+<p>不是。先配好必要權限、資料或依賴的前置測試，才能有可用結果；被擋住時暫做其他可執行案件，不代表原風險失去優先性。</p>
+<h3>跑完最高風險的測試，能說產品沒風險嗎？</h3>
+<p>不能。這一輪只驗已列出的案例。未測、被擋的項目和已發現的失敗要分開列，不能用總通過率掩蓋重大單一風險。</p>
+<p>本篇是非官方原創練習。算分和七分鐘安排已用虛構資料核對，沒有使用正式考題或測試實際網站。</p>
+</main>
+<footer>一次一小步，你做得到 🌱<!-- legal:start --><span class="legal-links"> · <a href="../about.html">關於與聯絡</a> · <a href="../privacy.html">隱私權政策</a></span><!-- legal:end --></footer>
+<script>(function(){var b=document.getElementById('themeBtn'),r=document.documentElement;try{if(localStorage.getItem('theme')==='dark'){r.dataset.theme='dark';b.textContent='☀️';}}catch(e){}if(b)b.addEventListener('click',function(){var d=r.dataset.theme==='dark';r.dataset.theme=d?'light':'dark';b.textContent=d?'🌙':'☀️';try{localStorage.setItem('theme',r.dataset.theme);}catch(e){}});})();</script>
+</body></html>
