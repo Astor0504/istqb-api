@@ -1,7 +1,7 @@
 # ISTQB 證照站
 
 ## 部署
-- **Vercel（主）**: https://istqb-api-alpha.vercel.app
+- **正式網址（Vercel）**: https://istqb.coachxue.com（舊網址 istqb-api-alpha.vercel.app 首頁會轉址）
 - **Netlify 舊跳板**：2026-12-11 已棄用（`gleeful-gumption-2a8d84-istqb`，回 404 屬預期，不修、不重建）
 - **GitHub**: Astor0504/istqb-api
 
