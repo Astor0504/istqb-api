@@ -2,11 +2,20 @@
 (() => {
   const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
   const box = $('#termSearch');
-  if (box) box.addEventListener('input', () => {
-    const k = box.value.trim().toLowerCase(); let n = 0;
-    $$('.term').forEach(t => { t.hidden = !!k && !t.dataset.k.includes(k); n += !t.hidden; });
-    $('#termCount').textContent = n ? `${n} 個術語` : '沒有符合的術語，換個字試試。';
-  });
+  if (box) {
+    const terms = $$('.term');
+    const show = hit => terms.reduce((n, t) => n + !(t.hidden = !hit(t)), 0);
+    const search = () => {
+      const k = box.value.trim().toLowerCase().replaceAll('回歸', '迴歸');
+      let n = show(t => t.dataset.k.includes(k)), where = '';
+      // 名稱都找不到，才往說明文字裡找
+      if (!n) { n = show(t => t.textContent.toLowerCase().includes(k)); where = '說明裡提到的 '; }
+      $('#termCount').textContent = n ? `${where}${n} 個術語` : `找不到「${box.value.trim()}」。試試中文全名或英文，例如：邊界值、boundary。`;
+    };
+    box.addEventListener('input', search);
+    const q = new URLSearchParams(location.search).get('q');
+    if (q) { box.value = q; search(); }
+  }
   const exam = $('[data-exam]'); if (!exam) return;
   const KEY = 'istqb-exam-' + exam.dataset.exam, qs = $$('.eq'), clock = $('#clock');
   let st = {}; try { st = JSON.parse(localStorage.getItem(KEY)) || {}; } catch {}
@@ -21,34 +30,70 @@
     if (max > 1 && !st.done) $('.verdict', q).textContent = '';
     st.a[qs.indexOf(q)] = picked(q); save(); count();
   });
-  const grade = scroll => {
+  const isRight = q => picked(q).join(',') === q.dataset.correct;
+  const grade = () => {
     const ch = {}; let ok = 0;
     qs.forEach(q => {
-      const want = q.dataset.correct, right = picked(q).join(',') === want, c = q.dataset.ch;
-      ch[c] = ch[c] || [0, 0]; ch[c][1]++; if (right) { ok++; ch[c][0]++; }
+      const right = isRight(q), want = q.dataset.correct.split(','), c = q.dataset.ch;
+      ch[c] = ch[c] || [0, 0, $('.eq-meta a', q)]; ch[c][1]++; if (right) { ok++; ch[c][0]++; }
       q.classList.toggle('is-right', right); q.classList.toggle('is-wrong', !right);
       $('.verdict', q).textContent = right ? '答對了' : picked(q).length ? '答錯了' : '沒有作答'; $('details', q).open = !right;
-      $$('input', q).forEach(i => i.disabled = true);
+      $$('input', q).forEach(i => {
+        const hit = want.includes(i.value), label = i.closest('label');
+        label.classList.toggle('ok', hit); label.classList.toggle('no', i.checked && !hit); i.disabled = true;
+      });
     });
-    const r = $('#result'); r.hidden = false;
+    $('#result').hidden = false;
     $('#score').textContent = `${ok}／40，${ok >= 26 ? '達到及格標準（26 題）' : `還差 ${26 - ok} 題及格`}`;
-    $('#byChapter').innerHTML = Object.entries(ch).map(([c, [a, b]]) => `<tr><td>第 ${c} 章</td><td>${a}／${b}</td></tr>`).join('');
-    $('#submit').hidden = $('#start').hidden = true; if (scroll) r.scrollIntoView({ block: 'center' });
+    $('#byChapter').innerHTML = Object.entries(ch).map(([c, [a, b, link]]) => `<tr><td>第 ${c} 章</td><td>${a}／${b}</td><td>${a < b && link ? `<a href="${link.getAttribute('href')}">複習第 ${c} 章</a>` : ''}</td></tr>`).join('');
+    redo.textContent = `重做錯的 ${40 - ok} 題`; redo.hidden = $('#onlyWrong').hidden = ok === 40;
+    $('.exam-bar').hidden = true;
   };
+  // 只看錯題／重做錯題時，整章都答對的章節標題也一起收起來
+  const onlyWrong = on => {
+    document.body.classList.toggle('only-wrong', on);
+    $('#onlyWrong').textContent = on ? '顯示全部題目' : '只看答錯的題目';
+    $$('h2', exam).forEach(h => {
+      let n = h.nextElementSibling, any = false;
+      for (; n && n.matches('.eq'); n = n.nextElementSibling) any = any || !n.classList.contains('is-right');
+      h.hidden = on && !any;
+    });
+  };
+  // 重做錯題：只清掉答錯和沒作答的，答對的留著，再交卷就是新的總分
+  const redo = document.createElement('button');
+  redo.type = 'button'; redo.className = 'btn primary';
+  redo.onclick = () => {
+    const again = qs.filter(q => !isRight(q));
+    again.forEach(q => {
+      delete st.a[qs.indexOf(q)];
+      q.classList.remove('is-wrong'); $('.verdict', q).textContent = ''; $('details', q).open = false;
+      $$('input', q).forEach(i => { i.checked = i.disabled = false; i.closest('label').classList.remove('ok', 'no'); });
+    });
+    delete st.done; delete st.end; save(); clearInterval(timer); clock.textContent = '60:00';
+    $('#result').hidden = true; $('.exam-bar').hidden = $('#start').hidden = false;
+    onlyWrong(true); count();
+    again[0].tabIndex = -1; again[0].scrollIntoView({ block: 'start' }); again[0].focus({ preventScroll: true });
+  };
+  $('#onlyWrong').before(redo, ' ');
+  $('#result thead tr').insertAdjacentHTML('beforeend', '<th>要補的</th>');
   let timer;
   const tick = () => {
     const s = Math.max(0, Math.round((st.end - Date.now()) / 1000));
     clock.textContent = `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
-    if (!s) finish();
+    if (!s) finish(true);
   };
-  const finish = () => { clearInterval(timer); st.done = true; save(); grade(true); };
+  const finish = timeUp => {
+    clearInterval(timer); st.done = true; save(); onlyWrong(false); grade();
+    if (timeUp) $('#score').textContent = `時間到，已自動交卷。${$('#score').textContent}`;
+    const r = $('#result'); r.tabIndex = -1; r.scrollIntoView({ block: 'start' }); r.focus({ preventScroll: true });
+  };
   $('#start').onclick = () => { st.end = Date.now() + 36e5; save(); $('#start').hidden = true; tick(); timer = setInterval(tick, 1000); };
   $('#submit').onclick = () => {
     const left = qs.filter(q => !picked(q).length).length;
     if (!left || confirm(`還有 ${left} 題沒作答，要交卷嗎？`)) finish();
   };
   $('#retry').onclick = () => { if (confirm('清除這一回的作答，重新開始？')) { localStorage.removeItem(KEY); location.reload(); } };
-  $('#onlyWrong').onclick = e => { e.target.textContent = document.body.classList.toggle('only-wrong') ? '顯示全部題目' : '只看答錯的題目'; };
+  $('#onlyWrong').onclick = () => onlyWrong(!document.body.classList.contains('only-wrong'));
   count();
-  if (st.done) grade(false); else if (st.end) { $('#start').hidden = true; tick(); if (!st.done) timer = setInterval(tick, 1000); }
+  if (st.done) grade(); else if (st.end) { $('#start').hidden = true; tick(); if (!st.done) timer = setInterval(tick, 1000); }
 })();
