@@ -39,6 +39,7 @@ body.only-wrong .eq.is-right{display:none}
 .term{border-bottom:1px solid var(--line);padding:16px 0}
 .term h3{margin:0 0 4px;font-size:18px}.term h3 span{font-weight:400;color:var(--muted);margin-left:8px}
 .term p{margin:4px 0}.term .alt,.term .vs{font-size:15px;color:var(--muted)}
+.term .alt > a,.exam-page ul:not([class]) > li > a:only-child{display:inline-block;padding:10px 0;margin:-8px 0}
 .term[hidden]{display:none}
 #termSearch{width:100%;font:inherit;padding:12px 14px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--text)}
 /* 鍵盤移到的選項不要被下方計時列蓋住 */
