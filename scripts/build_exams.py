@@ -17,6 +17,7 @@ def page(title, desc, body):
 <html lang="zh-TW"><head>
   {API}<meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<script>try{{document.documentElement.dataset.theme=localStorage.getItem('theme')==='light'?'light':'dark'}}catch(e){{}}</script>
 <title>{esc(title)}</title>
 <meta name="description" content="{esc(desc)}">
 <link rel="stylesheet" href="styles.css"><link rel="stylesheet" href="exam.css"><script defer src="/_vercel/insights/script.js"></script>{ICON}</head><body>
