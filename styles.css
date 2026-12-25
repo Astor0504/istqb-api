@@ -3063,7 +3063,7 @@ footer{
   body:has(#overallProgress) .control-hero{
     width:100%;
     min-width:0;
-    grid-template-columns:1fr;
+    grid-template-columns:minmax(0,1fr);
     min-height:650px;
     padding:32px 24px;
     align-content:start;
