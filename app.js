@@ -234,7 +234,7 @@ document.documentElement.dataset.theme = saved === "light" ? "light" : "dark";
 function syncTheme(){
   if (!themeBtn) return;
   const dark = document.documentElement.dataset.theme === "dark";
-  themeBtn.textContent = dark ? "LIGHT" : "DARK";
+  themeBtn.textContent = dark ? "亮色" : "深色";
   themeBtn.title = dark ? "切換亮色控制室" : "切換暗色控制室";
 }
 themeBtn?.addEventListener("click", () => {
@@ -1618,4 +1618,43 @@ window.__TTS = (function(){
 
   updatePanelStatus();
   return { speak: speakChunks, splitText, stop: stopAll, open: openPanel };
+})();
+
+// ========= 學習工具列 =========
+// 朗讀／問 AI／番茄鐘收成一列（手機在畫面底部、電腦在右下角），不再浮在內文上。
+// 沒有 AI 教練的頁面（首頁、考試、術語表…）把朗讀放進上方導覽列。
+(function(){
+  const LABELS = { ttsFab: ["🔊", "朗讀"], aiFab: ["💬", "問 AI"] };
+  const dress = el => {
+    if (el.querySelector(".dock-label")) return;
+    const [icon, label] = LABELS[el.id];
+    [...el.childNodes].forEach(n => { if (n.nodeType === 3) n.remove(); });
+    el.insertAdjacentHTML("afterbegin", `<span class="dock-icon" aria-hidden="true">${icon}</span><span class="dock-label">${label}</span>`);
+  };
+  const pomo = document.querySelector(".pomo");
+  const isTool = id => document.getElementById(id);
+  const tts = isTool("ttsFab");
+  if (tts) dress(tts);
+  const ai = isTool("aiFab");
+  const tools = document.querySelector(".nav .tools");
+  if (!ai && tts && tools) {
+    tts.classList.add("btn", "in-nav");
+    tools.insertBefore(tts, document.getElementById("themeBtn"));
+  }
+  if (!ai && !pomo) return;
+  const dock = document.createElement("div");
+  dock.id = "studyDock";
+  dock.setAttribute("role", "group");
+  dock.setAttribute("aria-label", "學習工具");
+  if (ai) { dress(ai); ai.setAttribute("aria-label", "問 AI 教練"); }
+  if (pomo) {
+    pomo.setAttribute("role", "group");
+    pomo.setAttribute("aria-label", "番茄鐘");
+    pomo.querySelector(".play")?.setAttribute("aria-label", "開始或暫停 25 分鐘計時");
+    pomo.querySelector(".reset")?.setAttribute("aria-label", "計時歸零");
+  }
+  dock.append(...[ai && tts, ai, pomo].filter(Boolean));
+  document.body.appendChild(dock);
+  document.body.classList.add("has-dock");
+  if (!ai) document.body.classList.add("dock-solo");
 })();
