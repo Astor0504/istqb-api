@@ -194,6 +194,13 @@ if (document.getElementById("overallProgress")) document.body?.classList.add("ho
     ul.before(count);
   });
 })();
+// 重點框裡連著寫的「📝 必考：…📝 必考：…」，一項一行
+document.querySelectorAll(".md-body .callout > strong").forEach(strong => {
+  const text = strong.previousSibling;
+  if (text?.nodeType !== 3 || !text.previousSibling) return;
+  const cut = text.nodeValue.search(/\p{Extended_Pictographic}\uFE0F?\s*$/u);
+  if (cut > 0) text.splitText(cut).before(document.createElement("br"));
+});
 (function setupControlBrand(){
   const brand = document.querySelector(".nav .brand");
   if (!brand || brand.querySelector(".control-lockup")) return;
@@ -1244,6 +1251,7 @@ window.__TTS = (function(){
   let ttsState = 'idle';
   let queueMeta = { scope: 'idle', title: '尚未開始', anchor: null };
   let activeAnchor = null;
+  let opener = null;   // 從哪顆按鈕打開面板，關閉後焦點回到那裡
 
   const API_BASE = getApiBase();
   function detectBackend(){
@@ -1567,6 +1575,7 @@ window.__TTS = (function(){
       b.onclick = (e) => {
         e.stopPropagation();
         openPanel();
+        opener = b;
         speakChunks(chunks, 0, { scope:'section', title: label, anchor: h2 });
       };
       h2.appendChild(b);
@@ -1694,12 +1703,16 @@ window.__TTS = (function(){
     else if (act === 'stop'){ stopAll(true); }
     else if (act === 'selection'){ readSelection(); }
     else if (act === 'page'){ readWholePage(); }
-    else if (act === 'close'){
-      stopAll(true);
-      panel.classList.remove('open');
-      document.body.classList.remove('tts-open');
-    }
+    else if (act === 'close') closePanel();
   });
+  function closePanel(){
+    stopAll(true);
+    panel.classList.remove('open');
+    document.body.classList.remove('tts-open');
+    (opener || fab).focus({ preventScroll: true });
+    opener = null;
+  }
+  panel.addEventListener('keydown', e => { if (e.key === 'Escape') closePanel(); });
   function restartFromCurrent(){
     const playing = (audio && audio.src) || synth.speaking || synth.paused;
     if (!playing || !queue.length) return;
@@ -1750,6 +1763,8 @@ window.__TTS = (function(){
     if (opening) {
       document.body.classList.remove('ai-open');
       document.getElementById('aiPanel')?.classList.remove('open');
+      // 工具列打開面板後會先藏起來，焦點要跟著進面板
+      panel.querySelector('[data-act="toggle"]').focus({ preventScroll: true });
     }
     updatePanelStatus();
   };

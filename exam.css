@@ -51,5 +51,11 @@ html:has([data-exam]){scroll-padding-bottom:90px}
   .exam-bar .btn.primary{margin-left:auto}
   #answered{font-size:14px;white-space:nowrap}
 }
-@media (max-width:360px){.exam-bar{flex-wrap:wrap}}
+@media (max-width:360px){.exam-bar{flex-wrap:wrap} html:has([data-exam]){scroll-padding-bottom:124px}}
+/* 朗讀面板停在計時列上方，剩多少時間、交卷鈕都還看得到 */
+@media (min-height:560px){
+  body:has(.exam-bar:not([hidden])) #ttsPanel{bottom:84px}
+  @media (max-width:520px){body:has(.exam-bar:not([hidden])) #ttsPanel{bottom:74px}}
+  @media (max-width:360px){body:has(.exam-bar:not([hidden])) #ttsPanel{bottom:122px}}
+}
 @media print{.exam-bar,.eq details{display:none}}
