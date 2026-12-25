@@ -463,6 +463,7 @@ html[data-theme="dark"] .lesson pre{background:#0d1117;border:1px solid var(--li
   padding:14px 18px;border-radius:0 12px 12px 0;margin:18px 0}
 html:not([data-theme="light"]) .callout{background:#3a2f15;color:#ffd58a}
 .callout strong{color:#8A4F08}
+.callout a{text-decoration:underline;text-underline-offset:3px}
 html:not([data-theme="light"]) .callout strong{color:#ffb84d}
 
 /* 課文裡的自我檢核清單（app.js 由「[ ]」換成） */
@@ -511,9 +512,9 @@ html[data-theme="light"] .quiz-option.wrong{color:#A8262F}
 /* Cheatsheet */
 .cheat-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:14px;margin:18px 0}
 .cheat-item{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px}
-.cheat-item h4{margin:0 0 6px;font-size:15px;color:var(--accent)}
+.cheat-item h3{margin:-10px 0 0;font-size:15px;color:var(--accent)}
 .cheat-jump{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
-.cheat-item h4 a{color:inherit;text-decoration:underline;text-underline-offset:3px}
+.cheat-item h3 a{display:flex;align-items:center;min-height:44px;color:inherit;text-decoration:underline;text-underline-offset:3px}
 .cheat-item p{margin:0;font-size:15px;color:var(--text);line-height:1.6}
 
 /* Print */
@@ -779,7 +780,7 @@ html[data-theme="dark"] .lesson .cl-def{background:#16223a;color:#bcd0ff}
   font-size:13px;line-height:1.65;margin:12px 0}
 .lesson section.ls code{background:var(--accent-soft);color:var(--accent);
   padding:1px 6px;border-radius:5px;font-size:.92em}
-.lesson section.ls pre code{background:none;color:inherit;padding:0}
+.lesson section.ls pre code{background:none;color:inherit;padding:0;font-size:12px}
 
 @media (max-width:520px){
   .lesson section.ls{padding:4px 16px 16px}
@@ -1669,7 +1670,7 @@ html[data-theme="dark"]{
   --surface:#0D1218;
   --surface-2:#111922;
   --text:#F3F6F1;
-  --muted:#8C98A3;
+  --muted:#9DA8B2;
   --line:rgba(160,190,205,.17);
   --accent:#B8FF3D;
   --accent-soft:rgba(184,255,61,.10);
@@ -1693,7 +1694,7 @@ html[data-theme="light"]{
   --accent:#4A7900;
   --accent-soft:rgba(103,160,0,.11);
   --accent-2:#006D91;
-  --gold:#A85F00;
+  --gold:#955400;
   --deep:#11181D;
   --deep-2:#1A252D;
   --danger:#C42E3D;
@@ -1805,7 +1806,6 @@ html[data-theme="light"] .nav{background:rgba(248,250,245,.88)}
   font-weight:800;
   line-height:1.35;
   letter-spacing:.06em;
-  text-transform:uppercase;
   display:inline-flex;
   align-items:center;
   justify-content:center;
@@ -1820,8 +1820,8 @@ html[data-theme="light"] .btn{background:rgba(255,255,255,.56)}
   background:rgba(98,216,255,.08);
   box-shadow:none;
 }
+.btn.is-active{border-color:var(--accent);background:var(--accent-soft);color:var(--accent)}
 .btn.primary,
-.btn.is-active,
 #aiSend{
   border-color:var(--accent)!important;
   background:var(--accent)!important;
@@ -2604,7 +2604,7 @@ html[data-theme="light"] .cheat-item{background:rgba(248,250,245,.90)}
 .quiz-option:enabled:hover{border-color:var(--accent-2);background:rgba(98,216,255,.06)}
 .quiz-option.correct{border-color:var(--accent);background:rgba(184,255,61,.09)}
 .quiz-option.wrong{border-color:var(--danger);background:rgba(255,91,104,.09)}
-.cheat-item h4{color:var(--accent-2)}
+.cheat-item h3{color:var(--accent-2)}
 .modal{background:rgba(0,0,0,.68)}
 .modal-inner{
   border:1px solid var(--line);
@@ -2974,7 +2974,7 @@ body.ai-open #studyDock,body.tts-open #studyDock{visibility:hidden}
 
 /* ===== 2026-12-25 易讀性 ===== */
 /* 亮色：主色是深綠，按鈕上的字要用白色 */
-html[data-theme="light"] .btn.primary,html[data-theme="light"] .btn.is-active,html[data-theme="light"] #aiSend,
+html[data-theme="light"] .btn.primary,html[data-theme="light"] #aiSend,
 html[data-theme="light"] body.home-page .hero-actions .btn.primary,
 html[data-theme="light"] body:has(#overallProgress) .hero-actions .btn.primary,
 html[data-theme="light"] body .lesson-step-num{color:#fff !important}

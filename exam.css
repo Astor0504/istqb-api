@@ -1,6 +1,7 @@
 /* 模擬考 exam1–4.html 與術語表 glossary.html 專用；由 scripts/build_exams.py 產生的頁面使用 */
 .exam-page{max-width:820px;margin:0 auto;padding:24px 20px 120px}
 .exam-page h1{font-size:30px;line-height:1.35;text-wrap:balance;margin:8px 0 12px}
+.exam-page > p:first-child a{display:inline-flex;align-items:center;min-height:44px}
 .exam-page h2{font-size:22px;margin:44px 0 12px}
 .exam-page .table-wrap{overflow-x:auto;margin:12px 0}
 .exam-page table{border-collapse:collapse;font-size:15px}

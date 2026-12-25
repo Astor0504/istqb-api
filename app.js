@@ -935,9 +935,9 @@ document.getElementById("printBtn")?.addEventListener("click", () => window.prin
     jump.insertAdjacentHTML("beforeend", `<a class="btn" href="#${h2.id}">${escHtml(h2.textContent.split("·")[0].trim())}</a>`);
   });
   hero.append(jump);
-  document.querySelectorAll(".cheat-item h4").forEach(h4 => {
-    const entry = idx.find(e => e.t === h4.textContent.trim());
-    if (entry) h4.innerHTML = `<a href="${escHtml(entry.u)}">${escHtml(entry.t)}</a>`;
+  document.querySelectorAll(".cheat-item h3").forEach(h3 => {
+    const entry = idx.find(e => e.t === h3.textContent.trim());
+    if (entry) h3.innerHTML = `<a href="${escHtml(entry.u)}">${escHtml(entry.t)}</a>`;
   });
 })();
 
