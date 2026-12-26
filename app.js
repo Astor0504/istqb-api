@@ -583,14 +583,22 @@ renderTime();
   });
   tocNav.appendChild(ul);
   const links = tocNav.querySelectorAll("a");
-  const obs = new IntersectionObserver(entries => {
-    entries.forEach(e => {
-      if (e.isIntersecting) {
-        links.forEach(l => l.classList.toggle("active", l.getAttribute("href") === "#" + e.target.id));
-      }
-    });
-  }, { rootMargin: "0px 0px -70% 0px" });
-  heads.forEach(h => obs.observe(h));
+  // 標示正在讀的段落；目錄比畫面長時，目錄自己跟著捲，標示不會跑到看不見的地方
+  const toc = tocNav.closest(".toc");
+  let queued = false;
+  const mark = () => {
+    queued = false;
+    if (!toc.offsetParent) return;
+    let now = 0;
+    heads.forEach((h, i) => { if (h.offsetParent && h.getBoundingClientRect().top <= innerHeight * .35) now = i; });
+    links.forEach((l, i) => l.classList.toggle("active", i === now));
+    const a = links[now].getBoundingClientRect(), box = toc.getBoundingClientRect();
+    if (a.top < box.top + 40 || a.bottom > box.bottom - 40) toc.scrollTop += a.top - box.top - box.height / 2;
+  };
+  const queue = () => { if (!queued) { queued = true; requestAnimationFrame(mark); } };
+  addEventListener("scroll", queue, { passive: true });
+  addEventListener("resize", queue);
+  mark();
 })();
 
 // 會左右捲動的範例與表格：鍵盤也要能移進去捲

@@ -919,12 +919,6 @@ body{
   font-family:"Avenir Next","IBM Plex Sans","Noto Sans TC","PingFang TC",-apple-system,"Segoe UI",sans-serif;
   letter-spacing:.01em;
 }
-html[data-theme="dark"] body{
-  background:
-    radial-gradient(circle at 12% 8%, rgba(226,182,93,.12), transparent 30%),
-    radial-gradient(circle at 82% 2%, rgba(130,200,148,.14), transparent 32%),
-    linear-gradient(135deg, #0B110D 0%, var(--bg) 50%, #111E16 100%);
-}
 body::before{
   content:"";
   position:fixed;
@@ -953,7 +947,6 @@ a:hover{text-decoration:none}
   top:12px;
   z-index:80;
 }
-html[data-theme="dark"] .nav{background:rgba(24,35,28,.96)}
 .nav .brand{
   color:var(--deep);
   font-size:17px;
@@ -1239,10 +1232,6 @@ body:has(#overallProgress) main > a[data-lesson] .card{
   box-shadow:0 12px 36px rgba(34,49,38,.06);
   backdrop-filter:blur(12px);
 }
-html[data-theme="dark"] body.home-page main > a.card,
-html[data-theme="dark"] body:has(#overallProgress) main > a.card,
-html[data-theme="dark"] body.home-page main > a[data-lesson] .card,
-html[data-theme="dark"] body:has(#overallProgress) main > a[data-lesson] .card{background:rgba(24,35,28,.84)}
 body.home-page main > a.card::before,
 body:has(#overallProgress) main > a.card::before,
 body.home-page main > a[data-lesson] .card::before,
@@ -1321,8 +1310,6 @@ body[data-depth] .toc{
   box-shadow:0 14px 38px rgba(34,49,38,.07);
   backdrop-filter:blur(16px);
 }
-html[data-theme="dark"] body.lesson-page .toc,
-html[data-theme="dark"] body[data-depth] .toc{background:rgba(24,35,28,.78)}
 body.lesson-page .toc h5,
 body[data-depth] .toc h5{
   color:var(--accent);
@@ -1349,8 +1336,6 @@ body[data-depth] .lesson > div:first-child{
   color:var(--muted) !important;
   font-size:13px !important;
 }
-html[data-theme="dark"] body.lesson-page .lesson > div:first-child,
-html[data-theme="dark"] body[data-depth] .lesson > div:first-child{background:rgba(24,35,28,.72)}
 body.lesson-page .lesson h1,
 body[data-depth] .lesson h1{
   max-width:12ch;
@@ -1390,12 +1375,6 @@ body[data-depth] .tldr{
     linear-gradient(135deg,#E7F2E8,var(--surface));
   box-shadow:0 18px 52px rgba(34,49,38,.09);
 }
-html[data-theme="dark"] body.lesson-page .tldr,
-html[data-theme="dark"] body[data-depth] .tldr{
-  background:
-    radial-gradient(circle at 95% 12%, rgba(226,182,93,.14), transparent 25%),
-    linear-gradient(135deg,#203C2A,var(--surface));
-}
 body.lesson-page .tldr strong,
 body[data-depth] .tldr strong{
   color:var(--accent);
@@ -1430,12 +1409,6 @@ body[data-depth] .lesson-study-strip{
     linear-gradient(135deg,rgba(255,253,247,.92),rgba(232,242,229,.94));
   box-shadow:var(--shadow);
 }
-html[data-theme="dark"] body.lesson-page .lesson-study-strip,
-html[data-theme="dark"] body[data-depth] .lesson-study-strip{
-  background:
-    radial-gradient(circle at 100% 0%, rgba(226,182,93,.12), transparent 28%),
-    linear-gradient(135deg,rgba(24,35,28,.94),rgba(31,58,41,.9));
-}
 body.lesson-page .lesson-flow-node,
 body[data-depth] .lesson-flow-node,
 body.lesson-page .lesson-flow-current,
@@ -1464,8 +1437,6 @@ body[data-depth] .lesson section.ls{
   box-shadow:0 14px 42px rgba(34,49,38,.06);
   backdrop-filter:blur(10px);
 }
-html[data-theme="dark"] body.lesson-page .lesson section.ls,
-html[data-theme="dark"] body[data-depth] .lesson section.ls{background:rgba(24,35,28,.84)}
 body.lesson-page .lesson section.ls::before,
 body[data-depth] .lesson section.ls::before{
   content:"";
@@ -2307,11 +2278,11 @@ body[data-depth] .lesson h1{
   margin:25px 0 22px;
   color:var(--text);
   font-family:"Arial Narrow","Avenir Next Condensed",sans-serif;
-  font-size:clamp(48px,6vw,76px);
+  font-size:clamp(40px,4.6vw,60px);
   text-wrap:balance;
   font-weight:950;
-  line-height:.92;
-  letter-spacing:-.07em;
+  line-height:1.14;
+  letter-spacing:-.04em;
 }
 body.lesson-page .lesson > .progress,
 body[data-depth] .lesson > .progress{
@@ -2807,7 +2778,7 @@ footer{
   }
   .lesson pre{overflow-x:auto}
   body.lesson-page .lesson h1,
-  body[data-depth] .lesson h1{font-size:clamp(42px,12vw,64px)}
+  body[data-depth] .lesson h1{font-size:clamp(34px,9.4vw,52px)}
   body.lesson-page .lesson-flow-bridge,
   body[data-depth] .lesson-flow-bridge{grid-template-columns:1fr}
   body.lesson-page .lesson-step-next,
@@ -2974,4 +2945,19 @@ html[data-theme="light"] .home-personal-loop .home-personal-commitment input::pl
 /* iPhone：輸入框小於 16px 時，一點下去整頁會自動放大 */
 @media (max-width:820px){
   input:not([type=checkbox]):not([type=radio]):not([type=range]),textarea,select{font-size:16px !important}
+}
+
+/* ===== 2026-12-26 複檢後補修 ===== */
+/* 全形「）」在行尾會被瀏覽器縮成半格，標題因此超出右邊；標題一律用全格計算 */
+.lesson h1,.lesson h2,.lesson h3,.lesson h4{text-spacing-trim:space-all}
+/* 捲到頁尾時目錄留在原位，不會被往上推進選單底下 */
+@media (min-width:981px){
+  body.lesson-page .toc,body[data-depth] .toc{margin-bottom:-320px}
+}
+/* 手機橫放：畫面很矮，選單跟著頁面捲走；朗讀面板縮成兩列 */
+@media (max-height:480px){
+  html{scroll-padding-top:16px}
+  .nav{position:static}
+  #ttsPanel{padding:8px 10px;gap:6px;max-height:calc(100vh - 16px);overflow-y:auto}
+  #ttsPanel .tts-current{display:none}
 }
