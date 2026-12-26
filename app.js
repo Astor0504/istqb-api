@@ -1338,9 +1338,11 @@ window.__TTS = (function(){
     if (!sel || sel.isCollapsed || !sel.rangeCount) return '';
     // 模擬考：反白會連收起來的解析一起選到，要先拿掉，不然會把答案唸出來
     if (!document.querySelector('[data-exam]')) return sel.toString().replace(/\s+/g, ' ').trim();
+    const range = sel.getRangeAt(0), at = range.commonAncestorContainer;
+    if ((at.closest ? at : at.parentElement)?.closest('details:not([open])')) return '';
     const box = document.createElement('div');
-    box.append(sel.getRangeAt(0).cloneContents());
-    return sanitizeReadableText(box).replace(/\s+/g, ' ').trim();
+    box.append(range.cloneContents());
+    return sanitizeReadableText(box, true).replace(/\s+/g, ' ').trim();
   }
   function setActiveAnchor(anchor){
     if (activeAnchor){
@@ -1506,11 +1508,13 @@ window.__TTS = (function(){
     });
     return chunks;
   }
-  function sanitizeReadableText(node){
+  // selected：讀者自己選取的字。整頁朗讀一律不唸模擬考的答案；選取時，讀者自己打開的解析可以唸，收起來的不唸
+  function sanitizeReadableText(node, selected){
     const clone = node.cloneNode(true);
-    // 模擬考的答案、解析、計時列，以及藏起來的段落都不唸
-    clone.querySelectorAll('button,.tts-btn,.tts-skip,[hidden],.eq details,.eq .verdict,.exam-bar').forEach(n => n.remove());
+    clone.querySelectorAll('button,.tts-btn,.tts-skip,[hidden],.exam-bar,' + (selected ? 'details:not([open])' : '.eq details,.eq .verdict')).forEach(n => n.remove());
     if (document.body.classList.contains('only-wrong')) clone.querySelectorAll('.eq.is-right').forEach(n => n.remove());
+    // 題目和每個選項之間要停一下，不然會連成一長句
+    if (document.querySelector('[data-exam]')) clone.querySelectorAll('legend,label').forEach(n => { if (!/[。？！：；?!:]\s*$/.test(n.textContent)) n.append('。'); });
     clone.querySelectorAll('table').forEach(table => {
       const rows = Array.from(table.querySelectorAll('tr'));
       if (!rows.length) return;
