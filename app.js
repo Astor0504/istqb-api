@@ -585,21 +585,32 @@ renderTime();
   const links = tocNav.querySelectorAll("a");
   // 標示正在讀的段落；目錄比畫面長時，目錄自己跟著捲，標示不會跑到看不見的地方
   const toc = tocNav.closest(".toc");
-  let queued = false;
+  let queued = false, picked = -1;
   const mark = () => {
     queued = false;
     if (!toc.offsetParent) return;
-    let now = 0;
-    heads.forEach((h, i) => { if (h.offsetParent && h.getBoundingClientRect().top <= innerHeight * .35) now = i; });
+    const seen = heads.map((h, i) => h.offsetParent ? i : -1).filter(i => i >= 0);
+    // 130：點目錄後標題停在離頂 104，下一個小標題不可以搶走標示
+    const now = seen.includes(picked) ? picked : seen.filter(i => heads[i].getBoundingClientRect().top <= 130).pop() ?? seen[0] ?? -1;
     links.forEach((l, i) => l.classList.toggle("active", i === now));
+    if (now < 0) return;
     const a = links[now].getBoundingClientRect(), box = toc.getBoundingClientRect();
     if (a.top < box.top + 40 || a.bottom > box.bottom - 40) toc.scrollTop += a.top - box.top - box.height / 2;
   };
   const queue = () => { if (!queued) { queued = true; requestAnimationFrame(mark); } };
+  // 剛點的那一項一直亮著，直到讀者自己捲動
+  links.forEach((l, i) => l.addEventListener("click", () => { picked = i; queue(); }));
+  ["wheel", "touchmove", "pointerdown", "keydown"].forEach(t => addEventListener(t, () => { picked = -1; }, { passive: true }));
   addEventListener("scroll", queue, { passive: true });
   addEventListener("resize", queue);
+  new ResizeObserver(queue).observe(document.querySelector(".lesson"));
   mark();
 })();
+
+// 深色模式下列印，字會是淺灰色：印的時候先換成亮色，印完換回來
+let themeBeforePrint = null;
+addEventListener("beforeprint", () => { themeBeforePrint = document.documentElement.dataset.theme || ""; document.documentElement.dataset.theme = "light"; });
+addEventListener("afterprint", () => { if (themeBeforePrint !== null) document.documentElement.dataset.theme = themeBeforePrint; themeBeforePrint = null; });
 
 // 會左右捲動的範例與表格：鍵盤也要能移進去捲
 document.querySelectorAll(".md-body pre, .table-wrap").forEach(box => {
@@ -1323,7 +1334,13 @@ window.__TTS = (function(){
       .trim();
   }
   function getSelectedText(){
-    return String(window.getSelection?.().toString() || '').replace(/\s+/g, ' ').trim();
+    const sel = window.getSelection?.();
+    if (!sel || sel.isCollapsed || !sel.rangeCount) return '';
+    // 模擬考：反白會連收起來的解析一起選到，要先拿掉，不然會把答案唸出來
+    if (!document.querySelector('[data-exam]')) return sel.toString().replace(/\s+/g, ' ').trim();
+    const box = document.createElement('div');
+    box.append(sel.getRangeAt(0).cloneContents());
+    return sanitizeReadableText(box).replace(/\s+/g, ' ').trim();
   }
   function setActiveAnchor(anchor){
     if (activeAnchor){
@@ -1493,6 +1510,7 @@ window.__TTS = (function(){
     const clone = node.cloneNode(true);
     // 模擬考的答案、解析、計時列，以及藏起來的段落都不唸
     clone.querySelectorAll('button,.tts-btn,.tts-skip,[hidden],.eq details,.eq .verdict,.exam-bar').forEach(n => n.remove());
+    if (document.body.classList.contains('only-wrong')) clone.querySelectorAll('.eq.is-right').forEach(n => n.remove());
     clone.querySelectorAll('table').forEach(table => {
       const rows = Array.from(table.querySelectorAll('tr'));
       if (!rows.length) return;
