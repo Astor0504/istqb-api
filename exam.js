@@ -22,17 +22,19 @@
   st.a = st.a || {};
   const save = () => { try { localStorage.setItem(KEY, JSON.stringify(st)); } catch {} };
   const picked = q => $$('input:checked', q).map(i => +i.value);
-  // st.r：重做錯題時，上次已答對、先收起來的題號
+  const isRight = q => picked(q).join(',') === q.dataset.correct;
+  // st.r：重做錯題時，上次已答對、先收起來的題號（還原時再驗一次真的答對，不然會把答案亮出來）
   const todo = () => st.r ? qs.filter((q, i) => !st.r.includes(i)) : qs;
   const count = () => { $('#answered').textContent = `已答 ${todo().filter(q => picked(q).length === q.dataset.correct.split(',').length).length}／${todo().length}`; };
   qs.forEach((q, i) => (st.a[i] || []).forEach(v => { const x = $(`input[value="${v}"]`, q); if (x) x.checked = true; }));
+  st.r = Array.isArray(st.r) && !st.done ? st.r.filter(i => qs[i] && isRight(qs[i])) : undefined;
+  const redoing = () => !!st.r && st.r.length > 0 && st.r.length < qs.length;
   exam.addEventListener('change', e => {
     const q = e.target.closest('.eq'), max = q.dataset.correct.split(',').length;
     if (max > 1 && picked(q).length > max) { e.target.checked = false; $('.verdict', q).textContent = `這題只能選 ${max} 項，先取消一個。`; return; }
     if (max > 1 && !st.done) $('.verdict', q).textContent = '';
     st.a[qs.indexOf(q)] = picked(q); save(); count();
   });
-  const isRight = q => picked(q).join(',') === q.dataset.correct;
   const mark = q => {
     const right = isRight(q), want = q.dataset.correct.split(',');
     q.classList.toggle('is-right', right); q.classList.toggle('is-wrong', !right);
@@ -65,6 +67,13 @@
       h.hidden = on && !any;
     });
   };
+  // 重做到一半離開再回來，要看得出這是重做，也要能改做整份
+  const note = document.createElement('div');
+  note.className = 'redo-note'; note.hidden = true;
+  note.innerHTML = '<span></span> <button class="btn" type="button">重新作答整份</button>';
+  $('button', note).onclick = () => $('#retry').click();
+  $('#result').after(note);
+  const showRedoNote = () => { note.hidden = !redoing(); $('span', note).textContent = `正在重做上次沒答對的 ${todo().length} 題，答對的 ${qs.length - todo().length} 題先收起來。交卷後會算整份的分數。`; };
   // 重做錯題：只清掉答錯和沒作答的，答對的留著，再交卷就是新的總分
   const redo = document.createElement('button');
   redo.type = 'button'; redo.className = 'btn primary';
@@ -78,7 +87,7 @@
     st.r = qs.flatMap((q, i) => again.includes(q) ? [] : [i]);
     delete st.done; delete st.end; save(); clearInterval(timer); clock.textContent = '60:00';
     $('#result').hidden = true; $('.exam-bar').hidden = $('#start').hidden = false;
-    onlyWrong(true); count();
+    onlyWrong(true); showRedoNote(); count();
     again[0].tabIndex = -1; again[0].scrollIntoView({ block: 'start' }); again[0].focus({ preventScroll: true });
   };
   $('#onlyWrong').before(redo, ' ');
@@ -90,11 +99,11 @@
     if (!s) finish(true);
   };
   const finish = timeUp => {
-    clearInterval(timer); st.done = true; delete st.r; save(); onlyWrong(false); grade(); count();
+    clearInterval(timer); st.done = true; delete st.r; save(); onlyWrong(false); showRedoNote(); grade(); count();
     if (timeUp) $('#score').textContent = `時間到，已自動交卷。${$('#score').textContent}`;
     const r = $('#result'); r.tabIndex = -1; r.scrollIntoView({ block: 'start' }); r.focus({ preventScroll: true });
   };
-  $('#start').onclick = () => { st.end = Date.now() + 36e5; save(); $('#start').hidden = true; tick(); timer = setInterval(tick, 1000); };
+  $('#start').onclick = () => { st.end = Date.now() + 36e5; save(); $('#start').hidden = true; tick(); timer = setInterval(tick, 1000); clock.tabIndex = -1; clock.focus({ preventScroll: true }); };
   $('#submit').onclick = () => {
     const left = qs.filter(q => !picked(q).length).length;
     if (!left || confirm(`還有 ${left} 題沒作答，要交卷嗎？`)) finish();
@@ -102,6 +111,6 @@
   $('#retry').onclick = () => { if (confirm('清除這一回的作答，重新開始？')) { localStorage.removeItem(KEY); location.reload(); } };
   $('#onlyWrong').onclick = () => onlyWrong(!document.body.classList.contains('only-wrong'));
   count();
-  if (st.r && !st.done) { st.r.forEach(i => mark(qs[i])); onlyWrong(true); }
+  if (redoing()) { st.r.forEach(i => mark(qs[i])); onlyWrong(true); showRedoNote(); }
   if (st.done) grade(); else if (st.end) { $('#start').hidden = true; tick(); if (!st.done) timer = setInterval(tick, 1000); }
 })();

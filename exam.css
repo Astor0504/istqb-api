@@ -52,12 +52,20 @@ html:has([data-exam]){scroll-padding-bottom:90px}
   #answered{font-size:14px;white-space:nowrap}
 }
 @media (max-width:360px){.exam-bar{flex-wrap:wrap} html:has([data-exam]){scroll-padding-bottom:124px}}
-/* 朗讀面板停在計時列上方，剩多少時間、交卷鈕都還看得到 */
-body:has(.exam-bar:not([hidden])) #ttsPanel{bottom:84px}
-@media (max-width:520px){body:has(.exam-bar:not([hidden])) #ttsPanel{bottom:74px}}
-@media (max-width:360px){body:has(.exam-bar:not([hidden])) #ttsPanel{bottom:122px}}
+.redo-note{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;border:1px solid var(--accent-2);border-radius:12px;padding:12px 16px;margin:20px 0}
+.redo-note[hidden]{display:none}
+.redo-note span{flex:1 1 240px}
+#clock:focus{outline:none}
+/* 朗讀面板停在計時列上方，剩多少時間、交卷鈕都還看得到；面板太高就在自己裡面捲。--bar：計時列佔掉的高度 */
+body:has(.exam-bar:not([hidden])){--bar:84px}
+@media (max-width:520px){body:has(.exam-bar:not([hidden])){--bar:74px}}
 @media (max-height:480px){
   .exam-bar{bottom:6px;padding:4px 12px}
-  body:has(.exam-bar:not([hidden])) #ttsPanel{bottom:68px;max-height:calc(100vh - 76px)}
+  body:has(.exam-bar:not([hidden])){--bar:68px}
 }
-@media print{.exam-bar,.eq details{display:none}}
+@media (max-width:360px){body:has(.exam-bar:not([hidden])){--bar:122px}}
+body:has(.exam-bar:not([hidden])) #ttsPanel{bottom:var(--bar);max-height:calc(100vh - var(--bar) - 8px);max-height:calc(100dvh - var(--bar) - 8px);overflow-y:auto}
+/* 朗讀時：鍵盤移到的選項停在面板上方；捲到最底時交卷鈕疊在面板上面 */
+html:has([data-exam]):has(body.tts-open){scroll-padding-bottom:min(340px,55vh)}
+body.tts-open .exam-bar{z-index:1003}
+@media print{.exam-bar,.redo-note,.eq details{display:none}}
