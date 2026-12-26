@@ -18,16 +18,28 @@
   }
   const exam = $('[data-exam]'); if (!exam) return;
   const KEY = 'istqb-exam-' + exam.dataset.exam, qs = $$('.eq'), clock = $('#clock');
-  let st = {}; try { st = JSON.parse(localStorage.getItem(KEY)) || {}; } catch {}
-  st.a = st.a || {};
+  // 讀回上次的紀錄：格式不對的部分當作沒有，不能讓一筆壞紀錄害整回交不了卷
+  const load = () => {
+    let old; try { old = JSON.parse(localStorage.getItem(KEY)); } catch {}
+    const now = Date.now(), st = { a: {} };
+    qs.forEach((q, i) => {
+      const values = $$('input', q).map(x => x.value), kept = [old?.a?.[i]].flat(2).map(String).filter((v, k, all) => values.includes(v) && all.indexOf(v) === k);
+      if (kept.length) st.a[i] = kept.slice(0, q.dataset.correct.split(',').length).map(Number);
+    });
+    if (old?.done === true) st.done = true;
+    if (Number.isFinite(old?.end) && old.end > 17e11 && old.end <= now + 36e5) st.end = old.end;
+    if (Array.isArray(old?.r)) st.r = old.r;
+    return st;
+  };
+  const st = load();
   const save = () => { try { localStorage.setItem(KEY, JSON.stringify(st)); } catch {} };
   const picked = q => $$('input:checked', q).map(i => +i.value);
   const isRight = q => picked(q).join(',') === q.dataset.correct;
   // st.r：重做錯題時，上次已答對、先收起來的題號（還原時再驗一次真的答對，不然會把答案亮出來）
   const todo = () => st.r ? qs.filter((q, i) => !st.r.includes(i)) : qs;
   const count = () => { $('#answered').textContent = `已答 ${todo().filter(q => picked(q).length === q.dataset.correct.split(',').length).length}／${todo().length}`; };
-  qs.forEach((q, i) => (st.a[i] || []).forEach(v => { const x = $(`input[value="${v}"]`, q); if (x) x.checked = true; }));
-  st.r = Array.isArray(st.r) && !st.done ? st.r.filter(i => qs[i] && isRight(qs[i])) : undefined;
+  qs.forEach((q, i) => (st.a[i] || []).forEach(v => { $(`input[value="${v}"]`, q).checked = true; }));
+  st.r = st.r && !st.done ? st.r.filter(i => qs[i] && isRight(qs[i])) : undefined;
   const redoing = () => !!st.r && st.r.length > 0 && st.r.length < qs.length;
   exam.addEventListener('change', e => {
     const q = e.target.closest('.eq'), max = q.dataset.correct.split(',').length;
