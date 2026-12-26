@@ -1513,31 +1513,38 @@ window.__TTS = (function(){
     const clone = node.cloneNode(true);
     clone.querySelectorAll('button,.tts-btn,.tts-skip,[hidden],.exam-bar,' + (selected ? 'details:not([open])' : '.eq details,.eq .verdict')).forEach(n => n.remove());
     if (document.body.classList.contains('only-wrong')) clone.querySelectorAll('.eq.is-right').forEach(n => n.remove());
-    // 題目和每個選項之間要停一下，不然會連成一長句
-    if (document.querySelector('[data-exam]')) clone.querySelectorAll('legend,label').forEach(n => { if (!/[。？！：；?!:]\s*$/.test(n.textContent)) n.append('。'); });
+    // 題目、選項、解析之間要停一下，不然會連成一長句；由內往外補，才不會補成兩個句號
+    if (document.querySelector('[data-exam]')){
+      [...clone.querySelectorAll(selected ? 'legend,label,.verdict,summary,p,li,tr' : 'legend,label')].reverse().forEach(n => {
+        const t = n.textContent.trim();
+        if (t && !/[。？！：；?!:]$/.test(t)) n.append('。');
+      });
+      clone.querySelectorAll('td,th').forEach(n => n.append(' '));
+    }
     clone.querySelectorAll('table').forEach(table => {
       const rows = Array.from(table.querySelectorAll('tr'));
       if (!rows.length) return;
-      const headerRow = rows.find(row => row.querySelector('th'));
-      const headers = headerRow
-        ? Array.from(headerRow.querySelectorAll('th')).map(cell => (cell.innerText || cell.textContent || '').replace(/\s+/g, ' ').trim()).filter(Boolean)
-        : [];
+      // 標題列：有 th，而且沒有內容格（每列第一格是 th 的表格，不能把第一列當欄名）
+      const headerRow = rows.find(row => row.querySelector('th') && !Array.from(row.querySelectorAll('td')).some(td => td.textContent.trim()));
+      const cellTexts = row => Array.from(row.querySelectorAll('th,td'))
+        .map(cell => (cell.innerText || cell.textContent || '').replace(/<br\s*\/?>/gi, '，').replace(/\s+/g, ' ').trim());
+      const headers = headerRow ? cellTexts(headerRow) : [];
       const dataRows = Array.from(table.querySelectorAll('tbody tr')).length
         ? Array.from(table.querySelectorAll('tbody tr'))
         : rows.filter(row => row !== headerRow);
       const summary = document.createElement('div');
       const intro = document.createElement('p');
-      intro.textContent = headers.length ? `以下是表格，欄位有：${headers.join('、')}。` : '以下是表格內容。';
+      intro.textContent = headers.some(Boolean) ? `以下是表格，欄位有：${headers.filter(Boolean).join('、')}。` : '以下是表格內容。';
       summary.appendChild(intro);
       dataRows.slice(0, 8).forEach((row, rowIndex) => {
-        const cells = Array.from(row.querySelectorAll('th,td'))
-          .map(cell => (cell.innerText || cell.textContent || '').replace(/<br\s*\/?>/gi, '，').replace(/\s+/g, ' ').trim())
-          .filter(Boolean);
-        if (!cells.length) return;
+        const cells = cellTexts(row);
+        if (!cells.some(Boolean)) return;
+        // 空格子不唸，但欄名要照原本的欄位對；格數跟標題列不同（只選到一部分）就不套欄名，以免唸錯欄
+        const named = cells.length === headers.length;
         const line = cells.map((cell, cellIndex) => {
-          const head = headers[cellIndex];
-          return head ? `${head}：${cell}` : `第 ${cellIndex + 1} 欄 ${cell}`;
-        }).join('，');
+          const head = named && headers[cellIndex];
+          return cell && (head ? `${head}：${cell}` : `第 ${cellIndex + 1} 欄 ${cell}`);
+        }).filter(Boolean).join('，');
         const p = document.createElement('p');
         p.textContent = `第 ${rowIndex + 1} 列，${line}。`;
         summary.appendChild(p);
@@ -1801,6 +1808,7 @@ window.__TTS = (function(){
   document.body.appendChild(fab);
 
   document.addEventListener('selectionchange', updatePanelStatus);
+  document.addEventListener('toggle', updatePanelStatus, true); // 選了解析再把它收起來，按鈕要跟著更新
   window.addEventListener('beforeunload', () => { synth.cancel(); clearAudio(); });
 
   if (document.readyState === 'loading')

@@ -27,7 +27,8 @@
       if (kept.length) st.a[i] = kept.slice(0, q.dataset.correct.split(',').length).map(Number);
     });
     if (old?.done === true) st.done = true;
-    if (Number.isFinite(old?.end) && old.end > 17e11 && old.end <= now + 36e5) st.end = old.end;
+    // 電腦時鐘被往回調時，剩餘時間會超過一小時：當作剩一小時，不要停掉計時
+    if (Number.isFinite(old?.end) && old.end > 17e11 && old.end < now + 864e5) st.end = Math.min(old.end, now + 36e5);
     if (Array.isArray(old?.r)) st.r = old.r;
     return st;
   };
@@ -120,7 +121,7 @@
     const left = qs.filter(q => !picked(q).length).length;
     if (!left || confirm(`還有 ${left} 題沒作答，要交卷嗎？`)) finish();
   };
-  $('#retry').onclick = () => { if (confirm('清除這一回的作答，重新開始？')) { localStorage.removeItem(KEY); location.reload(); } };
+  $('#retry').onclick = () => { if (confirm('清除這一回的作答，重新開始？')) { try { localStorage.removeItem(KEY); } catch {} location.reload(); } };
   $('#onlyWrong').onclick = () => onlyWrong(!document.body.classList.contains('only-wrong'));
   count();
   if (redoing()) { st.r.forEach(i => mark(qs[i])); onlyWrong(true); showRedoNote(); }
