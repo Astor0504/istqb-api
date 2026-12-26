@@ -53,9 +53,11 @@ html:has([data-exam]){scroll-padding-bottom:90px}
 }
 @media (max-width:360px){.exam-bar{flex-wrap:wrap} html:has([data-exam]){scroll-padding-bottom:124px}}
 /* 朗讀面板停在計時列上方，剩多少時間、交卷鈕都還看得到 */
-@media (min-height:560px){
-  body:has(.exam-bar:not([hidden])) #ttsPanel{bottom:84px}
-  @media (max-width:520px){body:has(.exam-bar:not([hidden])) #ttsPanel{bottom:74px}}
-  @media (max-width:360px){body:has(.exam-bar:not([hidden])) #ttsPanel{bottom:122px}}
+body:has(.exam-bar:not([hidden])) #ttsPanel{bottom:84px}
+@media (max-width:520px){body:has(.exam-bar:not([hidden])) #ttsPanel{bottom:74px}}
+@media (max-width:360px){body:has(.exam-bar:not([hidden])) #ttsPanel{bottom:122px}}
+@media (max-height:480px){
+  .exam-bar{bottom:6px;padding:4px 12px}
+  body:has(.exam-bar:not([hidden])) #ttsPanel{bottom:68px;max-height:calc(100vh - 76px)}
 }
 @media print{.exam-bar,.eq details{display:none}}

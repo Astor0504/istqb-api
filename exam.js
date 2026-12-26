@@ -22,7 +22,9 @@
   st.a = st.a || {};
   const save = () => { try { localStorage.setItem(KEY, JSON.stringify(st)); } catch {} };
   const picked = q => $$('input:checked', q).map(i => +i.value);
-  const count = () => { $('#answered').textContent = `已答 ${qs.filter(q => picked(q).length === q.dataset.correct.split(',').length).length}／40`; };
+  // st.r：重做錯題時，上次已答對、先收起來的題號
+  const todo = () => st.r ? qs.filter((q, i) => !st.r.includes(i)) : qs;
+  const count = () => { $('#answered').textContent = `已答 ${todo().filter(q => picked(q).length === q.dataset.correct.split(',').length).length}／${todo().length}`; };
   qs.forEach((q, i) => (st.a[i] || []).forEach(v => { const x = $(`input[value="${v}"]`, q); if (x) x.checked = true; }));
   exam.addEventListener('change', e => {
     const q = e.target.closest('.eq'), max = q.dataset.correct.split(',').length;
@@ -31,17 +33,21 @@
     st.a[qs.indexOf(q)] = picked(q); save(); count();
   });
   const isRight = q => picked(q).join(',') === q.dataset.correct;
+  const mark = q => {
+    const right = isRight(q), want = q.dataset.correct.split(',');
+    q.classList.toggle('is-right', right); q.classList.toggle('is-wrong', !right);
+    $('.verdict', q).textContent = right ? '答對了' : picked(q).length ? '答錯了' : '沒有作答'; $('details', q).open = !right;
+    $$('input', q).forEach(i => {
+      const hit = want.includes(i.value), label = i.closest('label');
+      label.classList.toggle('ok', hit); label.classList.toggle('no', i.checked && !hit); i.disabled = true;
+    });
+    return right;
+  };
   const grade = () => {
     const ch = {}; let ok = 0;
     qs.forEach(q => {
-      const right = isRight(q), want = q.dataset.correct.split(','), c = q.dataset.ch;
-      ch[c] = ch[c] || [0, 0, $('.eq-meta a', q)]; ch[c][1]++; if (right) { ok++; ch[c][0]++; }
-      q.classList.toggle('is-right', right); q.classList.toggle('is-wrong', !right);
-      $('.verdict', q).textContent = right ? '答對了' : picked(q).length ? '答錯了' : '沒有作答'; $('details', q).open = !right;
-      $$('input', q).forEach(i => {
-        const hit = want.includes(i.value), label = i.closest('label');
-        label.classList.toggle('ok', hit); label.classList.toggle('no', i.checked && !hit); i.disabled = true;
-      });
+      const c = q.dataset.ch;
+      ch[c] = ch[c] || [0, 0, $('.eq-meta a', q)]; ch[c][1]++; if (mark(q)) { ok++; ch[c][0]++; }
     });
     $('#result').hidden = false;
     $('#score').textContent = `${ok}／40，${ok >= 26 ? '達到及格標準（26 題）' : `還差 ${26 - ok} 題及格`}`;
@@ -69,6 +75,7 @@
       q.classList.remove('is-wrong'); $('.verdict', q).textContent = ''; $('details', q).open = false;
       $$('input', q).forEach(i => { i.checked = i.disabled = false; i.closest('label').classList.remove('ok', 'no'); });
     });
+    st.r = qs.flatMap((q, i) => again.includes(q) ? [] : [i]);
     delete st.done; delete st.end; save(); clearInterval(timer); clock.textContent = '60:00';
     $('#result').hidden = true; $('.exam-bar').hidden = $('#start').hidden = false;
     onlyWrong(true); count();
@@ -83,7 +90,7 @@
     if (!s) finish(true);
   };
   const finish = timeUp => {
-    clearInterval(timer); st.done = true; save(); onlyWrong(false); grade();
+    clearInterval(timer); st.done = true; delete st.r; save(); onlyWrong(false); grade(); count();
     if (timeUp) $('#score').textContent = `時間到，已自動交卷。${$('#score').textContent}`;
     const r = $('#result'); r.tabIndex = -1; r.scrollIntoView({ block: 'start' }); r.focus({ preventScroll: true });
   };
@@ -95,5 +102,6 @@
   $('#retry').onclick = () => { if (confirm('清除這一回的作答，重新開始？')) { localStorage.removeItem(KEY); location.reload(); } };
   $('#onlyWrong').onclick = () => onlyWrong(!document.body.classList.contains('only-wrong'));
   count();
+  if (st.r && !st.done) { st.r.forEach(i => mark(qs[i])); onlyWrong(true); }
   if (st.done) grade(); else if (st.end) { $('#start').hidden = true; tick(); if (!st.done) timer = setInterval(tick, 1000); }
 })();
